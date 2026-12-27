@@ -1,10 +1,10 @@
 # Simplifying Linux_Auditd for ESCU — 2026-12-26
 
-[Project](../../README.md) · [Candidate model](Linux_Auditd_Study.json) · [Search matrix](matrix.csv) · [Inventory script](inventory.py)
+[Project](../../README.md) · [Candidate model](Linux_Auditd_Study.json) · [Compat model](Linux_Auditd_Compat.json) · [Search matrix](matrix.csv) · [Inventory script](inventory.py) · [Production qualification](PRODUCTION-QUALIFICATION.md) · [Runner](RUNNER.md) · [Deployment](DEPLOYMENT.md) · [Release notes](RELEASE-NOTES.md) · [Sizing](SIZING.md) · [Known gaps](KNOWN-GAPS.md)
 
 ## Decision
 
-Start with the [compatibility follow-up](COMPATIBILITY.md) for the latest lab results and installation steps.
+2026-12-27 production qualification: **NOT READY**. Start with [PRODUCTION-QUALIFICATION.md](PRODUCTION-QUALIFICATION.md) for the acceptance gates, live evidence, and blockers, and [RUNNER.md](RUNNER.md) for reproducible offline/lab/compare/report commands. The earlier [compatibility follow-up](COMPATIBILITY.md) remains the historical baseline; the compatibility TA and macro override are in [TA_ixe_compat](TA_ixe_compat/) and [ESCU/local/macros.conf](ESCU/local/macros.conf). Use [DEPLOYMENT.md](DEPLOYMENT.md) and [ROLLBACK.md](ROLLBACK.md) for controlled staging, and [RELEASE-NOTES.md](RELEASE-NOTES.md) for the packaged release-candidate contents.
 
 See [live validation](LIVE-VALIDATION.md) for measured results and the automated check.
 

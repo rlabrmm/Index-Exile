@@ -1,0 +1,226 @@
+{
+  "description": "Sanitized synthetic Linux audit record fixtures for offline extraction-layer tests. They are not live kernel evidence and are not production logs.",
+  "cases": [
+    {
+      "id": "fx_execve_mixed_args",
+      "kind": "positive",
+      "rule_refs": [
+        "TA_ixe_compat.execve_command",
+        "T1070"
+      ],
+      "raw": "type=EXECVE msg=audit(1798359143.200:2504106): argc=9 a0=\"/usr/bin/tool\" a1=\"-c\" a2=696D706F7274207379733B207072696E742822415247563A222C2072657072287379732E617267765B313A5D2929 a3=74776F20776F726473 a4=71756F746522696E73696465 a5=7461620968657265 a6=6C696E650A627265616B a7=636166C3A9 a8=\"ixeqa_fixture_1\"",
+      "expected": {
+        "audit_type": "EXECVE",
+        "audit_event_id": "1798359143.200",
+        "audit_id": "2504106",
+        "audit_event_key": "1798359143.200:2504106",
+        "execve_command": "/usr/bin/tool -c import sys; print(\"ARGV:\", repr(sys.argv[1:])) two words quote\"inside tab\there line\nbreak café ixeqa_fixture_1",
+        "proctitle": null
+      }
+    },
+    {
+      "id": "fx_execve_repeated_args",
+      "kind": "positive",
+      "rule_refs": [
+        "TA_ixe_compat.execve_command"
+      ],
+      "raw": "type=EXECVE msg=audit(1798359143.272:2504108): argc=5 a0=\"/usr/bin/echo\" a1=\"one\" a2=\"two\" a3=\"one\" a4=\"ixeqa_fixture_2\"",
+      "expected": {
+        "audit_type": "EXECVE",
+        "audit_event_key": "1798359143.272:2504108",
+        "execve_command": "/usr/bin/echo one two one ixeqa_fixture_2",
+        "proctitle": null
+      }
+    },
+    {
+      "id": "fx_execve_incomplete_args",
+      "kind": "near_miss",
+      "rule_refs": [
+        "TA_ixe_compat.execve_command"
+      ],
+      "raw": "type=EXECVE msg=audit(1798359143.300:2504200): argc=4 a0=\"/usr/bin/tool\" a1=\"--flag\" a2=\"value\"",
+      "expected": {
+        "audit_type": "EXECVE",
+        "audit_event_key": "1798359143.300:2504200",
+        "execve_command": null,
+        "proctitle": null
+      }
+    },
+    {
+      "id": "fx_execve_missing_argc",
+      "kind": "missing_field",
+      "rule_refs": [
+        "TA_ixe_compat.execve_command"
+      ],
+      "raw": "type=EXECVE msg=audit(1798359143.310:2504201): a0=\"/usr/bin/tool\" a1=\"value\"",
+      "expected": {
+        "audit_type": "EXECVE",
+        "audit_event_key": "1798359143.310:2504201",
+        "execve_command": null,
+        "proctitle": null
+      }
+    },
+    {
+      "id": "fx_execve_non_execve_type",
+      "kind": "near_miss",
+      "rule_refs": [
+        "TA_ixe_compat.execve_command"
+      ],
+      "raw": "type=SYSCALL msg=audit(1798359143.320:2504202): argc=2 a0=\"/usr/bin/tool\" a1=\"value\"",
+      "expected": {
+        "audit_type": "SYSCALL",
+        "audit_event_key": "1798359143.320:2504202",
+        "execve_command": null,
+        "proctitle": null
+      }
+    },
+    {
+      "id": "fx_proctitle_hex_nul",
+      "kind": "positive",
+      "rule_refs": [
+        "TA_ixe_compat.proctitle"
+      ],
+      "raw": "type=PROCTITLE msg=audit(1798359143.400:2504300): proctitle=2F62696E2F62617368002D63006563686F206869",
+      "expected": {
+        "audit_type": "PROCTITLE",
+        "audit_event_key": "1798359143.400:2504300",
+        "proctitle": "/bin/bash -c echo hi",
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_proctitle_quoted_simple",
+      "kind": "positive",
+      "rule_refs": [
+        "TA_ixe_compat.proctitle"
+      ],
+      "raw": "type=PROCTITLE msg=audit(1798359143.410:2504301): proctitle=\"sudo -i\"",
+      "expected": {
+        "audit_type": "PROCTITLE",
+        "audit_event_key": "1798359143.410:2504301",
+        "proctitle": "sudo -i",
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_proctitle_quoted_empty",
+      "kind": "missing_field",
+      "rule_refs": [
+        "TA_ixe_compat.proctitle"
+      ],
+      "raw": "type=PROCTITLE msg=audit(1798359143.420:2504302): proctitle=\"\"",
+      "expected": {
+        "audit_type": "PROCTITLE",
+        "audit_event_key": "1798359143.420:2504302",
+        "proctitle": "",
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_proctitle_malformed_hex",
+      "kind": "near_miss",
+      "rule_refs": [
+        "TA_ixe_compat.proctitle"
+      ],
+      "raw": "type=PROCTITLE msg=audit(1798359143.430:2504303): proctitle=ZZNOTHEX",
+      "expected": {
+        "audit_type": "PROCTITLE",
+        "audit_event_key": "1798359143.430:2504303",
+        "proctitle": "ZZNOTHEX",
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_proctitle_missing",
+      "kind": "missing_field",
+      "rule_refs": [
+        "TA_ixe_compat.proctitle"
+      ],
+      "raw": "type=PROCTITLE msg=audit(1798359143.440:2504304):",
+      "expected": {
+        "audit_type": "PROCTITLE",
+        "audit_event_key": "1798359143.440:2504304",
+        "proctitle": null,
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_key_fractional",
+      "kind": "positive",
+      "rule_refs": [
+        "TA_ixe_compat.audit_event_key"
+      ],
+      "raw": "type=SYSCALL msg=audit(1798359143.500:2504400): comm=\"cat\" exe=\"/usr/bin/cat\" syscall=257 success=yes uid=1000",
+      "expected": {
+        "audit_type": "SYSCALL",
+        "audit_event_id": "1798359143.500",
+        "audit_id": "2504400",
+        "audit_event_key": "1798359143.500:2504400",
+        "proctitle": null,
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_key_no_fraction",
+      "kind": "positive",
+      "rule_refs": [
+        "TA_ixe_compat.audit_event_key"
+      ],
+      "raw": "type=SYSCALL msg=audit(1700000000:42): comm=\"id\" exe=\"/usr/bin/id\" syscall=59 success=yes uid=1000",
+      "expected": {
+        "audit_type": "SYSCALL",
+        "audit_event_id": "1700000000",
+        "audit_id": "42",
+        "audit_event_key": "1700000000:42",
+        "proctitle": null,
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_key_missing",
+      "kind": "missing_field",
+      "rule_refs": [
+        "TA_ixe_compat.audit_event_key"
+      ],
+      "raw": "type=SYSCALL comm=\"id\" exe=\"/usr/bin/id\" syscall=59 success=yes uid=1000",
+      "expected": {
+        "audit_type": "SYSCALL",
+        "audit_event_id": null,
+        "audit_id": null,
+        "audit_event_key": null,
+        "proctitle": null,
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_key_malformed",
+      "kind": "near_miss",
+      "rule_refs": [
+        "TA_ixe_compat.audit_event_key"
+      ],
+      "raw": "type=SYSCALL msg=audit(not-a-time:42): comm=\"id\" exe=\"/usr/bin/id\" syscall=59 success=yes uid=1000",
+      "expected": {
+        "audit_type": "SYSCALL",
+        "audit_event_id": null,
+        "audit_id": null,
+        "audit_event_key": null,
+        "proctitle": null,
+        "execve_command": null
+      }
+    },
+    {
+      "id": "fx_type_missing",
+      "kind": "missing_field",
+      "rule_refs": [
+        "TA_ixe_compat.audit_type"
+      ],
+      "raw": "msg=audit(1798359143.600:2504500): comm=\"id\" exe=\"/usr/bin/id\" syscall=59 success=yes uid=1000",
+      "expected": {
+        "audit_type": null,
+        "audit_event_key": "1798359143.600:2504500",
+        "proctitle": null,
+        "execve_command": null
+      }
+    }
+  ]
+}

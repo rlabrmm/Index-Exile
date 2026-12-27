@@ -1,0 +1,775 @@
+rule_id,rule_name,version,source,record_types,field,lineage,role,required_condition,type,cardinality,expected_value,model_field_available,null_behavior,fixture_id,result
+030a84f165d5,ESCU - Linux Auditd Private Keys and Certificate Enumeration - Rule,8,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+030a84f165d5,ESCU - Linux Auditd Private Keys and Certificate Enumeration - Rule,8,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+030a84f165d5,ESCU - Linux Auditd Private Keys and Certificate Enumeration - Rule,8,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+030a84f165d5,ESCU - Linux Auditd Private Keys and Certificate Enumeration - Rule,8,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+030a84f165d5,ESCU - Linux Auditd Private Keys and Certificate Enumeration - Rule,8,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*find*"", ""*grep*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+030a84f165d5,ESCU - Linux Auditd Private Keys and Certificate Enumeration - Rule,8,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+030a84f165d5,ESCU - Linux Auditd Private Keys and Certificate Enumeration - Rule,8,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+07a5abfeb325,ESCU - Linux Auditd Auditd Daemon Shutdown - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_END,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+07a5abfeb325,ESCU - Linux Auditd Auditd Daemon Shutdown - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_END,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+07a5abfeb325,ESCU - Linux Auditd Auditd Daemon Shutdown - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_END,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+07a5abfeb325,ESCU - Linux Auditd Auditd Daemon Shutdown - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_END,op,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+07a5abfeb325,ESCU - Linux Auditd Auditd Daemon Shutdown - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_END,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+07a5abfeb325,ESCU - Linux Auditd Auditd Daemon Shutdown - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_END,res,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+07a5abfeb325,ESCU - Linux Auditd Auditd Daemon Shutdown - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_END,type,raw_audit,evidence,type = DAEMON_END,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dev,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe IN ( 
+    ""/home/*"", 
+    ""/tmp/*"", 
+    ""/var/tmp/*"", 
+    ""/dev/shm/...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,key,raw_audit,evidence,"key = splice_user 
+exe IN ( 
+    ""/home/*"", 
+    ""/tmp/*"", 
+    ""/var/tmp...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ses,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+key=splice_user 
+exe IN ( 
+    ""/home/*"", 
+    ""/tmp/*"", 
+...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+0a9b421f5a02,ESCU - Linux Dirty Frag Kernel Privilege Escalation - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,user,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,cwd,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,name,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,nametype,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+122ea2de522d,ESCU - Linux Auditd Unix Shell Configuration Modification - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,type,raw_audit,evidence,type = PATH,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,"comm IN ( 
+    ""ash"", 
+    ""bash"", 
+    ""csh"", 
+    ""dash"", 
+    ""fish"", 
+ ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,euid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,resolve,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,success = yes,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,tty,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+comm IN ( 
+    ""ash"", 
+    ""bash"", 
+    ""csh"", 
+    ""dash""...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+13dbb972a1b3,ESCU - Linux Auditd Shell Execution by Non-User Account - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,user,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+148031327b41,ESCU - Linux Auditd Find Credentials From Password Stores - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+148031327b41,ESCU - Linux Auditd Find Credentials From Password Stores - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+148031327b41,ESCU - Linux Auditd Find Credentials From Password Stores - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+148031327b41,ESCU - Linux Auditd Find Credentials From Password Stores - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+148031327b41,ESCU - Linux Auditd Find Credentials From Password Stores - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*find*"", ""*grep*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+148031327b41,ESCU - Linux Auditd Find Credentials From Password Stores - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+148031327b41,ESCU - Linux Auditd Find Credentials From Password Stores - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,cwd,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,name,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,nametype,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+16848f37ec2e,ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,type,raw_audit,evidence,type = PATH,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,cwd,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,name,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,nametype,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+1a5212ea4fd7,ESCU - Linux Auditd Possible Access To Sudoers File - Rule,14,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,type,raw_audit,evidence,type = PATH,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,cwd,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,name,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,nametype,raw_audit,evidence,"nametype = ""CREATE"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+201aab11582a,ESCU - Linux Auditd Doas Conf File Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,type,raw_audit,evidence,"type = PATH nametype=""CREATE"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,comm = modprobe,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,type = SYSCALL comm=modprobe,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+2289feea7ba2,ESCU - Linux Auditd Install Kernel Module Using Modprobe Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+22cff635b9d6,ESCU - Linux Auditd Disable Or Modify System Firewall - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,comm,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+22cff635b9d6,ESCU - Linux Auditd Disable Or Modify System Firewall - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+22cff635b9d6,ESCU - Linux Auditd Disable Or Modify System Firewall - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+22cff635b9d6,ESCU - Linux Auditd Disable Or Modify System Firewall - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+22cff635b9d6,ESCU - Linux Auditd Disable Or Modify System Firewall - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+22cff635b9d6,ESCU - Linux Auditd Disable Or Modify System Firewall - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,type,raw_audit,evidence,"type = SERVICE_STOP unit IN (""firewalld"", ""ufw"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+22cff635b9d6,ESCU - Linux Auditd Disable Or Modify System Firewall - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,unit,raw_audit,evidence,"unit IN (""firewalld"", ""ufw"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dev,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe IN ( 
+        ""*/bash"", 
+        ""*/dash"", 
+        ""*/pwsh"", 
+       ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,key,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,node,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,process_name,escU_derived_rename,derived,grouping key,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ses,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,"success = yes 
+( 
+    exe IN ( 
+        ""*/bash"", 
+        ""*/dash"", 
+       ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,syscall = memfd_create,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+( 
+    syscall=memfd_create",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+29df7fdce943,ESCU - Linux Auditd Memfd Creation in Selected Process Contexts - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,user,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2d15b4f3ff92,ESCU - Linux Auditd Database File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2d15b4f3ff92,ESCU - Linux Auditd Database File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2d15b4f3ff92,ESCU - Linux Auditd Database File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2d15b4f3ff92,ESCU - Linux Auditd Database File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2d15b4f3ff92,ESCU - Linux Auditd Database File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*find*"", ""*grep*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+2d15b4f3ff92,ESCU - Linux Auditd Database File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2d15b4f3ff92,ESCU - Linux Auditd Database File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+2f9a6b5d493d,ESCU - Linux Auditd Add User Account - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2f9a6b5d493d,ESCU - Linux Auditd Add User Account - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+2f9a6b5d493d,ESCU - Linux Auditd Add User Account - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle IN (""*useradd*"", ""*adduser*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,comm = split,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe = ""*/split""",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,type = SYSCALL comm=split,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+323a6fe906f8,ESCU - Linux Auditd Data Transfer Size Limits Via Split Syscall - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+356e0996f09a,ESCU - Linux Auditd Dd File Overwrite - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+356e0996f09a,ESCU - Linux Auditd Dd File Overwrite - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,dev,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+356e0996f09a,ESCU - Linux Auditd Dd File Overwrite - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+356e0996f09a,ESCU - Linux Auditd Dd File Overwrite - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*dd *""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+35adfe29c90d,ESCU - Linux Auditd Base64 Decode Files - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+35adfe29c90d,ESCU - Linux Auditd Base64 Decode Files - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+35adfe29c90d,ESCU - Linux Auditd Base64 Decode Files - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+35adfe29c90d,ESCU - Linux Auditd Base64 Decode Files - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+35adfe29c90d,ESCU - Linux Auditd Base64 Decode Files - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command = ""*base64*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+35adfe29c90d,ESCU - Linux Auditd Base64 Decode Files - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+35adfe29c90d,ESCU - Linux Auditd Base64 Decode Files - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+433ba270645d,ESCU - Linux Auditd Osquery Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,comm,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+433ba270645d,ESCU - Linux Auditd Osquery Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+433ba270645d,ESCU - Linux Auditd Osquery Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+433ba270645d,ESCU - Linux Auditd Osquery Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+433ba270645d,ESCU - Linux Auditd Osquery Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+433ba270645d,ESCU - Linux Auditd Osquery Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,type,raw_audit,evidence,"type = SERVICE_STOP unit IN (""osqueryd"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+433ba270645d,ESCU - Linux Auditd Osquery Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,unit,raw_audit,evidence,"unit IN (""osqueryd"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,auid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,comm,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,parent_pid,escU_derived_eval,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,ppid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,process_name,escU_derived_rename,derived,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,sig,raw_audit,evidence,derived/used in pipeline,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,success,raw_audit,evidence,"success = ""yes"" 
+        ( 
+            syscall IN (""59"", ""221"", ""11"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,syscall,raw_audit,evidence,"syscall IN (""59"", ""221"", ""11"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,type,raw_audit,evidence,type = ANOM_ABEND,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+43699d7c1c12,ESCU - Linux Auditd Service Crash and Restart Burst - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,ANOM_ABEND+SYSCALL,uid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+471a633efe6f,ESCU - Linux Auditd Hardware Addition Swapoff - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+471a633efe6f,ESCU - Linux Auditd Hardware Addition Swapoff - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+471a633efe6f,ESCU - Linux Auditd Hardware Addition Swapoff - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*swapoff*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+4e021ae45ced,ESCU - Linux Auditd Change File Owner To Root - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+4e021ae45ced,ESCU - Linux Auditd Change File Owner To Root - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+4e021ae45ced,ESCU - Linux Auditd Change File Owner To Root - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*chown *root*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,a1,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,a2,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,auid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,comm,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,cwd,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,exe,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,name,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,nametype,raw_audit,evidence,"nametype IN ( 
+            ""CREATE"", 
+            ""DELETE"", 
+            ""NORMA...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,path,escU_derived_rename,evidence,derived/used in pipeline,string,multivalue,,no,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,success,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,syscall,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,syscall_name,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,type,raw_audit,evidence,"type = PATH 
+        nametype IN ( 
+            ""CREATE"", 
+            ""DE...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+5214474377b7,ESCU - Linux Auditd Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,PATH+CWD+SYSCALL,uid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,comm = doas,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,type = SYSCALL comm=doas,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+5c6bf1be9faa,ESCU - Linux Auditd Doas Tool Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,cwd,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,name,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,nametype,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5e98d51dbdb8,ESCU - Linux Magic SysRq Key Abuse - Rule,5,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,type,raw_audit,evidence,type = PATH,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+5fa42824189f,ESCU - Linux Auditd Shred Overwrite Command - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5fa42824189f,ESCU - Linux Auditd Shred Overwrite Command - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+5fa42824189f,ESCU - Linux Auditd Shred Overwrite Command - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle IN (""*shred*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+6b1c20cf12a0,ESCU - Linux Auditd Virtual Disk File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6b1c20cf12a0,ESCU - Linux Auditd Virtual Disk File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6b1c20cf12a0,ESCU - Linux Auditd Virtual Disk File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6b1c20cf12a0,ESCU - Linux Auditd Virtual Disk File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6b1c20cf12a0,ESCU - Linux Auditd Virtual Disk File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*find*"", ""*grep*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+6b1c20cf12a0,ESCU - Linux Auditd Virtual Disk File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6b1c20cf12a0,ESCU - Linux Auditd Virtual Disk File And Directory Discovery - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+6bbcb2ec498b,ESCU - Linux Auditd Sudo Or Su Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6bbcb2ec498b,ESCU - Linux Auditd Sudo Or Su Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6bbcb2ec498b,ESCU - Linux Auditd Sudo Or Su Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle IN (""*sudo *"", ""*su *"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+6c92f61b1dd4,ESCU - Linux Auditd Setuid Using Chmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6c92f61b1dd4,ESCU - Linux Auditd Setuid Using Chmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6c92f61b1dd4,ESCU - Linux Auditd Setuid Using Chmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle IN (""*chmod *"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,"comm IN (""at"", ""atd"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe IN (""/usr/bin/at"",""/usr/bin/atd"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL comm IN (""at"", ""atd"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+6d26901c82fe,ESCU - Linux Auditd At Application Execution - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,"uid IN (""daemon""))",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,euid,raw_audit,evidence,"euid = ""0"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,pid,raw_audit,evidence,derived/used in pipeline,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,ppid,raw_audit,evidence,derived/used in pipeline,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,res,raw_audit,evidence,"res = ""success"") )",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,ses,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,success,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,syscall,raw_audit,evidence,"syscall = ""59"" uid!=""0"" euid=""0"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,type,raw_audit,evidence,"type = SYSCALL syscall=""59"" uid!=""0"" euid=""0"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+75a7cf800d37,ESCU - Linux Auditd Possible Setuid Execve Privesc - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL+USER_AUTH+USER_ACCT+CRED_ACQ,uid,raw_audit,evidence,"uid != ""0"" euid=""0"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,a0,raw_audit,evidence,"a0 IN ( 
+    ""0x5"", 
+    ""5"", 
+    ""BPF_PROG_LOAD"" 
+) 
+exe IN ( 
+    ""/de...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dev,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe IN ( 
+    ""/dev/shm/*"", 
+    ""/home/*"", 
+    ""/root/*"", 
+    ""/run/use...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,key,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,"success = yes 
+a0 IN ( 
+    ""0x5"", 
+    ""5"", 
+    ""BPF_PROG_LOAD"" 
+) 
+exe IN ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+SYSCALL=bpf 
+success=yes 
+a0 IN ( 
+    ""0x5"", 
+    ""5"", 
+ ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+76a171cd04b3,ESCU - Linux Auditd eBPF Program Load by Executable in Home or Temp Paths - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,user,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,key,raw_audit,evidence,"key IN ( 
+    ""af_alg"", 
+    ""process_creation"", 
+    ""splice_user"" 
+)",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,name,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+key IN ( 
+    ""af_alg"", 
+    ""process_creation"", 
+    ""spl...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+78a244d3021f,ESCU - Linux Auditd Copy Fail Privilege Escalation - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,a0,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,a1,raw_audit,evidence,"a1 = 3 
+exe IN ( 
+    ""/dev/shm/*"", 
+    ""/home/*"", 
+    ""/run/user/*"", ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dev,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe IN ( 
+    ""/dev/shm/*"", 
+    ""/home/*"", 
+    ""/run/user/*"", 
+    ""/tmp...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exit,raw_audit,evidence,"exit = ""-97"" 
+a1=3 
+exe IN ( 
+    ""/dev/shm/*"", 
+    ""/home/*"", 
+    ""/run...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,key,raw_audit,evidence,"key = sock_raw_eafnosupport 
+success=no 
+exit=""-97"" 
+a1=3 
+exe IN ( 
+    ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ses,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,"success = no 
+exit=""-97"" 
+a1=3 
+exe IN ( 
+    ""/dev/shm/*"", 
+    ""/home/*"", 
+...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+key=sock_raw_eafnosupport 
+success=no 
+exit=""-97"" 
+a1=3 
+e...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7af65cf037a3,ESCU - Linux Auditd SOCK RAW EAFNOSUPPORT From User Writable Path - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,user,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,comm = insmod,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,type = SYSCALL comm=insmod,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+7d874d923e9f,ESCU - Linux Auditd Insert Kernel Module Using Insmod Utility - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7fe8d8dbb77e,ESCU - Linux Auditd File Permissions Modification Via Chattr - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7fe8d8dbb77e,ESCU - Linux Auditd File Permissions Modification Via Chattr - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+7fe8d8dbb77e,ESCU - Linux Auditd File Permissions Modification Via Chattr - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*chattr *""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+80daf3d77631,ESCU - Linux Auditd Nopasswd Entry In Sudoers File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+80daf3d77631,ESCU - Linux Auditd Nopasswd Entry In Sudoers File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+80daf3d77631,ESCU - Linux Auditd Nopasswd Entry In Sudoers File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*NOPASSWD*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+86a696064cdb,ESCU - Linux Auditd Clipboard Data Copy - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+86a696064cdb,ESCU - Linux Auditd Clipboard Data Copy - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+86a696064cdb,ESCU - Linux Auditd Clipboard Data Copy - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+86a696064cdb,ESCU - Linux Auditd Clipboard Data Copy - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+86a696064cdb,ESCU - Linux Auditd Clipboard Data Copy - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*xclip*"", ""*clipboard*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+86a696064cdb,ESCU - Linux Auditd Clipboard Data Copy - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+86a696064cdb,ESCU - Linux Auditd Clipboard Data Copy - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,a1,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,a2,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,auid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,comm,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,cwd,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,exe,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,name,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,nametype,raw_audit,evidence,"nametype IN ( 
+            ""NORMAL"", 
+            ""CREATE"", 
+            ""DELET...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,path,escU_derived_rename,evidence,derived/used in pipeline,string,multivalue,,no,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,success,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,syscall,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,syscall_name,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,type,raw_audit,evidence,"type = PATH 
+        nametype IN ( 
+            ""NORMAL"", 
+            ""CR...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+8835bc77b118,ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH+SYSCALL,uid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+894b7ba35d66,ESCU - Linux Auditd Data Transfer Size Limits Via Split - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+894b7ba35d66,ESCU - Linux Auditd Data Transfer Size Limits Via Split - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+894b7ba35d66,ESCU - Linux Auditd Data Transfer Size Limits Via Split - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+894b7ba35d66,ESCU - Linux Auditd Data Transfer Size Limits Via Split - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+894b7ba35d66,ESCU - Linux Auditd Data Transfer Size Limits Via Split - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command = ""*split*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+894b7ba35d66,ESCU - Linux Auditd Data Transfer Size Limits Via Split - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+894b7ba35d66,ESCU - Linux Auditd Data Transfer Size Limits Via Split - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+91e6d0d3ef47,ESCU - Linux Auditd Data Destruction Command - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+91e6d0d3ef47,ESCU - Linux Auditd Data Destruction Command - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+91e6d0d3ef47,ESCU - Linux Auditd Data Destruction Command - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+91e6d0d3ef47,ESCU - Linux Auditd Data Destruction Command - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+91e6d0d3ef47,ESCU - Linux Auditd Data Destruction Command - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+91e6d0d3ef47,ESCU - Linux Auditd Data Destruction Command - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*rm *""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,comm = rmmod,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,type = SYSCALL comm=rmmod,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+92a9f8c0f1f2,ESCU - Linux Auditd Kernel Module Using Rmmod Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+9403ec6e1812,ESCU - Linux Auditd Hidden Files And Directories Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+9403ec6e1812,ESCU - Linux Auditd Hidden Files And Directories Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+9403ec6e1812,ESCU - Linux Auditd Hidden Files And Directories Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+9403ec6e1812,ESCU - Linux Auditd Hidden Files And Directories Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+9403ec6e1812,ESCU - Linux Auditd Hidden Files And Directories Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*touch *"", ""*mkdir *"", ""*vim *"", ""*vi *"", ""*nano *"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+9403ec6e1812,ESCU - Linux Auditd Hidden Files And Directories Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+9403ec6e1812,ESCU - Linux Auditd Hidden Files And Directories Creation - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,a0,raw_audit,evidence,"a0 IN ( 
+            ""ash"", ""*/ash"", 
+            ""bash"", ""*/bash"", 
+    ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,a1,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,a2,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,a3,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,argv0,escU_derived_eval,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,argv1,escU_derived_eval,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,audit_event_id,TA_ixe_compat,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,c_option_index,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,command_arg,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,cwd,raw_audit,evidence,"cwd IN ( 
+            ""/app"", 
+            ""/app/*"", 
+            ""/dev/sh...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,dev,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,exe,raw_audit,evidence,"exe IN ( 
+            ""*/ash"", 
+            ""*/bash"", 
+            ""*/busy...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,exec_args,escU_derived_eval,evidence,derived/used in pipeline,string,multivalue,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,fish_command_index,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,key,raw_audit,evidence,"key = ""process_creation"" 
+        success=""yes"" 
+        exe IN ( 
+      ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,parent_pid,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,pid,raw_audit,evidence,derived/used in pipeline,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,ppid,raw_audit,evidence,derived/used in pipeline,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,shell_argv,escU_derived_eval,evidence,derived/used in pipeline,string,multivalue,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,shell_argv0,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,shell_command,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,shell_exec,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,shell_path,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,shell_pid,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,success,raw_audit,evidence,"success = ""yes"" 
+        exe IN ( 
+            ""*/ash"", 
+            ""*/bash""...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,syscall_name,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+        key=""process_creation"" 
+        success=""yes"" 
+   ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+963787394eeb,ESCU - Linux Auditd Shell from Web or Application Directory - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+EXECVE+SYSCALL,working_directory,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+991cd20fc3c1,ESCU - Linux Auditd Add User Account Type - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,ADD_USER,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+991cd20fc3c1,ESCU - Linux Auditd Add User Account Type - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,ADD_USER,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+991cd20fc3c1,ESCU - Linux Auditd Add User Account Type - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,ADD_USER,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+991cd20fc3c1,ESCU - Linux Auditd Add User Account Type - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,ADD_USER,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+991cd20fc3c1,ESCU - Linux Auditd Add User Account Type - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,ADD_USER,res,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+991cd20fc3c1,ESCU - Linux Auditd Add User Account Type - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,ADD_USER,type,raw_audit,evidence,type = ADD_USER,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+a0bdc52e7bc0,ESCU - Linux Auditd Preload Hijack Library Calls - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a0bdc52e7bc0,ESCU - Linux Auditd Preload Hijack Library Calls - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a0bdc52e7bc0,ESCU - Linux Auditd Preload Hijack Library Calls - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a0bdc52e7bc0,ESCU - Linux Auditd Preload Hijack Library Calls - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a0bdc52e7bc0,ESCU - Linux Auditd Preload Hijack Library Calls - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command = ""*LD_PRELOAD*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+a0bdc52e7bc0,ESCU - Linux Auditd Preload Hijack Library Calls - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a0bdc52e7bc0,ESCU - Linux Auditd Preload Hijack Library Calls - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,comm = whoami,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe = ""*/whoami""",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,type = SYSCALL comm=whoami,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+a470b95a0f06,ESCU - Linux Auditd Whoami User Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+aae1b6ca5b83,ESCU - Linux Auditd Find Credentials From Password Managers - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+aae1b6ca5b83,ESCU - Linux Auditd Find Credentials From Password Managers - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+aae1b6ca5b83,ESCU - Linux Auditd Find Credentials From Password Managers - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+aae1b6ca5b83,ESCU - Linux Auditd Find Credentials From Password Managers - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+aae1b6ca5b83,ESCU - Linux Auditd Find Credentials From Password Managers - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*find*"", ""*grep*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+aae1b6ca5b83,ESCU - Linux Auditd Find Credentials From Password Managers - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+aae1b6ca5b83,ESCU - Linux Auditd Find Credentials From Password Managers - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,a0,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,argv0,escU_derived_eval,derived,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,audit_id,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,auid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,code,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,execve_command,TA_ixe_compat,derived_or_key,derived/selected,string,single,,yes,absent_remains_absent,extraction-layer-only,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,process_name,escU_derived_rename,derived,grouping key,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,type,raw_audit,evidence,"type = EXECVE 
+""*php*""",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+b4b06892822f,ESCU - Linux Auditd Inline PHP Code Execution - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,uid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b50b6088d682,ESCU - Linux Auditd Service Started - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b50b6088d682,ESCU - Linux Auditd Service Started - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b50b6088d682,ESCU - Linux Auditd Service Started - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle IN (""*systemctl *"", ""*service *"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+b82ddb7f67d6,ESCU - Linux Auditd AI CLI Permission Override Activated - Rule,3,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b82ddb7f67d6,ESCU - Linux Auditd AI CLI Permission Override Activated - Rule,3,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+b82ddb7f67d6,ESCU - Linux Auditd AI CLI Permission Override Activated - Rule,3,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*gemini*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+ba2d02d94ed2,ESCU - Linux Auditd Setuid Using Setcap Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+ba2d02d94ed2,ESCU - Linux Auditd Setuid Using Setcap Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+ba2d02d94ed2,ESCU - Linux Auditd Setuid Using Setcap Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+ba2d02d94ed2,ESCU - Linux Auditd Setuid Using Setcap Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+ba2d02d94ed2,ESCU - Linux Auditd Setuid Using Setcap Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*setcap *"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+ba2d02d94ed2,ESCU - Linux Auditd Setuid Using Setcap Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+ba2d02d94ed2,ESCU - Linux Auditd Setuid Using Setcap Utility - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,cwd,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,name,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,nametype,raw_audit,evidence,"nametype IN (""NORMAL"", ""CREATE"", ""DELETE""))",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+bb00d6e97b6b,ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,type,raw_audit,evidence,"type = PATH nametype IN (""NORMAL"", ""CREATE"", ""DELETE""))",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+c2da614fc66e,ESCU - Linux Auditd File Permission Modification Via Chmod - Rule,15,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2da614fc66e,ESCU - Linux Auditd File Permission Modification Via Chmod - Rule,15,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2da614fc66e,ESCU - Linux Auditd File Permission Modification Via Chmod - Rule,15,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle = ""*chmod*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,"comm IN (""arp"", ""ifconfig"", ""ip"", ""netstat"", ""firewall-cmd"", ""ufw"", ""iptabl...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ip,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL comm IN (""arp"", ""ifconfig"", ""ip"", ""netstat"", ""firewall-cmd""...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+c2f40d3ff78a,ESCU - Linux Auditd System Network Configuration Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c8b3567fd965,ESCU - Linux Auditd Possible Access To Credential Files - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c8b3567fd965,ESCU - Linux Auditd Possible Access To Credential Files - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+c8b3567fd965,ESCU - Linux Auditd Possible Access To Credential Files - Rule,13,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle IN (""*shadow*"", ""*passwd*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,a0,raw_audit,evidence,"a0 IN ( 
+    ""4"", 
+    ""5"", 
+    ""6"", 
+    ""d"", 
+    ""f"", 
+    ""10"", 
+   ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,a1,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,key,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,request,escU_derived_eval,derived,grouping key,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,"success = yes 
+a0 IN ( 
+    ""4"", 
+    ""5"", 
+    ""6"", 
+    ""d"", 
+    ""f"", 
+   ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+SYSCALL=ptrace 
+success=yes 
+a0 IN ( 
+    ""4"", 
+    ""5"", 
+...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+d0beec693f4c,ESCU - Linux Auditd Cross-Process Ptrace Activity - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,"comm IN ( 
+    ""apache*"", 
+    ""bash"", 
+    ""caddy"", 
+    ""csh"", 
+    ""dash...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,parent_pid,escU_derived_eval,evidence,grouping key,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,referenced,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,process_name,escU_derived_rename,derived,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,shell_pid,escU_derived_eval,evidence,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+d17b3175cb9e,ESCU - Linux Auditd Web or Application Server Spawning a Shell - Rule,2,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+comm IN ( 
+    ""apache*"", 
+    ""bash"", 
+    ""caddy"", 
+    ...",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+d2eca5184e81,ESCU - Linux Auditd Stop Services - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,comm,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d2eca5184e81,ESCU - Linux Auditd Stop Services - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d2eca5184e81,ESCU - Linux Auditd Stop Services - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d2eca5184e81,ESCU - Linux Auditd Stop Services - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d2eca5184e81,ESCU - Linux Auditd Stop Services - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d2eca5184e81,ESCU - Linux Auditd Stop Services - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,type,raw_audit,evidence,type = SERVICE_STOP,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+d7738180628e,ESCU - Linux Auditd Find Ssh Private Keys - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d7738180628e,ESCU - Linux Auditd Find Ssh Private Keys - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d7738180628e,ESCU - Linux Auditd Find Ssh Private Keys - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d7738180628e,ESCU - Linux Auditd Find Ssh Private Keys - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d7738180628e,ESCU - Linux Auditd Find Ssh Private Keys - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*find*"", ""*grep*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+d7738180628e,ESCU - Linux Auditd Find Ssh Private Keys - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d7738180628e,ESCU - Linux Auditd Find Ssh Private Keys - Rule,11,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+d99f67d65e34,ESCU - Linux Auditd Unload Module Via Modprobe - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d99f67d65e34,ESCU - Linux Auditd Unload Module Via Modprobe - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d99f67d65e34,ESCU - Linux Auditd Unload Module Via Modprobe - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d99f67d65e34,ESCU - Linux Auditd Unload Module Via Modprobe - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d99f67d65e34,ESCU - Linux Auditd Unload Module Via Modprobe - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command = ""*modprobe*""",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+d99f67d65e34,ESCU - Linux Auditd Unload Module Via Modprobe - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+d99f67d65e34,ESCU - Linux Auditd Unload Module Via Modprobe - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+dad7fb201886,ESCU - Linux Auditd Sysmon Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,comm,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+dad7fb201886,ESCU - Linux Auditd Sysmon Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+dad7fb201886,ESCU - Linux Auditd Sysmon Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+dad7fb201886,ESCU - Linux Auditd Sysmon Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+dad7fb201886,ESCU - Linux Auditd Sysmon Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+dad7fb201886,ESCU - Linux Auditd Sysmon Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,type,raw_audit,evidence,"type = SERVICE_STOP unit IN (""sysmon"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+dad7fb201886,ESCU - Linux Auditd Sysmon Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,unit,raw_audit,evidence,"unit IN (""sysmon"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,comm = lsmod,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,type = SYSCALL comm=lsmod,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+daf1de255ee8,ESCU - Linux Auditd Kernel Module Enumeration - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+de93c5429c1a,ESCU - Linux Auditd File And Directory Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,argc,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+de93c5429c1a,ESCU - Linux Auditd File And Directory Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,comm,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+de93c5429c1a,ESCU - Linux Auditd File And Directory Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+de93c5429c1a,ESCU - Linux Auditd File And Directory Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,exe,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+de93c5429c1a,ESCU - Linux Auditd File And Directory Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,execve_command,TA_ixe_compat,derived_or_key,"execve_command IN (""*grep*"", ""*find*"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch
+de93c5429c1a,ESCU - Linux Auditd File And Directory Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+de93c5429c1a,ESCU - Linux Auditd File And Directory Discovery - Rule,9,DA-ESS-ContentUpdate/default/savedsearches.conf,,process_name,escU_derived_rename,derived,derived/used in pipeline,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+df3d639b4d74,ESCU - Linux Auditd Auditd Daemon Start - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_START,auid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+df3d639b4d74,ESCU - Linux Auditd Auditd Daemon Start - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_START,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+df3d639b4d74,ESCU - Linux Auditd Auditd Daemon Start - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_START,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+df3d639b4d74,ESCU - Linux Auditd Auditd Daemon Start - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_START,op,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+df3d639b4d74,ESCU - Linux Auditd Auditd Daemon Start - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_START,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+df3d639b4d74,ESCU - Linux Auditd Auditd Daemon Start - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_START,res,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+df3d639b4d74,ESCU - Linux Auditd Auditd Daemon Start - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_START,type,raw_audit,evidence,type = DAEMON_START,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+e1c10a5ec4c6,ESCU - Linux Auditd Rapid Host Enumeration - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,a0,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+e1c10a5ec4c6,ESCU - Linux Auditd Rapid Host Enumeration - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+e1c10a5ec4c6,ESCU - Linux Auditd Rapid Host Enumeration - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+e1c10a5ec4c6,ESCU - Linux Auditd Rapid Host Enumeration - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,ip,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+e1c10a5ec4c6,ESCU - Linux Auditd Rapid Host Enumeration - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,EXECVE,type,raw_audit,evidence,type = EXECVE,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,"comm IN (""crontab"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,"exe IN (""*/crontab"")) success=yes",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,success = yes,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,"syscall IN (""rename"", ""execve"") (comm IN (""crontab"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL syscall IN (""rename"", ""execve"") (comm IN (""crontab"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f14452be4a00,ESCU - Linux Auditd Edit Cron Table Parameter - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,"uid IN (""daemon""))",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,auid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,comm,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,dest,escU_derived_rename,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,ppid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,process_name,escU_derived_rename,derived,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,subj,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,success,raw_audit,evidence,"success = ""yes"" 
+( 
+    syscall IN (""59"", ""221"", ""11"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,syscall,raw_audit,evidence,"syscall IN (""59"", ""221"", ""11"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,type,raw_audit,evidence,"type = SYSCALL 
+success=""yes"" 
+( 
+    syscall IN (""59"", ""221"", ""11"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f153dcf680ea,ESCU - Linux Auditd Process Image Change Under Same PID - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,SYSCALL,uid,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,audit_id,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,cwd,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,host,raw_audit,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,msg,raw_audit,evidence,referenced,string,single,,no,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,name,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,nametype,raw_audit,evidence,referenced,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f4ae957c1297,ESCU - Linux Auditd Preload Hijack Via Preload File - Rule,12,DA-ESS-ContentUpdate/default/savedsearches.conf,CWD+PATH,type,raw_audit,evidence,type = PATH,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f68cc1dc57e2,ESCU - Linux Auditd Auditd Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,comm,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f68cc1dc57e2,ESCU - Linux Auditd Auditd Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f68cc1dc57e2,ESCU - Linux Auditd Auditd Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,exe,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f68cc1dc57e2,ESCU - Linux Auditd Auditd Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f68cc1dc57e2,ESCU - Linux Auditd Auditd Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f68cc1dc57e2,ESCU - Linux Auditd Auditd Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,type,raw_audit,evidence,"type = SERVICE_STOP unit IN (""auditd"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f68cc1dc57e2,ESCU - Linux Auditd Auditd Service Stop - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,SERVICE_STOP,unit,raw_audit,evidence,"unit IN (""auditd"")",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,auid,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,key,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,op,raw_audit,evidence,"op IN ( 
+    ""add_rule"", 
+    ""remove_rule"" 
+)",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,res,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,ses,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,subj,raw_audit,evidence,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f81b83d74fb7,ESCU - Linux Auditd Rules Removed at Runtime - Rule,1,DA-ESS-ContentUpdate/default/savedsearches.conf,CONFIG_CHANGE,type,raw_audit,evidence,"type = CONFIG_CHANGE 
+op IN ( 
+    ""add_rule"", 
+    ""remove_rule"" 
+)",string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f983e05fa7af,ESCU - Linux Auditd Auditd Daemon Abort - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_ABORT,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f983e05fa7af,ESCU - Linux Auditd Auditd Daemon Abort - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_ABORT,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f983e05fa7af,ESCU - Linux Auditd Auditd Daemon Abort - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_ABORT,op,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f983e05fa7af,ESCU - Linux Auditd Auditd Daemon Abort - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_ABORT,pid,raw_audit,evidence,grouping key,number,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f983e05fa7af,ESCU - Linux Auditd Auditd Daemon Abort - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_ABORT,res,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+f983e05fa7af,ESCU - Linux Auditd Auditd Daemon Abort - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_ABORT,type,raw_audit,evidence,type = DAEMON_ABORT,string,single,,yes,exclude_if_required,,untested_for_rule_branch
+f983e05fa7af,ESCU - Linux Auditd Auditd Daemon Abort - Rule,6,DA-ESS-ContentUpdate/default/savedsearches.conf,DAEMON_ABORT,uid,raw_audit,evidence,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+fe0e10b31b73,ESCU - Linux Auditd Service Restarted - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,dest,escU_derived_rename,context,grouping key,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+fe0e10b31b73,ESCU - Linux Auditd Service Restarted - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,host,raw_audit,context,derived/used in pipeline,string,single,,yes,absent_remains_absent,,untested_for_rule_branch
+fe0e10b31b73,ESCU - Linux Auditd Service Restarted - Rule,10,DA-ESS-ContentUpdate/default/savedsearches.conf,,proctitle,TA_ixe_compat/TA_nix,derived_or_key,"proctitle IN (""*systemctl *"", ""*service *"")",string,single,,yes,exclude_if_required,extraction-layer-only,untested_for_rule_branch

@@ -1,3 +1,5 @@
+> 2026-12-27 follow-up: the production qualification decision is **NOT READY**; see [PRODUCTION-QUALIFICATION.md](PRODUCTION-QUALIFICATION.md) for the current gate matrix and evidence. This file remains the historical baseline.
+
 # Live validation — 2026-12-26
 
 The single-root pilot passed record retrieval and acceleration controls. It is not ready to replace the released model or ESCU searches.

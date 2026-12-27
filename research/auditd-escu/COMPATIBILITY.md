@@ -1,3 +1,5 @@
+> 2026-12-27 follow-up: the production qualification decision is **NOT READY**; see [PRODUCTION-QUALIFICATION.md](PRODUCTION-QUALIFICATION.md) for the current gate matrix and evidence. This file remains the historical baseline.
+
 # ESCU compatibility — 2026-12-27
 
 This follow-up supersedes the source and field gaps in the initial pilot for the measured window. It does not certify every detection.

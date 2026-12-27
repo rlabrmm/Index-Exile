@@ -1,10 +1,11 @@
 # Index Exile: Linux audit data in Splunk
 
-Choose the approach by the question you need to answer:
+**Production:** install only the apps under `build/apps` using the [installation guide](docs/INSTALL.md). See the [GitHub release notes](docs/GITHUB-RELEASE.md) for the distribution scope. [Research](research/README.md) is for isolated labs.
 
 | Approach | Purpose | Start here |
 | --- | --- | --- |
 | Standalone Linux_Auditd model (main release) | Search Linux audit records by type using the extended Linux TA and a dedicated model. | [Installation](docs/INSTALL.md) · [Design](docs/DESIGN.md) |
+| Native auditd and ESCU (research) | Compare the released model with single-root Study and Compat prototypes. | [Study](research/auditd-escu/README.md) · [Qualification blockers](research/auditd-escu/PRODUCTION-QUALIFICATION.md) |
 | Auditbeat and CIM Endpoint (research) | Evaluate how much process and file activity can be represented in the existing CIM model, and which Linux ESCU detections work with it. | [Study](research/auditbeat-endpoint/README.md) · [Field coverage](research/auditbeat-endpoint/FIELD-COVERAGE.md) · [ESCU compatibility](research/auditbeat-endpoint/ESCU-COMPATIBILITY.md) · [Verification](research/auditbeat-endpoint/VERIFICATION.md) |
 
 The approaches are independent. The build, packaging and validation instructions below apply to the standalone model. The research files are optional lab materials.
@@ -30,7 +31,7 @@ Current extension: **1.0.1**. See [auditd extraction fix](docs/RELEASE-1.0.1.md)
 - `skills/convert-linux-auditd-rules/SKILL.md`: rule conversion and human approval agent.
 - `docs`: design, installation, manual dataset addition, updates and validation procedures.
 
-The committed baseline contains no app `local/` directories, local metadata, raw events, source application exports, or package archives. Its manifests exclude local application settings.
+The production build excludes local settings and metadata. The example ESCU macro override in research is lab-only.
 
 ## Use
 
