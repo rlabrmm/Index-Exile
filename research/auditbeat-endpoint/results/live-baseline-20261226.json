@@ -1,0 +1,338 @@
+{
+  "mode": "baseline",
+  "mock_only": false,
+  "status": "baseline_defect_reproduced",
+  "window": {
+    "start": 1798286143,
+    "end": 1798286178
+  },
+  "scope": {
+    "index": "linux",
+    "sourcetype": "ixe:auditbeat"
+  },
+  "probes": {
+    "preflight_raw": {
+      "raw": "13256"
+    },
+    "main_index_leakage": {
+      "count": "0"
+    },
+    "processes_false": {
+      "events": "3558"
+    },
+    "processes_true": {
+      "events": "3558"
+    },
+    "filesystem_false": {
+      "events": "2031"
+    },
+    "filesystem_true": {
+      "events": "2031"
+    },
+    "minimal_by_control": {
+      "groups": "2501",
+      "events": "2501"
+    },
+    "full_by_no_fillnull": {
+      "groups": "0"
+    },
+    "full_by_fillnull_null": {
+      "groups": "2501"
+    },
+    "isolated_proc_zero_by.parent_process_exec": {
+      "groups": "0"
+    },
+    "isolated_proc_zero_by.parent_process_guid": {
+      "groups": "0"
+    },
+    "isolated_proc_zero_by.parent_process_path": {
+      "groups": "0"
+    },
+    "isolated_proc_zero_by.process_guid": {
+      "groups": "0"
+    },
+    "isolated_proc_zero_by.process_hash": {
+      "groups": "0"
+    },
+    "isolated_proc_zero_by.process_integrity_level": {
+      "groups": "0"
+    },
+    "isolated_fs_zero_by.file_access_time": {
+      "groups": "0"
+    },
+    "isolated_fs_zero_by.file_create_time": {
+      "groups": "0"
+    },
+    "isolated_fs_zero_by.image": {
+      "groups": "0"
+    },
+    "isolated_fs_zero_by.process_guid": {
+      "groups": "0"
+    },
+    "isolated_fs_zero_by.process_id": {
+      "groups": "0"
+    },
+    "isolated_fs_zero_by.tag": {
+      "groups": "0"
+    },
+    "non_unknown.Processes.parent_process_name": {
+      "count": "0"
+    },
+    "non_unknown.Processes.original_file_name": {
+      "count": "0"
+    },
+    "non_unknown.Filesystem.user": {
+      "count": "0"
+    },
+    "other_source_control.auditd": {
+      "count": "0"
+    }
+  },
+  "assertions": [
+    {
+      "name": "preflight_positive",
+      "ok": true,
+      "detail": "raw=13256"
+    },
+    {
+      "name": "main_index_leakage",
+      "ok": true,
+      "detail": "main_index_leakage expected 0 got 0"
+    },
+    {
+      "name": "processes_false",
+      "ok": true,
+      "detail": "processes_false expected >0 got 3558"
+    },
+    {
+      "name": "processes_true",
+      "ok": true,
+      "detail": "processes_true expected >0 got 3558"
+    },
+    {
+      "name": "filesystem_false",
+      "ok": true,
+      "detail": "filesystem_false expected >0 got 2031"
+    },
+    {
+      "name": "filesystem_true",
+      "ok": true,
+      "detail": "filesystem_true expected >0 got 2031"
+    },
+    {
+      "name": "minimal_by_control",
+      "ok": true,
+      "detail": "minimal_by_control expected >0 got 2501"
+    },
+    {
+      "name": "full_by_no_fillnull",
+      "ok": true,
+      "detail": "full_by_no_fillnull expected 0 got 0"
+    },
+    {
+      "name": "full_by_fillnull_null",
+      "ok": true,
+      "detail": "full_by_fillnull_null expected >0 got 2501"
+    },
+    {
+      "name": "isolated_proc_zero_by.parent_process_exec",
+      "ok": true,
+      "detail": "isolated_proc_zero_by.parent_process_exec expected 0 got 0"
+    },
+    {
+      "name": "isolated_proc_zero_by.parent_process_guid",
+      "ok": true,
+      "detail": "isolated_proc_zero_by.parent_process_guid expected 0 got 0"
+    },
+    {
+      "name": "isolated_proc_zero_by.parent_process_path",
+      "ok": true,
+      "detail": "isolated_proc_zero_by.parent_process_path expected 0 got 0"
+    },
+    {
+      "name": "isolated_proc_zero_by.process_guid",
+      "ok": true,
+      "detail": "isolated_proc_zero_by.process_guid expected 0 got 0"
+    },
+    {
+      "name": "isolated_proc_zero_by.process_hash",
+      "ok": true,
+      "detail": "isolated_proc_zero_by.process_hash expected 0 got 0"
+    },
+    {
+      "name": "isolated_proc_zero_by.process_integrity_level",
+      "ok": true,
+      "detail": "isolated_proc_zero_by.process_integrity_level expected 0 got 0"
+    },
+    {
+      "name": "isolated_fs_zero_by.file_access_time",
+      "ok": true,
+      "detail": "isolated_fs_zero_by.file_access_time expected 0 got 0"
+    },
+    {
+      "name": "isolated_fs_zero_by.file_create_time",
+      "ok": true,
+      "detail": "isolated_fs_zero_by.file_create_time expected 0 got 0"
+    },
+    {
+      "name": "isolated_fs_zero_by.image",
+      "ok": true,
+      "detail": "isolated_fs_zero_by.image expected 0 got 0"
+    },
+    {
+      "name": "isolated_fs_zero_by.process_guid",
+      "ok": true,
+      "detail": "isolated_fs_zero_by.process_guid expected 0 got 0"
+    },
+    {
+      "name": "isolated_fs_zero_by.process_id",
+      "ok": true,
+      "detail": "isolated_fs_zero_by.process_id expected 0 got 0"
+    },
+    {
+      "name": "isolated_fs_zero_by.tag",
+      "ok": true,
+      "detail": "isolated_fs_zero_by.tag expected 0 got 0"
+    },
+    {
+      "name": "non_unknown.Processes.parent_process_name",
+      "ok": true,
+      "detail": "non_unknown.Processes.parent_process_name expected 0 got 0"
+    },
+    {
+      "name": "non_unknown.Processes.original_file_name",
+      "ok": true,
+      "detail": "non_unknown.Processes.original_file_name expected 0 got 0"
+    },
+    {
+      "name": "non_unknown.Filesystem.user",
+      "ok": true,
+      "detail": "non_unknown.Filesystem.user expected 0 got 0"
+    },
+    {
+      "name": "other_source_control.auditd",
+      "ok": true,
+      "detail": "other_source_control.auditd recorded"
+    },
+    {
+      "name": "summary_modes_agree",
+      "ok": true,
+      "detail": "Processes 3558/3558; Filesystem 2031/2031"
+    },
+    {
+      "name": "expect.processes_false",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.processes_true",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.filesystem_false",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.filesystem_true",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.minimal_by_control",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.full_by_no_fillnull",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.full_by_fillnull_null",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.main_index_leakage",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.non_unknown.Processes.parent_process_name",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.non_unknown.Processes.original_file_name",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.non_unknown.Filesystem.user",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_proc_zero_by.parent_process_exec",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_proc_zero_by.parent_process_guid",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_proc_zero_by.parent_process_path",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_proc_zero_by.process_guid",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_proc_zero_by.process_hash",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_proc_zero_by.process_integrity_level",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_fs_zero_by.file_access_time",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_fs_zero_by.file_create_time",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_fs_zero_by.image",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_fs_zero_by.process_guid",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_fs_zero_by.process_id",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.isolated_fs_zero_by.tag",
+      "ok": true,
+      "detail": "matched"
+    }
+  ]
+}

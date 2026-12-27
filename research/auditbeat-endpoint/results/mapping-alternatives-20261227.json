@@ -1,0 +1,31 @@
+{
+  "evidence_id": "EV-V3-BASELINE",
+  "window": {
+    "start": 1798286143,
+    "end": 1798286178
+  },
+  "fim_events": 2031,
+  "mapping_comparison": {
+    "events": "2031",
+    "current_file_name_present": "1031",
+    "path_basename_present": "2031",
+    "proposed_file_name_present": "2031",
+    "existing_values_changed": "0"
+  },
+  "proposed_local_props_change": "EVAL-file_name = coalesce('file.name', replace('file.path', \"^.*/\", \"\"))",
+  "authorization": "reviewed local copy under Dev/research/auditbeat-endpoint only; production TA config unchanged",
+  "by_alternatives": {
+    "historical_live_baseline": {
+      "original_full_by_no_fillnull_groups": 0,
+      "original_full_by_fillnull_null_groups": 2501,
+      "reduced_by_groups": 2501,
+      "isolated_zero_field_by_all_0": true
+    },
+    "new_workload_full": {
+      "original_full_by_no_fillnull_groups_baseline_result": 0,
+      "reduced_by_groups": 2487,
+      "fillnull_null_groups": 2487,
+      "expected_ground_truth": 2500
+    }
+  }
+}

@@ -1,0 +1,3446 @@
+{
+  "input_name": "escu_linux_dependency_allowlist_v1",
+  "input_schema_version": 1,
+  "input_fingerprint": "da7d5ac901356c9d57b42ca438617416894c1d6c535e3cebed09e4ebf97dfe93",
+  "coverage_fingerprint": "ec08a3a6ad16a3bf853af138f3ee6e8b601c8636401b1052cf24afc059f26de0",
+  "predictions_frozen_before_historical_comparison": true,
+  "observed_event_loss_included": false,
+  "independent_field_percentages_do_not_imply_joint_coverage": true,
+  "rule_count": 263,
+  "verdict_counts": {
+    "predicted_group_collapse_without_fillnull": 144,
+    "not_compatible_as_written": 109,
+    "review_required": 7,
+    "predicted_selection_loss": 1,
+    "windows_only_values": 2
+  },
+  "rules": [
+    {
+      "anon_id": "RULE-0272A224BC6C",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-02D80FFD1D19",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-02E28E312838",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-03FE39BE90C0",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-047E4AD81890",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_zero_or_missing:Processes._time"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-04E257B26841",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:sysmon-linux-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-06B88A88852B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-07390F7C3D7C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-074875F8B8B2",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-07B9DE34CBF5",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-08008638C653",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-08E9CC6385BB",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-097E15A32649",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-0B39344FE8E9",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-0BC07B03DAF8",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-0C7BAC023A3C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-0E015AAA6915",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:linux-syslog"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-0EB7432FE4FF",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-0F72C530C295",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-104E841C6C3C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-115A78C3FC78",
+      "verdict": "review_required",
+      "reasons": [
+        "unsupported_syntax_join_union_transaction"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-127B6B2CC122",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-12D39A847207",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-14864B5C7A90",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-1545C38A72FC",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-15C1DC1C645D",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-15D658851F9B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-17016F1D3BEB",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:linux-syslog"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-17C4717DF109",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-199E6A091F05",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-1A5903DDBF51",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-1ACAB7F9FF4A",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-1AE7A49C1A54",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:osquery-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-1AF38D75240A",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-1B54953D5103",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-1BEAB874B425",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-1E2B4A64D6D9",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-2074D20A8CBB",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-212B06A51617",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-223E4C576C00",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-2306119CE163",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-2434D5F99E1C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-2506CDCD7D47",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-26E3B0FE97A5",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-27B961D1DBDC",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-298B4002A5A7",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-2AC70D2B5ADC",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-2BBEC21BB800",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-2CC380A14DF8",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:sysmon-linux-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-2CD29F712418",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-2CD369E308D2",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-2E4A28B2D3A3",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-300320A4CCD3",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-3459FD04474E",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-3526D62E9A3A",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-3585E2341764",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-362F39DF1FE7",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-363499CCF14A",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-36B59D60D78D",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:sysmon-linux-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-375CF310E926",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-3885CEA49E7A",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-39DECC6BB854",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-3B095F2860A2",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-3C0F469BEEAA",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-3E92C6027547",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4070CEAE74BE",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4315BB0343DA",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-47672C86EBD5",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-4871AA1189A0",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-48ED25CBE27C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-4AD7838AC375",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4ADFDC15CAEA",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-4CAF53612F27",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4CF2FE43D03C",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4D1A4D88F702",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4D7F447B91EE",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4E3A780541A0",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-4ECB8D37CFBB",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4F2768B8E088",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:linux-syslog"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-4F7F4ADE6505",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-4FAF592D0948",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-50A226C7C200",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-5373D486D148",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-54E96FAC0563",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-563F5A585A51",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-5926E1FCDDF5",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-59D7E49583E7",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-5AC07281FE06",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-5B518D02E8CA",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-5B8E69F81773",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-5BC7063A9929",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-5BFEC644A2D8",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-5C959973C10B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-5CD4D73EFE44",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-600B53DB4F82",
+      "verdict": "predicted_selection_loss",
+      "reasons": [
+        "selection_unmatchable"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ],
+      "branch_statuses": [
+        "unmatchable"
+      ]
+    },
+    {
+      "anon_id": "RULE-6139C421AC9B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-6165FEB1242A",
+      "verdict": "review_required",
+      "reasons": [
+        "unsupported_syntax_join_union_transaction"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-6305E4E2E7C6",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-638FECB38EE5",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-64155B3E40BB",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-66A3B194BF8F",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-67616173C5DA",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_zero_or_missing:Processes._time"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-676DAF9BEF83",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-68274956017C",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-686464CB492E",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-69B54B72FDE2",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-69E5C402511F",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:linux-syslog"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-6CD4BA872694",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-6D3684F7B50B",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-6EC5FD258A76",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7102C6B596B6",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-7234C6FC18D7",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_zero_or_missing:Filesystem._time",
+        "by_zero_or_missing:Filesystem.process_guid"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-72EE7D824B03",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:linux-syslog"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7402DCC54DA4",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-751911878456",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-75627A13A1F0",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-762F1D9AFDA3",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-77FCFDCE15AF",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-78316EB4A69C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7852800D9736",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:osquery-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-78C4687CBFAA",
+      "verdict": "review_required",
+      "reasons": [
+        "unsupported_syntax_join_union_transaction"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-79DCE9BEEAD9",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:osquery-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7A3E676AF3F8",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7A8FF281E710",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:sysmon-linux-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7AB13C64220E",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7B30C1982E5D",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-7DD4A53F7E89",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-7E9D1CD6F2DC",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-7EBED336239E",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7EE686E607B7",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7F40162FB5DF",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-7F46B23FEBF2",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-8105381A9352",
+      "verdict": "windows_only_values",
+      "reasons": [
+        "windows_only_value_pattern"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-8165F95C8111",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-82A045F40B83",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-8333A2CF4E3D",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-86B6139841C9",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-87703D8E1FFB",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-880BE04C8AA4",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-880D7C1AD910",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-8859A049EA5F",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-891395D1A55D",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-8B9179F27C69",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-8E4DE8CC6CA8",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-8EAB1F3D6FA5",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-8EC9D62339A0",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-8F8769226464",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-8FF4C9B0C04F",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-903740585CF4",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-907E893BD9B0",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-90C3EF556B88",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-90FFF633F8CD",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-9179D80D44FE",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-9401C49D49D4",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-94C09914DE05",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-95751B95A1A4",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-95D2DC1C9D3C",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-96BB65AD757B",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-972E3568234F",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-97A58A1C9173",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-98373E88A70B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-987875B4606B",
+      "verdict": "review_required",
+      "reasons": [
+        "no_independent_tstats_dependency_model"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-9C27080966F2",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-9FADC72F9620",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-A052E29CFC80",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-A066B432BF51",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-A0FBFD8FE799",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-A125C92E8F0B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-A2516AD7D5FA",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-A288E529AF84",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-A2932AF17C62",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-A3FD114B335C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-A46FB255AA52",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-A7BAAAC095A5",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-AADABB3CA6EE",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-ADFB7329DFC1",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-AE06A4A16E20",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-AE388D842820",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-AE90EBDE583C",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-AEE3AF1CE3A5",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-B099B1140DF7",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B1B8ADF91904",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B29AAA64A2DB",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B34FB3856ACC",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B3A0E19F0927",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B3D3AC46947F",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B43933D9900A",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B4F6D2431F3D",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B58E33594C97",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B644B43BB7B4",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-B79A0F98D9E3",
+      "verdict": "review_required",
+      "reasons": [
+        "unsupported_syntax_join_union_transaction"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-B80070F7E487",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B8E8BD7D4C34",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-B938C1638F15",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-BA0407CBB023",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-BA67B2E35A28",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-BB21A7F9E3EF",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-BCB59B9C99EB",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-BCCA3088D93B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-C0318A0DCE7F",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-C0FF5083D71B",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-C39A659ADFE1",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-C4557C5B7BD8",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-C49F5ABFEF81",
+      "verdict": "review_required",
+      "reasons": [
+        "unsupported_syntax_join_union_transaction"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-C4B53A04602D",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-C5427DB3B3FD",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-C6B137AB3EBA",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-C70A4F12D82A",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-C7961820F0D8",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-C9DB352DD25E",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-CBF317E1871B",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-CCEA0681FEB4",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_hash"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-CE178B2E7FE2",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-D348AFFA53FF",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-D4C277F628A7",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-D4C80B66DEBF",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-D571AEC04863",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-D67A42713B4C",
+      "verdict": "review_required",
+      "reasons": [
+        "unsupported_syntax_join_union_transaction"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-D99343A306EC",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-D9E24E4B4880",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-DB886E33E26A",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-DB9EE3C5A132",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-DD13D0EBE855",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-DE4DECF3FD0D",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:linux-syslog"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-DEBBAAC630A9",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-E0308B26BDD3",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-E095F7FAAC8C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-E0CD975D1F95",
+      "verdict": "windows_only_values",
+      "reasons": [
+        "windows_only_value_pattern"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E2C6508F4A67",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E482BEA35623",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E48945641215",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E5292FEEC007",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E598CF9DAC60",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E75F1AAF8ABC",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E8029FCA9D53",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-E99084947394",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-ED5F84079D3E",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-ED957608C9D5",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-EDCA2E020143",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-EE60FF77BBCE",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-EE9CB87F3B74",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-EF796C448C34",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-EF9CF2651B47",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-F033CF08B159",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_zero_or_missing:Filesystem._time",
+        "by_zero_or_missing:Filesystem.process_guid"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-F071002247F8",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-F207145CC158",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_partial_sparse:Filesystem.file_size",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_acl",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-F29919F04318",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-F2BC3C0FB92D",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-F38B85E458B2",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-F4608CB4F16C",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-F4708679DAF7",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Filesystem.file_hash",
+        "by_partial_sparse:Filesystem.file_modify_time",
+        "by_partial_sparse:Filesystem.file_name",
+        "by_zero_or_missing:Filesystem.file_access_time",
+        "by_zero_or_missing:Filesystem.file_create_time",
+        "by_zero_or_missing:Filesystem.process_guid",
+        "by_zero_or_missing:Filesystem.process_id",
+        "by_zero_or_missing:Filesystem.user"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-F7A1F4D5421A",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-F7BA7CC8FD09",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-F9B20A5821B6",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-F9EA8DC1ACB8",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_hash"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-FB62B88F6CB2",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-FBBBB1BB9EBE",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:osquery-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-FCDEFB2CB2BA",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-FCFA0E9617A6",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-FD3C59557E15",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-FDCACF3B3B82",
+      "verdict": "predicted_group_collapse_without_fillnull",
+      "reasons": [
+        "by_partial_sparse:Processes.process_guid",
+        "by_partial_sparse:Processes.process_hash",
+        "by_zero_or_missing:Processes.original_file_name",
+        "by_zero_or_missing:Processes.parent_process",
+        "by_zero_or_missing:Processes.parent_process_exec",
+        "by_zero_or_missing:Processes.parent_process_guid",
+        "by_zero_or_missing:Processes.parent_process_name",
+        "by_zero_or_missing:Processes.parent_process_path",
+        "by_zero_or_missing:Processes.process_integrity_level"
+      ],
+      "evidence_refs": [
+        "EV-V3-BASELINE"
+      ]
+    },
+    {
+      "anon_id": "RULE-FDFB7CE87DD5",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:auditd-raw"
+      ],
+      "evidence_refs": []
+    },
+    {
+      "anon_id": "RULE-FFC9B2669646",
+      "verdict": "not_compatible_as_written",
+      "reasons": [
+        "source_not_emitted:other-unmapped"
+      ],
+      "evidence_refs": []
+    }
+  ]
+}

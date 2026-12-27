@@ -65,3 +65,26 @@ dest_bunit, dest_category, dest_priority, dest_requires_av, dest_should_timesync
 2. Correlate parent and actor evidence using host, time and process identity. Do not substitute file ownership for the acting user.
 3. Derive missing names from paths where possible. Check whether hashes and metadata were captured before moves and deletions. Preserve missing values when evidence is unavailable.
 4. Repeat the [acceptance searches](README.md#acceptance-and-rollback) with a fresh test directory and compare both acceleration modes. This workload did not evaluate Ports, Services or Registry.
+
+
+## V3 independent acceptance workload — 2026-12-27
+
+The v3 500-iteration workload ran the same five commands (`touch`, `stat`, `mv`, `sha256sum`, `rm`) against unique marker paths in a dedicated temporary directory. Commands were executed as an unprivileged user and were independently counted from `/var/log/audit/audit.log*`, not from Auditbeat or Splunk.
+
+| Evidence | Value |
+| --- | ---: |
+| Independent audit.log EXECVE target commands | 2,500 (500 per command) |
+| Expected unique auditd serials | 2,500 |
+| Indexed marker-scoped Auditbeat target events | 2,487 (99.48%) |
+| Indexed `Endpoint.Processes` marker target events (raw/summary) | 2,487 / 2,487 |
+| Missing target serials checked in retained spool files | 13 absent (0 found) |
+| Missing target serials absent from index (all-day query) | 13 |
+| `Endpoint.Filesystem` marker events | 0 (workload touched only `/tmp`, outside file_integrity watches) |
+| `index=main` leakage | 0 |
+| Linux_Auditd raw `linux_audit` marker EXECVE lines retained | 668 (plus 798 PATH lines) from rotated audit.log.1/.3, incomplete cohort |
+
+Note: for the full workload the authoritative independent check is the serial-level comparison between audit.log and the index; 13 serials were absent from index and, on a later spool scan, also absent from the retained spool files. Auditbeat monitoring showed nonzero/flux `reassembler_seq_gaps` during the burst, while kernel `auditctl -s` reported `lost 0` and `backlog 0`; the gap metric value is not used as an exact loss count because it showed integer-overflow-like values. A separate 200-iteration diagnostic workload later showed all 1,000 expected serials in the spool after delayed flush, so the loss is not deterministic.
+
+**Observed mapping behavior on the new workload:** reduced 8-field `BY` returned `2487` groups/events; full ESCU-style 20-field `BY` with `fillnull_value="null"` also returned `2487` groups/events; without `fillnull_value` the full `BY` would collapse groups as in baseline. No mapping change can recover the 13 missing collector events, and no placeholder values were fabricated.
+
+**Evidence-backed local mapping alternative:** on the historical 2,031-event file_integrity cohort, `file.path` was present on all 2,031 events while `file.name` was present on 1,031. Search-time equivalent evaluation of `EVAL-file_name = coalesce('file.name', replace('file.path', "^.*/", ""))` produced 2,031 populated names with 0 existing values changed. This alternative is documented in the reviewed local `props.conf`; production `TA-ixe-endpoint` was not changed. Parent process identity, original file name, integrity level, file actor, ACL and hash-before-move/deletion remain unsupported without a genuine source.

@@ -1,18 +1,15 @@
 {
   "generated_at": "2026-12-27T00:00:00+03:30",
+  "schema_version": 3,
   "run_ids": [
-    "historical-load-2026-12-26T15:25:43+0330",
-    "api-readonly-2026-12-26-window",
-    "offline-fixtures-2026-12-27"
+    "v3-verified-baseline",
+    "hist-20261226-load"
   ],
   "versions": {
     "splunk": "10.4.2 build 33c3bf42cd73",
-    "escu": "6.13.0 build 20261217212146",
-    "es": "8.3.0",
-    "cim": "6.4.0",
-    "ta_nix": "10.4.0",
-    "auditbeat": "9.5.9",
-    "kernel": "Linux 5.15.0-191-generic"
+    "kernel": "Linux 5.15.0-191-generic",
+    "os": "Ubuntu 22.04.4 LTS",
+    "auditbeat": "9.5.9"
   },
   "time_bounds": {
     "load_window_start_epoch": 1798286143,
@@ -20,39 +17,53 @@
     "timezone": "+03:30"
   },
   "source_fingerprints": {
-    "escu_savedsearches_rows": 2391,
-    "escu_classification_rows": 2309,
-    "compat_rules": 267,
-    "matrix_rows": 3255,
-    "matrix_unique_fields": 318
+    "rule_input_sha256": "da7d5ac901356c9d57b42ca438617416894c1d6c535e3cebed09e4ebf97dfe93",
+    "predictions_sha256": "dedbdceebfce4f64990bc5ca943798e038ff9db8c1f6728bf7b0ef4d08d6606e",
+    "measurements_sha256": "f08badaa1a84fccac00bdf4b3e797c97d18949ca309d27c149bd72d8745e4519",
+    "allowlist_rules": 263,
+    "allowlist_dependencies": 3260
   },
   "cohort_definitions": {
-    "whole_window_raw": "index=linux sourcetype=ixe:auditbeat in load window (all modules)",
-    "target_commands": "process_name in touch/stat/mv/sha256sum/rm AND process working directory under dedicated test path (historical report; not re-derived from raw here)",
-    "cim_processes": "Endpoint.Processes where sourcetype=ixe:auditbeat",
-    "cim_filesystem": "Endpoint.Filesystem where sourcetype=ixe:auditbeat"
+    "whole_window": "index=linux sourcetype=ixe:auditbeat in load window (all modules)",
+    "controlled_process_predicate": "Endpoint.Processes where sourcetype=ixe:auditbeat and target-process-name IN predicate; BY-group probe only",
+    "hist_target_commands": "historical reported 2500-command workload; limited, not re-attributed"
   },
   "commands_no_secrets": [
-    "python3 tests/offline_field_audit.py --real-matrix <private-compat_final.json> --out <out>",
-    "python3 tests/live_readonly_check.py --self-test --out <out>",
-    "python3 tests/live_readonly_check.py --user <user> --base https://<splunk-mgmt>:8089 --start 1798286143 --end 1798286178 --out <out> (interactive password; verified TLS only)"
+    "python3 tests/build_rule_input.py --saved-searches <private> --dependency-matrix <private> --knowledge <private>",
+    "python3 tests/build_measurements.py --canonical-probes <private-canonical-probes.json>",
+    "python3 tests/offline_field_audit.py --self-test --out results/gate1-self-test.json",
+    "python3 tests/offline_field_audit.py",
+    "python3 tests/build_reports.py --private-compat <private-compat_final.json>",
+    "python3 tests/build_reports.py --verify --out-corruption <path>",
+    "python3 tests/live_readonly_check.py --mode baseline --expect results/profiles/baseline-20261226.json --base https://<host>:8089 --ca-pem <trusted-ca.pem> --tls-cn <cert-cn> --out results/live-baseline-20261226.json",
+    "python3 tests/live_readonly_check.py --mode acceptance --expect results/profiles/acceptance-20261227-full.json --base https://<host>:8089 --ca-pem <trusted-ca.pem> --tls-cn <cert-cn> --out results/live-acceptance-20261227-full.json"
   ],
   "evidence_availability": {
-    "historical_load_report": "available (sanitized summary in FIELD-COVERAGE.md)",
-    "api_readonly_window": "available (aggregate counts only)",
-    "ssh_sudo_host_checks": "blocked (authentication failure)",
-    "raw_audit_log_corroboration": "blocked (no SSH)",
-    "new_500_iteration_test": "not_run",
-    "transcript_session_e18307cd": "missing at recorded path; not used"
+    "verified_tls": "yes (OpenSSL full chain + hostname verification; legacy v1 CA requires -partial_chain)",
+    "ssh_sudo_host_facts": "yes (sanitized; credentials session-only)",
+    "live_baseline": "yes (results/live-baseline-20261226.json)",
+    "new_500_iteration_workload": "run (500 iterations; independent ground truth 2500)",
+    "remediation_acceptance": "failed: 13/2500 target events absent from spool and index",
+    "historical_iteration_364_audit_log_trace": "expired: audit.log retention rotated past historical load window",
+    "new_iteration_364_ndjson_trace": "captured (9 audit serials, 21 NDJSON lines including scaffolding)",
+    "matched_benchmark": "partial_blocked (measured lag/cpu/rss/disk/latency/queue; repeated index-lag, isolated Linux_Auditd resource, license attribution, steady-state blocked)"
   },
   "artifact_checksums": {
-    "benchmark.csv": "33cd6003a1df8545b2bb8e520d7f411c25660a69314993c9d6d594b850f0ff1c",
-    "checks.json": "94274b46f6486ae31b9b5920de79a00bf855f0b819458fbdfd137e4aeb28a410",
-    "dependencies.csv": "d10be4a931bec0f1ec74adea7656f8a867c125e5468f30ec7b859d877019bcea",
-    "fields.csv": "389e9dda4754dda5e43f9bde952a2c6e4f5f7af0e0bcfc16eccdb65c97ff1bc8",
-    "rules.csv": "56a4f748a07db39d3b6cdb41ec836daacd41ed826b0db53281a7482bdaae9b98",
-    "schema.json": "2422f003b7ee605ac6155fd9a41b76bcc1bbb31e2df2a248e99ab9d641b53ffd",
-    "live-self-test.json": "55dcf887fb2608e1c69639d32676a646dd7a0d86aa55fb7d36aab459b7e8547e",
-    "offline-fixtures.json": "f64ded9e9e70d40d0e2f7e085eb1dfe6771b4f278022f6869506779b4c9a3e92"
+    "benchmark.csv": "51d0c9bb61088657848400a1fa0486ddc056c156147ac28160ef381e0fe6ead9",
+    "benchmark.json": "f0e08cc6053880effdff968252cd75581c26b690c8129a230f182b1e0c57f648",
+    "checks.json": "ea4f9a8bb805b897389004e867cf06a6c2468ca82b334cbb6b4a904972105eff",
+    "dependencies.csv": "a4828f77f34d26923c5fa9e539dcf02e8d5c7590415c8d945e82db3a71cea690",
+    "fields.csv": "52b314b2fb002a74e9866774cd166e2bf46501bdfe1ea812b4176b6c22278a36",
+    "gate1-self-test.json": "5c8f1f40bb9bc7d0e26651811b5cfac7c7f22cb418e5b658231c803e47f64970",
+    "live-acceptance-20261227-full.json": "29023d4d8f36d4e1059c950c6e25df33465647e1e06943636ad0ba793c17e109",
+    "live-baseline-20261226.json": "fc22b1e1c45c47ccd7e4f758d2054f4cfe8560e15d8f3e8ace1d6f51e0afbc83",
+    "live-self-test.json": "7a4229914320f8fc8183e3fe05cb86673ed5fb936b027b618352ee074176bdaf",
+    "mapping-alternatives-20261227.json": "86dbcb7ec0c2d372d6354582f1f7413fd7e0a711de2ef24b3823984520371de1",
+    "measurements.v1.json": "a03e778e2d5dcb049f39004819eea1c952706b956ede88feefe339a238be06af",
+    "predictions.v1.json": "886b81737d363163d7201f50e8329148bae80a9f9094e27d0ff329fb510d3c9a",
+    "rule_input.v1.json": "7dc5be37d2df570dc6a7b695dafe14555573bee56c60c5082d73f9339f18f6c1",
+    "rules.csv": "8cbd514f8ff59bdd15c0467d896a18a43c13e3c9219267e5ae63f39629c75c5d",
+    "schema.json": "906d7a54b25f9ec87b3e6e2f38bc4050b3e8e5ee4d5951f540e9f5b8cda9982a",
+    "verdict-diff.csv": "bcbe1c0216943575247116471c38851686382e16d6708a9f278341ea8e984302"
   }
 }

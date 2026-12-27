@@ -1,1 +1,72 @@
-{"self_test": "PASS", "exit_paths": [0, 1, 2]}
+{
+  "self_test": "PASS",
+  "mock_only": true,
+  "checks": [
+    {
+      "name": "defect_passes_baseline",
+      "ok": true
+    },
+    {
+      "name": "defect_fails_acceptance",
+      "ok": true
+    },
+    {
+      "name": "repaired_passes_acceptance",
+      "ok": true
+    },
+    {
+      "name": "empty_positive",
+      "ok": true
+    },
+    {
+      "name": "volume_limit",
+      "ok": true
+    },
+    {
+      "name": "contamination",
+      "ok": true
+    },
+    {
+      "name": "api_error_in_200",
+      "ok": true
+    },
+    {
+      "name": "partial_response",
+      "ok": true
+    },
+    {
+      "name": "timeout",
+      "ok": true
+    },
+    {
+      "name": "conflicting_profile_rejected",
+      "ok": true
+    },
+    {
+      "name": "mixed_profile_rejected",
+      "ok": true
+    },
+    {
+      "name": "persist_pass",
+      "ok": true
+    },
+    {
+      "name": "persist_fail",
+      "ok": true
+    },
+    {
+      "name": "persist_block",
+      "ok": true
+    }
+  ],
+  "failed": [],
+  "failure_details": {
+    "defect_fails_acceptance": [
+      {
+        "name": "reviewed_target_fidelity_full_by_fillnull",
+        "ok": false,
+        "detail": "groups=60 events=60 ground_truth_groups=10"
+      }
+    ]
+  }
+}

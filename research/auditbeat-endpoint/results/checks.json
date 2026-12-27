@@ -1,133 +1,126 @@
 {
-  "generated_at": "2026-12-27T00:00:00+03:30",
-  "status": "INCOMPLETE",
-  "reason": "Mandatory live host evidence blocked (SSH/sudo auth failure); no new 500-iteration test; TLS cert-name verification unavailable in lab. Offline fixes and mocked live-runner checks passed.",
+  "status": "BLOCKED",
+  "statuses": {
+    "software_tests": "PASS",
+    "inventory_evaluation": "PASS",
+    "live_baseline": "baseline_defect_reproduced",
+    "remediation_acceptance": "failed",
+    "benchmark": "PARTIAL_BLOCKED",
+    "historical_iteration_364_audit_log_trace": "EXPIRED_NOT_AVAILABLE"
+  },
+  "reason": "Verified-TLS baseline reproduced; verified-TLS acceptance failed on real observed event loss 13/2500 despite mapping probes agreeing; benchmark partially measured with blocked steady-state/repeat metrics. Never estimated or hidden.",
   "checks": [
     {
-      "name": "offline_fixture_schema_and_regressions",
+      "name": "gate1_independence_and_regressions",
       "status": "PASS",
-      "expected": "all fixtures pass; invalid schema rejected",
-      "actual": "13/13 passed"
+      "expected": "all controlled-change/label-invariance checks pass",
+      "actual": "22 checks, failed=[]"
     },
     {
-      "name": "offline_real_matrix_same_engine",
+      "name": "allowlist_and_measurement_table",
       "status": "PASS",
-      "expected": "same evaluator runs on recovered normalized matrix",
-      "actual": "total=267 counts={lost_matches:148,not_compatible_as_written:116,windows_only_values:2,compatible_with_context_loss:1}"
+      "expected": "no historical keys; relevant roles/operators independently parsed from SPL; unique keys; exclusive categories; no ambiguous scope",
+      "actual": "rules=263 deps=3260 measurements=71"
     },
     {
-      "name": "live_runner_self_test_exit_paths",
+      "name": "frozen_prediction_fingerprints",
       "status": "PASS",
-      "expected": "mocked failures + exit paths 0/1/2 exercised",
+      "expected": "predictions frozen before historical comparison",
       "actual": {
-        "self_test": "PASS",
-        "exit_paths": [
-          0,
-          1,
-          2
+        "predicted_group_collapse_without_fillnull": 144,
+        "not_compatible_as_written": 109,
+        "review_required": 7,
+        "predicted_selection_loss": 1,
+        "windows_only_values": 2
+      }
+    },
+    {
+      "name": "verified_tls_live_baseline",
+      "status": "PASS_WITH_LIMITATIONS",
+      "expected": "baseline defect reproduced on verified TLS; not acceptance",
+      "actual": {
+        "status": "baseline_defect_reproduced",
+        "assertions": 49,
+        "full_by_no_fillnull_groups": "0",
+        "minimal_by_control_groups": "2501"
+      }
+    },
+    {
+      "name": "mapping_alternatives_search_time_verified",
+      "status": "PASS_WITH_LIMITATIONS",
+      "expected": "evidence-backed local props alternative only; production config unchanged",
+      "actual": {
+        "events": "2031",
+        "current_file_name_present": "1031",
+        "path_basename_present": "2031",
+        "proposed_file_name_present": "2031",
+        "existing_values_changed": "0"
+      }
+    },
+    {
+      "name": "verified_tls_remediation_acceptance",
+      "status": "failed",
+      "expected": "marker-scoped independent audit.log ground truth 2500; all mapping and negative-control assertions pass",
+      "actual": {
+        "status": "failed",
+        "assertions": 20,
+        "failed_assertions": [
+          "expect.full_by_fillnull_null",
+          "independent_ground_truth_process_count",
+          "independent_ground_truth_processes_dataset_count",
+          "independent_ground_truth_reduced_by_groups",
+          "reviewed_target_fidelity_full_by_fillnull"
+        ],
+        "failed_details": [
+          {
+            "name": "expect.full_by_fillnull_null",
+            "ok": false,
+            "detail": "groups expected 2500 got 2487; events expected 2500 got 2487"
+          },
+          {
+            "name": "independent_ground_truth_process_count",
+            "ok": false,
+            "detail": "indexed=2487 serials=2487 ground_truth=2500"
+          },
+          {
+            "name": "independent_ground_truth_processes_dataset_count",
+            "ok": false,
+            "detail": "tstats_processes=2487/2487 ground_truth=2500"
+          },
+          {
+            "name": "independent_ground_truth_reduced_by_groups",
+            "ok": false,
+            "detail": "groups=2487 ground_truth=2500"
+          },
+          {
+            "name": "reviewed_target_fidelity_full_by_fillnull",
+            "ok": false,
+            "detail": "groups=2487 events=2487 ground_truth_groups=2500"
+          }
         ]
       }
     },
     {
-      "name": "historical_window_probe",
-      "status": "PASS_WITH_LIMITATIONS",
-      "expected": "reproduced control-vs-full BY behavior on bounded window",
+      "name": "bounded_full_500_iteration_workload",
+      "status": "PASS",
+      "expected": "500 iterations, independent audit.log ground truth, marker-scoped measurements",
       "actual": {
-        "processes_false": {
-          "events": "3558"
-        },
-        "processes_true": {
-          "events": "3558"
-        },
-        "filesystem_false": {
-          "events": "2031"
-        },
-        "filesystem_true": {
-          "events": "2031"
-        },
-        "minimal_by_control": {
-          "groups": "2501",
-          "events": "2501"
-        },
-        "full_es_by": {
-          "groups": "0"
-        },
-        "isolated_proc_zero_by": {
-          "parent_process_exec": {
-            "groups": "0"
-          },
-          "parent_process_guid": {
-            "groups": "0"
-          },
-          "parent_process_path": {
-            "groups": "0"
-          },
-          "process_guid": {
-            "groups": "0"
-          },
-          "process_hash": {
-            "groups": "0"
-          },
-          "process_integrity_level": {
-            "groups": "0"
-          }
-        },
-        "isolated_fs_zero_by": {
-          "file_access_time": {
-            "groups": "0"
-          },
-          "file_create_time": {
-            "groups": "0"
-          },
-          "image": {
-            "groups": "0"
-          },
-          "process_guid": {
-            "groups": "0"
-          },
-          "process_id": {
-            "groups": "0"
-          },
-          "tag": {
-            "groups": "0"
-          }
-        },
-        "non_unknown_counts": {
-          "Processes.parent_process_name": {
-            "count": "0"
-          },
-          "Processes.original_file_name": {
-            "count": "0"
-          },
-          "Filesystem.user": {
-            "count": "0"
-          },
-          "Filesystem.file_name": {
-            "count": "1031"
-          },
-          "Filesystem.file_hash": {
-            "count": "1030"
-          }
-        }
+        "expected_commands": 2500,
+        "indexed_auditbeat_target_events": 2487,
+        "observed_loss": 13,
+        "auditbeat_spool_loss": 13,
+        "linux_audit_raw_observed_execve": 668
       }
     },
     {
-      "name": "main_index_leakage_probe",
-      "status": "NOT_RUN_LIVE_RECHECK",
-      "expected": "index=main sourcetype=ixe:auditbeat count==0 in same window",
-      "actual": "not rerun after tool fix; historical evidence reported no main leakage"
-    },
-    {
-      "name": "ssh_host_identity_clock_disk_auditctl_btool",
-      "status": "BLOCKED",
-      "expected": "verified host facts",
-      "actual": "SSH/sudo authentication failed"
-    },
-    {
-      "name": "new_500_iteration_workload",
-      "status": "NOT_RUN",
-      "expected": "bounded smoke then 500-iteration run with stop thresholds",
-      "actual": "not run"
+      "name": "matched_auditbeat_vs_linux_auditd_benchmark",
+      "status": "PARTIAL_BLOCKED",
+      "expected": "repeated matched runs with CPU/RAM/disk/license/queue/loss/lag/search-latency/acceleration units and denominators",
+      "actual": {
+        "measured_metrics_present": true,
+        "blocked_metrics": 7,
+        "status": "PARTIAL_BLOCKED"
+      }
     }
   ]
 }

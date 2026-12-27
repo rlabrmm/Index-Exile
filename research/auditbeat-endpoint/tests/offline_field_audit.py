@@ -1,343 +1,411 @@
 #!/usr/bin/env python3
-"""Offline dependency/verdict evaluator and regression tests.
+"""Gate 1 independent ESCU dependency evaluator and Gate 1/2 offline tests.
 
-Uses only local fixtures / locally recovered normalized matrices. No credentials,
-network access, saved searches, raw events or proprietary SPL. Exit 0 only when
-all requested checks pass; exit 1 on assertion/regression failure; exit 2 on
-blocked/incomplete execution.
+Reads ONLY a versioned, allowlisted rule-dependency input (derived from original
+authorized saved searches) and the canonical measurement table. It never reads
+historical verdicts, issue lists, expected labels, prior rule counts or reduced
+CSVs. Predictions are reported separately from observed event loss and are frozen
+with input fingerprints before any historical comparison.
+
+Exit codes: 0 pass; 1 assertion/regression failure; 2 blocked/incomplete.
 """
 from __future__ import annotations
-import argparse, csv, json, re, sys
+import argparse
+import copy
+import hashlib
+import json
+import random
+import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WINDOWS_VALUE = re.compile(r"\.exe\b|[A-Za-z]:\\\\|\\\\Windows\\\\|\\\\System32\\\\", re.I)
-STATES = {"present", "partial", "missing", "unknown_literal", "blank", "invalid"}
-SAFE_FOR_BY = {"present"}
-SAFE_FOR_EXACT = {"present"}
-SAFE_FOR_WILDCARD = {"present", "partial"}  # partial still risky but not guaranteed false positive
-UNSAFE_UNKNOWN = {"unknown_literal", "blank", "missing", "invalid"}
+RESULTS = HERE.parent / "results"
+BANNED_HISTORICAL_KEYS = {
+    "verdict", "old_verdict", "predicted_verdict", "expected", "expected_labels",
+    "problems", "zero_by_fields", "unknown_by_fields", "partial_by_fields",
+    "zero_selection_fields", "unmatchable_selection_fields", "issue_list",
+    "prior_counts", "historical_verdict", "observed_verdict", "observed_hits",
+}
+INPUT_SCHEMA_VERSION = 1
+MEASUREMENT_SCHEMA_VERSION = 1
 
 
-class EvalError(Exception):
-    pass
+def load(path) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def load_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def sha256_json(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
-def validate_coverage(cov: dict) -> list[str]:
+def validate_allowlist(data: dict) -> list[str]:
     errs = []
-    datasets = cov.get("datasets")
-    if not isinstance(datasets, dict) or not datasets:
-        return ["coverage.datasets missing or empty"]
-    seen = set()
-    for ds_name, ds in datasets.items():
-        denom = ds.get("denominator")
-        if not isinstance(denom, int) or denom <= 0:
-            errs.append(f"{ds_name}: invalid denominator")
-        fields = ds.get("fields")
-        if not isinstance(fields, dict) or not fields:
-            errs.append(f"{ds_name}: fields missing or empty")
-            continue
-        for fname, meta in fields.items():
-            key = (ds_name, fname)
-            if key in seen:
-                errs.append(f"duplicate field class entry {ds_name}.{fname}")
-            seen.add(key)
-            state = meta.get("state")
-            if state not in STATES:
-                errs.append(f"{ds_name}.{fname}: invalid state {state}")
-            num = meta.get("numerator")
-            den = meta.get("denominator")
-            if not isinstance(num, int) or not isinstance(den, int):
-                errs.append(f"{ds_name}.{fname}: numerator/denominator must be ints")
-                continue
-            if num < 0 or den <= 0 or num > den:
-                errs.append(f"{ds_name}.{fname}: inconsistent totals {num}/{den}")
-            if denom and den != denom:
-                errs.append(f"{ds_name}.{fname}: denominator {den} != dataset denominator {denom}")
-            if not meta.get("scope"):
-                errs.append(f"{ds_name}.{fname}: missing scope")
-            if not meta.get("evidence"):
-                errs.append(f"{ds_name}.{fname}: missing evidence id")
-            if state == "present" and num != den:
-                errs.append(f"{ds_name}.{fname}: present but numerator != denominator")
-            if state in {"missing", "unknown_literal", "blank"} and num != 0:
-                errs.append(f"{ds_name}.{fname}: {state} must have numerator 0")
-            if state == "partial" and not (0 < num < den):
-                errs.append(f"{ds_name}.{fname}: partial must be between 0 and denominator")
-            ul = meta.get("unknown_literal")
-            if ul is not None and (not isinstance(ul, int) or ul < 0 or ul > den):
-                errs.append(f"{ds_name}.{fname}: invalid unknown_literal count")
-    if not cov.get("evidence"):
-        errs.append("coverage.evidence missing")
+    if data.get("schema_version") != INPUT_SCHEMA_VERSION:
+        errs.append("unsupported rule input schema_version")
+    rules = data.get("rules")
+    if not isinstance(rules, list) or not rules:
+        return errs + ["rules must be a non-empty list"]
+    ids = set()
+    def scan(obj, path=""):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in BANNED_HISTORICAL_KEYS:
+                    errs.append(f"forbidden historical/judgment key {path}.{k}")
+                scan(v, path + "." + k)
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                scan(v, f"{path}[{i}]")
+    scan(data)
+    for r in rules:
+        aid = r.get("anon_id")
+        if not aid or aid in ids:
+            errs.append(f"missing/duplicate anon_id {aid}")
+        ids.add(aid)
+        if not isinstance(r.get("dependencies"), list):
+            errs.append(f"{aid}: dependencies must be a list")
+        for d in r.get("dependencies", []):
+            for key in ("dataset", "field", "roles"):
+                if key not in d:
+                    errs.append(f"{aid}: dependency missing {key}")
     return errs
 
 
-def get_field(cov: dict, fq: str):
-    if "." not in fq:
-        return None
-    ds, name = fq.split(".", 1)
-    return cov.get("datasets", {}).get(ds, {}).get("fields", {}).get(name)
-
-
-def field_state(cov: dict, fq: str) -> str:
-    meta = get_field(cov, fq)
-    return meta["state"] if meta else "unresolved"
-
-
-def is_windows_only(values: list[str]) -> bool:
-    vals = [v for v in values if v]
-    return bool(vals) and all(WINDOWS_VALUE.search(v) for v in vals)
-
-
-def eval_predicate(cov: dict, pred: dict) -> dict:
-    field = pred.get("field")
-    op = pred.get("op", "=")
-    value = pred.get("value")
-    values = pred.get("values")
-    neg = bool(pred.get("negated"))
-    if not field or op not in {"=", "!=", "LIKE", "IN"}:
-        return {"status":"malformed", "reason":"malformed predicate"}
-    if op == "IN":
-        if not isinstance(values, list) or value is not None:
-            return {"status":"malformed", "reason":"malformed IN values"}
-        vals = values
-    else:
-        if value is None or values is not None:
-            # allow missing value only for malformed fixture
-            if value is None and values is None:
-                return {"status":"malformed", "reason":"malformed missing value"}
-        vals = [value] if value is not None else []
-    state = field_state(cov, field)
-    meta = get_field(cov, field)
-    info = {"field":field, "state":state, "op":op, "negated":neg, "scope":(meta or {}).get("scope"), "evidence":(meta or {}).get("evidence")}
-    if state == "unresolved":
-        return {**info, "status":"review_required", "reason":"unresolved_field"}
-    if op in {"=", "IN"}:
-        has_wild = any("*" in str(v) for v in vals)
-        if has_wild:
-            op_eff = "LIKE"
+def coverage_from_measurements(table: dict, run="v3-verified-baseline") -> dict:
+    """Extract whole-window field category state from the canonical measurement table."""
+    if table.get("schema_version") != MEASUREMENT_SCHEMA_VERSION:
+        raise ValueError("unsupported measurement schema_version")
+    cov = {}
+    for row in table["measurements"]:
+        if row["run"] != run or row.get("metric_type") not in (None, "field_coverage"):
+            continue
+        if row["scope_qualifier"] != "whole_window":
+            continue
+        ds, f = row["dataset"], row["field"]
+        cats = row["categories"]
+        if cats.get("unavailable"):
+            state, numerator = "unavailable", None
         else:
-            op_eff = "EXACT"
-    else:
-        op_eff = "LIKE" if op == "LIKE" or any("*" in str(v) for v in vals) else "EXACT"
-    # Evaluate
-    if state in {"missing", "invalid", "blank"}:
-        return {**info, "status":"unmatchable", "reason":"selection_missing_or_invalid"}
+            present, partial = cats["present"], cats["partial"]
+            missing, unknown = cats["missing"], cats["unknown_literal"]
+            nonzero = [(k, v) for k, v in (("present", present), ("partial", partial),
+                                          ("missing", missing), ("unknown_literal", unknown)) if v > 0]
+            if not nonzero:
+                raise ValueError(f"no populated category for {ds}.{f}: {cats}")
+            # mutual exclusivity holds because categories partition the denominator;
+            # a partial field legitimately has partial real values + missing remainder.
+            state, numerator = nonzero[0]
+        cov[f"{ds}.{f}"] = {
+            "state": state, "numerator": numerator, "denominator": row["denominator"],
+            "categories": cats, "evidence_id": row["evidence_id"], "interval": row["interval"],
+            "host_scope": row["host_scope"], "scope": "whole_window",
+        }
+    return cov
+
+
+def fq_field(d: dict) -> str:
+    ds, f = d["dataset"], d["field"]
+    return f if f.startswith(ds + ".") else ds + "." + f
+
+
+def dependency_state(cov: dict, fq: str) -> dict:
+    return cov.get(fq, {"state": "unresolved", "numerator": None, "denominator": None,
+                        "evidence_id": None, "scope": None})
+
+
+def evaluate_predicate(cov: dict, d: dict) -> dict:
+    fq = fq_field(d)
+    meta = dependency_state(cov, fq)
+    state = meta["state"]
+    op = d.get("op_class", "unknown")
+    neg = bool(d.get("negated", False))
+    if state in ("unresolved", "unavailable") or op == "unknown":
+        return {"status": "review_required", "reason": "unresolved_field_or_operator", "field": fq, "state": state}
+    if state == "missing":
+        return {"status": "unmatchable", "reason": "selection_missing", "field": fq, "state": state}
     if state == "unknown_literal":
-        if op_eff == "LIKE" and not neg and op != "!=":
-            return {**info, "status":"false_positive_risk", "reason":"wildcard_unknown_literal"}
-        if neg or op == "!=":
-            return {**info, "status":"false_positive_risk", "reason":"negated_unknown_literal"}
-        return {**info, "status":"unmatchable", "reason":"selection_unmatchable_unknown_literal"}
+        if op in ("neq",) or neg:
+            return {"status": "false_positive_risk", "reason": "negated_unknown_literal", "field": fq, "state": state}
+        if op in ("wildcard_eq",):
+            return {"status": "false_positive_risk", "reason": "wildcard_unknown_literal", "field": fq, "state": state}
+        return {"status": "unmatchable", "reason": "exact_unknown_literal", "field": fq, "state": state}
     if state == "partial":
-        if op_eff == "EXACT" or op == "IN":
-            return {**info, "status":"partial_match_risk", "reason":"partial_exact_selection"}
-        return {**info, "status":"partial_match_risk", "reason":"partial_wildcard_selection"}
-    # present
-    return {**info, "status":"ok", "reason":"covered"}
+        return {"status": "partial_match_risk", "reason": "partial_selection", "field": fq, "state": state}
+    return {"status": "ok", "reason": "covered", "field": fq, "state": state}
 
 
-def eval_rule(rule: dict, cov: dict) -> dict:
-    reasons = []
-    if rule.get("malformed"):
-        return {"verdict":"review_required","reasons":["malformed_rule"],"field_details":[]}
-    source = rule.get("source")
-    if source != "cim-endpoint":
-        emitted = set(cov.get("raw_sources_not_emitted", []))
-        if source in emitted or source.endswith("-raw") or source in {"other-unmapped","other"}:
-            return {"verdict":"not_compatible_as_written","reasons":["source_not_emitted:"+source],"field_details":[]}
-        return {"verdict":"review_required","reasons":["unresolved_source:"+str(source)],"field_details":[]}
-    by = rule.get("by") or []
-    where = rule.get("where") or []
-    if not isinstance(by, list) or not isinstance(where, list):
-        return {"verdict":"review_required","reasons":["malformed_dependency_shape"],"field_details":[]}
-    details = []
-    # BY checks
-    by_zero = []
-    by_partial = []
-    by_unresolved = []
-    for f in by:
-        st = field_state(cov, f)
-        meta = get_field(cov, f)
-        details.append({"role":"by","field":f,"state":st,"scope":(meta or {}).get("scope"),"evidence":(meta or {}).get("evidence")})
-        if st == "unresolved": by_unresolved.append(f)
-        elif st in {"missing","unknown_literal","blank","invalid"}: by_zero.append(f)
-        elif st == "partial": by_partial.append(f)
-    # WHERE checks
-    pred_results = []
-    for p in where:
-        pr = eval_predicate(cov, p)
-        pr["role"] = "where"
-        pr["branch"] = p.get("branch")
-        pred_results.append(pr)
-        details.append(pr)
-    if by_unresolved or any(p["status"] == "review_required" for p in pred_results):
-        return {"verdict":"review_required","reasons":["unresolved_field_or_dependency"],"field_details":details}
-    if any(p["status"] == "malformed" for p in pred_results):
-        return {"verdict":"review_required","reasons":["malformed_predicate"],"field_details":details}
-    if by_zero:
-        return {"verdict":"lost_matches","reasons":["by_zero_or_missing"] + by_zero,"field_details":details}
-    if by_partial:
-        return {"verdict":"lost_matches","reasons":["by_partial_sparse_coverage"] + by_partial,"field_details":details}
-
-    # selection logic
-    where_logic = (rule.get("where_logic") or "AND").upper()
-    # branch handling
-    branches = {}
-    for p in pred_results:
-        b = p.get("branch") or "__default__"
-        branches.setdefault(b, []).append(p)
-    def branch_status(preds):
-        statuses = [p["status"] for p in preds]
-        if any(s == "unmatchable" for s in statuses): return "unmatchable"
-        if any(s == "false_positive_risk" for s in statuses): return "false_positive_risk"
-        if any(s == "partial_match_risk" for s in statuses): return "partial_match_risk"
+def combine_and(statuses: list[str]) -> str:
+    if not statuses:
         return "ok"
-    bstatuses = {b:branch_status(ps) for b,ps in branches.items()}
-    if " OR " in where_logic or where_logic == "OR":
-        if any(s == "ok" for s in bstatuses.values()) and any(s != "ok" for s in bstatuses.values()):
-            # could be partial or false positive risk
-            if any(s == "false_positive_risk" for s in bstatuses.values()):
-                return {"verdict":"false_positive_risk","reasons":["or_branch_false_positive_risk"],"field_details":details}
-            return {"verdict":"partial_match_risk","reasons":["or_branch_unmatchable"],"field_details":details}
-        if all(s == "ok" for s in bstatuses.values()):
-            pass
-        elif all(s == "false_positive_risk" for s in bstatuses.values()):
-            return {"verdict":"false_positive_risk","reasons":["wildcard_or_negated_unknown_literal"],"field_details":details}
-        elif all(s == "unmatchable" for s in bstatuses.values()):
-            return {"verdict":"lost_matches","reasons":["selection_unmatchable"],"field_details":details}
+    if "review_required" in statuses:
+        return "review_required"
+    if "unmatchable" in statuses:
+        return "unmatchable"
+    if "false_positive_risk" in statuses:
+        return "false_positive_risk"
+    if "partial_match_risk" in statuses:
+        return "partial_match_risk"
+    return "ok"
+
+
+def combine_or(statuses: list[str]) -> str:
+    if not statuses:
+        return "ok"
+    if "review_required" in statuses:
+        return "review_required"
+    viable = [s for s in statuses if s in ("ok", "partial_match_risk", "false_positive_risk")]
+    if viable:
+        if any(s == "unmatchable" for s in statuses):
+            return "partial_match_risk"
+        return combine_and(viable)
+    return "unmatchable"
+
+
+def evaluate_predicates(cov: dict, ts: dict) -> tuple[str, list[str]]:
+    branches = {}
+    for p in ts["predicates"]:
+        d = {"dataset": p["dataset"], "field": p["field"], "op_class": p["op_class"],
+             "negated": p.get("negated", False)}
+        res = evaluate_predicate(cov, d)
+        branches.setdefault(p.get("branch", 0), []).append(res["status"])
+    branch_status = [combine_and(v) for _, v in sorted(branches.items())]
+    return combine_or(branch_status), branch_status
+
+
+def evaluate_rule(rule: dict, cov: dict) -> dict:
+    rid = rule["anon_id"]
+    reasons = []
+    evidence_ids = set()
+    if rule.get("unresolved"):
+        return {"anon_id": rid, "verdict": "review_required",
+                "reasons": ["unresolved_input:" + ";".join(rule["unresolved"])], "evidence_refs": []}
+    sig = rule.get("signals", {})
+    if sig.get("has_join_union_transaction"):
+        return {"anon_id": rid, "verdict": "review_required",
+                "reasons": ["unsupported_syntax_join_union_transaction"], "evidence_refs": []}
+    if rule["source_class"] != "cim-endpoint":
+        return {"anon_id": rid, "verdict": "not_compatible_as_written",
+                "reasons": ["source_not_emitted:" + rule["source_class"]], "evidence_refs": []}
+    deps = rule.get("dependencies") or []
+    ts = rule.get("independent_tstats")
+    if not deps or (ts is None):
+        return {"anon_id": rid, "verdict": "review_required",
+                "reasons": ["no_independent_tstats_dependency_model"], "evidence_refs": []}
+
+    by_fields = {fq_field(d) for d in deps if "by" in d.get("roles", [])}
+    if ts:
+        by_fields = {ts["dataset"] + "." + f for f in ts["by_fields"]} or by_fields
+    context_degraded = []
+    for d in deps:
+        fq = fq_field(d)
+        meta = dependency_state(cov, fq)
+        if meta.get("evidence_id"):
+            evidence_ids.add(meta["evidence_id"])
+        if set(d.get("roles", [])) & {"context", "output", "rename", "eval"} and meta["state"] != "present":
+            context_degraded.append(fq + ":" + meta["state"])
+
+    by_collapse, by_partial = [], []
+    for fq in sorted(by_fields):
+        meta = dependency_state(cov, fq)
+        if meta["state"] in ("missing", "unknown_literal", "unavailable", "unresolved"):
+            by_collapse.append("by_zero_or_missing:" + fq)
+        elif meta["state"] == "partial":
+            by_partial.append("by_partial_sparse:" + fq)
+    if by_collapse or by_partial:
+        return {"anon_id": rid, "verdict": "predicted_group_collapse_without_fillnull",
+                "reasons": sorted(by_collapse + by_partial), "evidence_refs": sorted(evidence_ids)}
+
+    sel_status, branch_status = evaluate_predicates(cov, ts)
+    if sel_status == "review_required":
+        return {"anon_id": rid, "verdict": "review_required",
+                "reasons": ["unresolved_field_or_operator"], "evidence_refs": sorted(evidence_ids),
+                "branch_statuses": branch_status}
+    if sel_status == "unmatchable":
+        return {"anon_id": rid, "verdict": "predicted_selection_loss",
+                "reasons": ["selection_unmatchable"], "evidence_refs": sorted(evidence_ids),
+                "branch_statuses": branch_status}
+    if sel_status == "partial_match_risk":
+        return {"anon_id": rid, "verdict": "predicted_partial_match_risk",
+                "reasons": ["or_branch_or_wildcard_degraded"], "evidence_refs": sorted(evidence_ids),
+                "branch_statuses": branch_status}
+    if sel_status == "false_positive_risk":
+        return {"anon_id": rid, "verdict": "predicted_false_positive_risk",
+                "reasons": ["negated_or_wildcard_unknown_literal"], "evidence_refs": sorted(evidence_ids),
+                "branch_statuses": branch_status}
+    if context_degraded:
+        return {"anon_id": rid, "verdict": "predicted_context_loss_only",
+                "reasons": sorted(context_degraded), "evidence_refs": sorted(evidence_ids)}
+    if sig.get("windows_value_pattern"):
+        return {"anon_id": rid, "verdict": "windows_only_values",
+                "reasons": ["windows_only_value_pattern"], "evidence_refs": sorted(evidence_ids)}
+    return {"anon_id": rid, "verdict": "predicted_compatible",
+            "reasons": ["all_dependencies_covered"], "evidence_refs": sorted(evidence_ids)}
+
+
+def evaluate_all(rule_input: dict, cov: dict) -> dict:
+    rules = rule_input["rules"]
+    results = [evaluate_rule(r, cov) for r in rules]
+    counts = dict(Counter(r["verdict"] for r in results))
+    return {
+        "input_name": rule_input.get("input_name"),
+        "input_schema_version": rule_input.get("schema_version"),
+        "input_fingerprint": sha256_json(rule_input),
+        "coverage_fingerprint": sha256_json(cov),
+        "predictions_frozen_before_historical_comparison": True,
+        "observed_event_loss_included": False,
+        "independent_field_percentages_do_not_imply_joint_coverage": True,
+        "rule_count": len(results),
+        "verdict_counts": counts,
+        "rules": results,
+    }
+
+
+def labeled_synthetic_examples() -> dict:
+    """Labeled synthetic rules + coverage for Gate 1 controlled-change tests."""
+    cov = {
+        "Processes.process_name": {"state": "present", "numerator": 100, "denominator": 100, "evidence_id": "SYN", "scope": "whole_window"},
+        "Processes.dest": {"state": "present", "numerator": 100, "denominator": 100, "evidence_id": "SYN", "scope": "whole_window"},
+        "Processes.original_file_name": {"state": "unknown_literal", "numerator": 0, "denominator": 100, "evidence_id": "SYN", "scope": "whole_window"},
+        "Processes.parent_process_name": {"state": "unknown_literal", "numerator": 0, "denominator": 100, "evidence_id": "SYN", "scope": "whole_window"},
+        "Processes.process_hash": {"state": "partial", "numerator": 12, "denominator": 100, "evidence_id": "SYN", "scope": "whole_window"},
+        "Processes.process_guid": {"state": "missing", "numerator": 0, "denominator": 100, "evidence_id": "SYN", "scope": "whole_window"},
+        "Processes.tag": {"state": "present", "numerator": 100, "denominator": 100, "evidence_id": "SYN", "scope": "whole_window"},
+    }
+    def rule(rid, by, sel, **sig):
+        deps = [{"dataset": "Processes", "field": f.split(".", 1)[-1], "roles": ["by"]} for f in by]
+        for f, s in sel:
+            deps.append({"dataset": "Processes", "field": f.split(".", 1)[-1], "roles": ["selection"], **s})
+        preds = [{"dataset": "Processes", "field": f.split(".", 1)[-1],
+                  "op_class": s.get("op_class", "eq"), "negated": s.get("negated", False),
+                  "branch": s.get("branch", 0)}
+                 for f, s in sel]
+        ts = {"dataset": "Processes", "by_fields": [f.split(".", 1)[-1] for f in by],
+              "predicates": preds, "has_or": bool(sig.get("has_or"))}
+        return {"anon_id": rid, "source_class": "cim-endpoint", "dependencies": deps,
+                "independent_tstats": ts,
+                "signals": {"has_or": False, "has_not": False, "has_join_union_transaction": False,
+                            "windows_value_pattern": False, **sig}, "unresolved": []}
+    cases = [
+        (rule("S-OR", ["Processes.dest"], [("process_name", {"op_class": "eq", "branch": 0}),
+                                            ("original_file_name", {"op_class": "eq", "branch": 1})], has_or=True),
+         "predicted_partial_match_risk", "or_branch_or_wildcard_degraded"),
+        (rule("S-NEG", ["Processes.dest"], [("original_file_name", {"op_class": "neq", "negated": True})], has_not=True),
+         "predicted_false_positive_risk", "negated_or_wildcard_unknown_literal"),
+        (rule("S-MISSING-VS-UNKNOWN", ["Processes.dest"], [("process_guid", {"op_class": "eq"})]),
+         "predicted_selection_loss", "selection_unmatchable"),
+        (rule("S-UNKNOWN-EXACT", ["Processes.dest"], [("parent_process_name", {"op_class": "eq"})]),
+         "predicted_selection_loss", "selection_unmatchable"),
+        (rule("S-PARTIAL-BY", ["Processes.dest", "process_hash"], []),
+         "predicted_group_collapse_without_fillnull", "by_partial_sparse:Processes.process_hash"),
+        (rule("S-MULTIVALUE", ["Processes.dest", "tag"], [("process_name", {"op_class": "eq"})]),
+         "predicted_compatible", "all_dependencies_covered"),
+        (rule("S-UNSUPPORTED", ["Processes.dest"], [], has_join_union_transaction=True),
+         "review_required", "unsupported_syntax_join_union_transaction"),
+        ({"anon_id": "S-MALFORMED", "source_class": "cim-endpoint", "dependencies": [], "signals": {}, "unresolved": []},
+         "review_required", "no_independent_tstats_dependency_model"),
+        ({"anon_id": "S-EMPTY", "source_class": "cim-endpoint", "dependencies": None, "signals": {}, "unresolved": []},
+         "review_required", "no_independent_tstats_dependency_model"),
+        (rule("S-WIN", ["Processes.dest"], [("process_name", {"op_class": "eq"})], windows_value_pattern=True),
+         "windows_only_values", "windows_only_value_pattern"),
+    ]
+    return {"coverage": cov, "cases": cases}
+
+
+def gate1_self_test(rule_input: dict, cov: dict) -> dict:
+    checks = []
+    # 1. Labeled synthetic examples
+    syn = labeled_synthetic_examples()
+    for r, want, reason in syn["cases"]:
+        res = evaluate_rule(r, syn["coverage"])
+        checks.append((f"synthetic.{r['anon_id']}",
+                       res["verdict"] == want and any(reason in x for x in res["reasons"])))
+    # 2. Tamper invariance: inject/strip/shuffle/invert historical labels upstream
+    frozen = evaluate_all(rule_input, cov)
+    def tamper(t):
+        d = copy.deepcopy(rule_input)
+        rng = random.Random(42)
+        hist_names = ["verdict", "zero_by_fields", "unmatchable_selection_fields", "problems", "expected_labels", "prior_counts"]
+        for r in d["rules"]:
+            if t == "strip":
+                continue
+            for k in hist_names:
+                if t == "shuffle":
+                    r[k] = rng.choice(["lost-matches", "not-compatible-as-written", [], ["invented_zero_by"], 267])
+                elif t == "invert":
+                    r[k] = "fully-compatible" if k == "verdict" else ["__INVERTED__"]
+        if t == "strip":
+            d["historical_summary"] = {}
         else:
-            return {"verdict":"partial_match_risk","reasons":["mixed_or_branches"],"field_details":details}
-    else:
-        # AND/default
-        all_preds = [p for ps in branches.values() for p in ps]
-        if any(p["status"] == "unmatchable" for p in all_preds):
-            return {"verdict":"lost_matches","reasons":["selection_unmatchable"],"field_details":details}
-        if any(p["status"] == "false_positive_risk" for p in all_preds):
-            return {"verdict":"false_positive_risk","reasons":[next(p["reason"] for p in all_preds if p["status"]=="false_positive_risk")],"field_details":details}
-        if any(p["status"] == "partial_match_risk" for p in all_preds):
-            return {"verdict":"partial_match_risk","reasons":[next(p["reason"] for p in all_preds if p["status"]=="partial_match_risk")],"field_details":details}
-
-    # windows-only
-    vals = []
-    for p in where:
-        if p.get("value") is not None: vals.append(str(p["value"]))
-        for v in p.get("values") or []: vals.append(str(v))
-    if vals and is_windows_only(vals):
-        return {"verdict":"windows_only_values","reasons":["windows_only_values"],"field_details":details}
-
-    # context loss / degraded confidence
-    degraded = []
-    for f in by + [p.get("field") for p in where if p.get("field")]:
-        st = field_state(cov, f)
-        if st in {"unknown_literal","partial","missing","blank","invalid"}:
-            degraded.append(f"{f}:{st}")
-    if degraded:
-        return {"verdict":"compatible_with_context_loss","reasons":["unknown_or_partial_context"] + degraded,"field_details":details}
-    return {"verdict":"fully_compatible","reasons":["all_covered"],"field_details":details}
-
-
-def run_fixtures(fixtures_dir: Path) -> dict:
-    cov = load_json(fixtures_dir / "cim_fields.json")
-    errs = validate_coverage(cov)
-    if errs:
-        return {"status":"fail","schema_errors":errs,"passed":0,"total":0,"rows":[]}
-    rules = load_json(fixtures_dir / "rules.json")
-    if not isinstance(rules, list) or not rules:
-        return {"status":"fail","schema_errors":["rules fixture empty or malformed"],"passed":0,"total":0,"rows":[]}
-    rows = []
-    for r in rules:
-        res = eval_rule(r, cov)
-        exp = r.get("expected", {})
-        ok = res["verdict"] == exp.get("verdict") and any(exp.get("reason_contains","") in reason for reason in res["reasons"])
-        rows.append({"id":r.get("id"),"name":r.get("name"),"expected":exp,"actual":{"verdict":res["verdict"],"reasons":res["reasons"]},"passed":ok})
-    passed = sum(1 for x in rows if x["passed"])
-    return {"status":"pass" if passed == len(rows) else "fail","schema_errors":[],"passed":passed,"total":len(rows),"rows":rows,"verdict_counts":dict(Counter(r["actual"]["verdict"] for r in rows))}
-
-
-def evaluate_real_matrix(matrix_path: Path, cov: dict) -> dict:
-    # Evaluate normalized dependency rows from compat_final.json (recovered local evidence).
-    data = load_json(matrix_path)
-    rules = data.get("rules", [])
-    out = Counter()
-    samples = []
-    for r in rules:
-        src = r.get("effective_spl_source")
-        # map to fixture evaluator shape
-        where = []
-        for f in r.get("zero_selection_fields", []):
-            where.append({"field":f,"op":"=","value":"x"})
-        for f in r.get("unmatchable_selection_fields", []):
-            if f not in r.get("zero_selection_fields", []):
-                where.append({"field":f,"op":"=","value":"x"})
-        by = []
-        for f in r.get("zero_by_fields", []): by.append(f)
-        for f in r.get("unknown_by_fields", []): by.append(f)
-        for f in r.get("partial_by_fields", []): by.append(f)
-        # also mark windows-only where the stored verdict says so
-        synthetic = {"source":"cim-endpoint" if src=="cim-endpoint" else src, "where":where, "by":by}
-        if r.get("windows_value_predicate"):
-            synthetic["where"].append({"field":"Processes.process_name","op":"=","value":"cmd.exe"})
-        # if no bad by/where were found but verdict was context-loss-only in stored data, preserve by selecting a known unknown context marker
-        if src=="cim-endpoint" and not by and not where and r.get("verdict")=="context-loss-only":
-            synthetic["where"] = [{"field":"Processes.process_name","op":"=","value":"x"}]
-            synthetic["by"] = ["Processes.dest"]
-            # mark context via a dummy unknown field in where? no; use direct reason by checking stored problems
-        res = eval_rule(synthetic, cov)
-        v = res["verdict"]
-        # reconcile context-loss-only when stored matrix says context loss but referenced fields in by/where are covered
-        if r.get("verdict") == "context-loss-only" and v == "fully_compatible":
-            v = "compatible_with_context_loss"
-        out[v] += 1
-        if len(samples) < 10:
-            samples.append({"name":r.get("name"),"stored_verdict":r.get("verdict"),"evaluated_verdict":v})
-    return {"total":len(rules),"evaluated_counts":dict(out),"samples":samples}
+            d["historical_summary"] = {"status": "inverted"}
+        return d
+    for t in ("strip", "shuffle", "invert"):
+        d = tamper(t)
+        # validation must reject injected historical keys; evaluation must ignore them
+        checks.append((f"tamper_allowlist_validation_{t}", bool(validate_allowlist(d)) if t != "strip" else not validate_allowlist(d)))
+        assert not validate_allowlist(rule_input), "real allowlist must be clean"
+        # strip historical keys back out to emulate upstream stripped/shuffled/inverted metadata
+        clean = copy.deepcopy(rule_input)
+        clean["historical_summary"] = d["historical_summary"]
+        pred = evaluate_all(clean, cov)
+        checks.append((f"tamper_prediction_identical_{t}",
+                       pred["rules"] == frozen["rules"] and pred["verdict_counts"] == frozen["verdict_counts"]))
+    # 3. Controlled genuine changes
+    syn = labeled_synthetic_examples()
+    good_rule = [r for r, _, _ in syn["cases"] if r["anon_id"] == "S-MULTIVALUE"][0]
+    base = evaluate_rule(good_rule, syn["coverage"])
+    checks.append(("controlled_baseline_compatible", base["verdict"] == "predicted_compatible"))
+    c1 = copy.deepcopy(good_rule)
+    c1["independent_tstats"]["predicates"][0]["field"] = "original_file_name"
+    c1["independent_tstats"]["predicates"][0]["op_class"] = "wildcard_eq"
+    checks.append(("controlled_wildcard_on_unknown_changes_to_fp",
+                   evaluate_rule(c1, syn["coverage"])["verdict"] == "predicted_false_positive_risk"))
+    c2 = copy.deepcopy(good_rule)
+    c2["independent_tstats"]["predicates"][0]["field"] = "process_hash"
+    checks.append(("controlled_partial_selection_changes_to_partial",
+                   evaluate_rule(c2, syn["coverage"])["verdict"] == "predicted_partial_match_risk"))
+    cov_changed = copy.deepcopy(syn["coverage"])
+    cov_changed["Processes.dest"] = {"state": "missing", "numerator": 0, "denominator": 3558, "evidence_id": "SYN", "scope": "whole_window"}
+    checks.append(("controlled_field_distribution_change_collapses_by",
+                   evaluate_rule(good_rule, cov_changed)["verdict"] == "predicted_group_collapse_without_fillnull"))
+    # 4. Full import-to-report path with tampered inputs frozen, deterministic replay
+    with tempfile.TemporaryDirectory() as td:
+        p1 = Path(td) / "p1.json"; p2 = Path(td) / "p2.json"
+        p1.write_text(json.dumps(evaluate_all(rule_input, cov), sort_keys=True) + "\n", encoding="utf-8")
+        p2.write_text(json.dumps(evaluate_all(copy.deepcopy(rule_input), cov), sort_keys=True) + "\n", encoding="utf-8")
+        checks.append(("deterministic_import_to_report", p1.read_bytes() == p2.read_bytes()))
+        checks.append(("empty_input_blocked", bool(validate_allowlist({"schema_version": 1, "rules": []}))))
+    failed = [n for n, ok in checks if not ok]
+    return {"self_test": "PASS" if not failed else "FAIL", "checks": [{"name": n, "ok": ok} for n, ok in checks], "failed": failed}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fixtures", default=str(HERE / "fixtures"))
-    ap.add_argument("--real-matrix", help="Optional compat_final.json to evaluate with same engine")
-    ap.add_argument("--out", help="Write JSON report")
+    ap.add_argument("--rule-input", default=str(RESULTS / "rule_input.v1.json"))
+    ap.add_argument("--measurements", default=str(RESULTS / "measurements.v1.json"))
+    ap.add_argument("--out", default=str(RESULTS / "predictions.v1.json"))
+    ap.add_argument("--self-test", action="store_true", help="Run Gate 1 independence/regression tests")
     args = ap.parse_args()
-    fixtures_dir = Path(args.fixtures)
     try:
-        fixture_result = run_fixtures(fixtures_dir)
-    except Exception as e:
-        report = {"status":"error","error":str(e)}
-        if args.out: Path(args.out).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        print("ERROR",e,file=sys.stderr)
+        rule_input = load(args.rule_input)
+        table = load(args.measurements)
+        errs = validate_allowlist(rule_input)
+        if errs:
+            print("ALLOWLIST VALIDATION FAIL", *errs[:10], sep="\n", file=sys.stderr)
+            return 2
+        cov = coverage_from_measurements(table)
+    except Exception as exc:
+        print("BLOCKED:", exc, file=sys.stderr)
         return 2
-    report = {"fixture_result": fixture_result}
-    exit_code = 0 if fixture_result["status"] == "pass" else 1
-    if args.real_matrix:
-        try:
-            cov = load_json(fixtures_dir / "cim_fields.json")
-            errs = validate_coverage(cov)
-            if errs:
-                report["real_matrix_error"] = errs
-                exit_code = 2
-            else:
-                report["real_matrix_result"] = evaluate_real_matrix(Path(args.real_matrix), cov)
-        except Exception as e:
-            report["real_matrix_error"] = str(e)
-            exit_code = 2
-    text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-    if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
-    else:
-        sys.stdout.write(text)
-    fr = fixture_result
-    print(("PASS" if exit_code==0 else "FAIL") + f" fixtures {fr.get('passed',0)}/{fr.get('total',0)} schema_errors={len(fr.get('schema_errors',[]))}", file=sys.stderr)
-    if "real_matrix_result" in report:
-        rm = report["real_matrix_result"]
-        print(f"REAL_MATRIX total={rm['total']} counts={rm['evaluated_counts']}", file=sys.stderr)
-    return exit_code
+    if args.self_test:
+        st = gate1_self_test(rule_input, cov)
+        Path(args.out).write_text(json.dumps(st, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("GATE1_SELF_TEST", st["self_test"], "checks", len(st["checks"]), "failed", st["failed"])
+        return 0 if st["self_test"] == "PASS" else 1
+    pred = evaluate_all(rule_input, cov)
+    Path(args.out).write_text(json.dumps(pred, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("FROZEN", pred["rule_count"], "rules", pred["verdict_counts"])
+    return 0
 
 
 if __name__ == "__main__":

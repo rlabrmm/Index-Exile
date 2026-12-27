@@ -1,0 +1,94 @@
+{
+  "self_test": "PASS",
+  "checks": [
+    {
+      "name": "synthetic.S-OR",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-NEG",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-MISSING-VS-UNKNOWN",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-UNKNOWN-EXACT",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-PARTIAL-BY",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-MULTIVALUE",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-UNSUPPORTED",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-MALFORMED",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-EMPTY",
+      "ok": true
+    },
+    {
+      "name": "synthetic.S-WIN",
+      "ok": true
+    },
+    {
+      "name": "tamper_allowlist_validation_strip",
+      "ok": true
+    },
+    {
+      "name": "tamper_prediction_identical_strip",
+      "ok": true
+    },
+    {
+      "name": "tamper_allowlist_validation_shuffle",
+      "ok": true
+    },
+    {
+      "name": "tamper_prediction_identical_shuffle",
+      "ok": true
+    },
+    {
+      "name": "tamper_allowlist_validation_invert",
+      "ok": true
+    },
+    {
+      "name": "tamper_prediction_identical_invert",
+      "ok": true
+    },
+    {
+      "name": "controlled_baseline_compatible",
+      "ok": true
+    },
+    {
+      "name": "controlled_wildcard_on_unknown_changes_to_fp",
+      "ok": true
+    },
+    {
+      "name": "controlled_partial_selection_changes_to_partial",
+      "ok": true
+    },
+    {
+      "name": "controlled_field_distribution_change_collapses_by",
+      "ok": true
+    },
+    {
+      "name": "deterministic_import_to_report",
+      "ok": true
+    },
+    {
+      "name": "empty_input_blocked",
+      "ok": true
+    }
+  ],
+  "failed": []
+}

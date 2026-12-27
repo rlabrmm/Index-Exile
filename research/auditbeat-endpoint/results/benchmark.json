@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-V3-BENCHMARK-20261227",
+  "status": "PARTIAL_BLOCKED",
+  "caveat": "Single-host lab measurement on 2026-12-27; burst workload was 500 iterations in 22.15s. UF input was throttled at maxKBps (~256 KB/s, log observed 259-261 kb/s), so Auditbeat ingest lag reflects queue backlog from this burst and is not a steady-state benchmark. Missing metrics are blocked, never estimated.",
+  "workloads": {
+    "full_500": {
+      "run_id": "v3-full-IXEV3FULL7B41",
+      "marker": "IXEV3FULL7B41",
+      "iterations": 500,
+      "expected_target_commands": 2500,
+      "start_epoch": 1798352107.060698,
+      "end_epoch": 1798352129.2116396,
+      "duration_s": 22.151,
+      "nonzero_rc": 0
+    },
+    "diag_200": {
+      "marker": "IXEV3DIAG5E8B",
+      "iterations": 200,
+      "expected_target_commands": 1000,
+      "spool_expected_ids": 1000,
+      "spool_found_ids": 1000,
+      "note": "spool complete after delayed flush; index-side not yet processed by throttled UF at measurement time",
+      "index_status": "blocked_pending_backlog"
+    },
+    "smoke_3": {
+      "marker": "IXEV3SMOKE9F2A",
+      "iterations": 3,
+      "expected_target_commands": 15,
+      "ground_truth_events": 15
+    },
+    "repeat_runs": {
+      "run_1": {
+        "marker": "IXEV3R1A20261227",
+        "iterations": 25,
+        "expected_target_commands": 125,
+        "ground_truth_events": 125,
+        "auditbeat_spool_found_immediate": 125,
+        "auditbeat_spool_found_after_delay": 125,
+        "linux_audit_execve_indexed": 127,
+        "linux_audit_all_marker_events_indexed": 277,
+        "linux_audit_lag_p50_s": 65.983,
+        "linux_audit_lag_max_s": 73.394,
+        "auditbeat_index_status": "not_indexed_within_observation_due_to_uf_backlog"
+      },
+      "run_2": {
+        "marker": "IXEV3R2B20261227",
+        "iterations": 25,
+        "expected_target_commands": 125,
+        "ground_truth_events": 125,
+        "auditbeat_spool_found": 125,
+        "linux_audit_indexed_within_initial_observation": "0 (pending/rotated; see blocked)"
+      }
+    }
+  },
+  "measured_metrics": {
+    "completeness": {
+      "auditbeat_full_indexed_target_events": {
+        "value": 2487,
+        "units": "events",
+        "denominator": 2500,
+        "status": "measured",
+        "evidence_ref": "EV-V3-ACCEPTANCE-FULL",
+        "note": "13 unique auditd serials absent from index and spool; collector-side observed loss 13/2500 = 0.52% under burst; auditctl lost=0; auditbeat monitoring showed nonzero/flux reassembler_seq_gaps (value not used as loss count because of integer overflow pattern)"
+      },
+      "auditbeat_full_missing_serials_count": {
+        "value": 13,
+        "units": "serials",
+        "denominator": 2500,
+        "status": "measured",
+        "evidence_ref": "EV-V3-ACCEPTANCE-FULL"
+      },
+      "auditbeat_repeat1_spool_complete": {
+        "value": 125,
+        "units": "events",
+        "denominator": 125,
+        "status": "measured",
+        "evidence_ref": "EV-V3-REPEAT-1"
+      },
+      "auditbeat_repeat2_spool_complete": {
+        "value": 125,
+        "units": "events",
+        "denominator": 125,
+        "status": "measured",
+        "evidence_ref": "EV-V3-REPEAT-2"
+      },
+      "linux_audit_full_marker_execve_lines": {
+        "value": 668,
+        "units": "events",
+        "denominator": 2500,
+        "status": "measured_incomplete_cohort",
+        "evidence_ref": "EV-V3-BENCHMARK",
+        "note": "raw linux_audit tail reader only retained 668 EXECVE lines (and 798 PATH lines) containing marker from rotated audit.log.1/.3; not a licence/collector completeness comparison at equal event granularity"
+      },
+      "linux_audit_repeat1_execve_lines": {
+        "value": 127,
+        "units": "events",
+        "denominator": 125,
+        "status": "measured",
+        "evidence_ref": "EV-V3-REPEAT-1",
+        "note": "includes 2 scaffolding python3/grep/sudo EXECVE lines containing marker"
+      }
+    },
+    "lag_index_time_minus_event_time": {
+      "auditbeat_full_target_events": {
+        "n": 2487,
+        "p50_s": 5650.314,
+        "p95_s": 5659.095,
+        "max_s": 5660.933,
+        "min_s": 5639.801,
+        "mean_s": 5649.912,
+        "units": "seconds",
+        "status": "measured",
+        "evidence_ref": "EV-V3-BENCHMARK",
+        "note": "includes UF maxKBps throttle backlog; not steady state"
+      },
+      "linux_audit_full_marker_events": {
+        "n": 1466,
+        "p50_s": 62.78,
+        "p95_s": 72.083,
+        "max_s": 118.232,
+        "min_s": 50.589,
+        "mean_s": 62.927,
+        "units": "seconds",
+        "status": "measured_incomplete_cohort",
+        "evidence_ref": "EV-V3-BENCHMARK",
+        "note": "retained raw audit.log lines only; incomplete cohort"
+      }
+    },
+    "resources_auditbeat_30s_intervals": {
+      "workload_interval_start": "2026-12-27T09:45:00.668+0330",
+      "peak_interval_end": "2026-12-27T09:45:30.670+0330",
+      "cpu_total_ticks_delta_workload_interval": 9790,
+      "cpu_seconds_delta_workload_interval": 97.9,
+      "interval_seconds": 30.0,
+      "average_cpu_cores_workload_interval": 3.26,
+      "rss_bytes_peak": 71929856,
+      "cgroup_memory_bytes_peak": 125599744,
+      "rss_bytes_before": 61980672,
+      "rss_bytes_after": 48889856,
+      "auditbeat_output_events_acked_workload_interval": 17600,
+      "auditbeat_output_write_bytes_workload_interval": 38203687,
+      "auditbeat_queue_filled_events_peak": 1615,
+      "auditbeat_queue_filled_pct_peak": 0.5046875,
+      "auditbeat_queue_max_events": 3200,
+      "auditbeat_received_msgs_workload_interval": 103405,
+      "status": "measured",
+      "units": "mixed; see key names",
+      "evidence_ref": "EV-V3-BENCHMARK"
+    },
+    "disk_and_license_proxy": {
+      "auditbeat_spool_bytes": 2207123651,
+      "audit_log_dir_bytes": 39968598,
+      "splunk_linux_index_bytes": 1501114650,
+      "filesystem_avail_bytes": 29915545600,
+      "auditbeat_full_target_raw_bytes_sum_len_raw": 5963779,
+      "auditbeat_full_target_events_for_bytes": 2487,
+      "auditbeat_bytes_per_target_event": 2398.0,
+      "linux_audit_full_marker_raw_bytes_sum_len_raw": 322425,
+      "linux_audit_full_marker_events_for_bytes": 1466,
+      "linux_audit_bytes_per_marker_event": 219.9,
+      "status": "measured_proxy",
+      "units": "bytes",
+      "evidence_ref": "EV-V3-BENCHMARK",
+      "note": "raw event bytes via len(_raw) is an observed volume proxy, not Splunk licence accounting"
+    },
+    "search_latency_wall_clock_verified_tls": {
+      "auditbeat_hist_cim_tstats_raw": {
+        "n": 5,
+        "errors": 0,
+        "p50_ms": 2304.0,
+        "p95_ms": 3190.2,
+        "max_ms": 3294.4,
+        "last_result": [
+          {
+            "groups": "2497",
+            "events": "2497"
+          }
+        ]
+      },
+      "auditbeat_hist_cim_tstats_summary": {
+        "n": 5,
+        "errors": 0,
+        "p50_ms": 754.1,
+        "p95_ms": 866.6,
+        "max_ms": 887.2,
+        "last_result": [
+          {
+            "groups": "2497",
+            "events": "2497"
+          }
+        ]
+      },
+      "auditbeat_full_marker_cim_tstats": {
+        "n": 5,
+        "errors": 0,
+        "p50_ms": 1357.7,
+        "p95_ms": 1434.3,
+        "max_ms": 1443.0,
+        "last_result": [
+          {
+            "events": "2487"
+          }
+        ]
+      },
+      "linux_audit_full_marker_raw_search": {
+        "n": 5,
+        "errors": 0,
+        "p50_ms": 613.6,
+        "p95_ms": 762.5,
+        "max_ms": 786.5,
+        "last_result": [
+          {
+            "events": "666"
+          }
+        ]
+      },
+      "linux_audit_model_tstats_raw": {
+        "n": 5,
+        "errors": 0,
+        "p50_ms": 1542.3,
+        "p95_ms": 1929.3,
+        "max_ms": 2015.1,
+        "last_result": [
+          {
+            "events": "34598"
+          }
+        ]
+      },
+      "linux_audit_model_tstats_summary": {
+        "n": 5,
+        "errors": 0,
+        "p50_ms": 260.6,
+        "p95_ms": 300.7,
+        "max_ms": 309.7,
+        "last_result": [
+          {
+            "events": "34598"
+          }
+        ]
+      },
+      "note": "p50/p95/max of 5 sequential client requests including verified-TLS handshake and Splunk export; not normalized per rule; Linux_Auditd summary-vs-raw count differed (34598 vs 50066 in window) so acceleration equivalence was not established for that model",
+      "status": "measured",
+      "units": "milliseconds"
+    },
+    "acceleration_cost": {
+      "endpoint_cim_summary_bytes_current": 18511013,
+      "linux_auditd_compat_summary_bytes_current": 158152384,
+      "datamodel_summary_bytes_total": 164023559,
+      "endpoint_configuration": {
+        "acceleration": true,
+        "acceleration.earliest_time": "-1w",
+        "acceleration.max_concurrent": 1
+      },
+      "linux_auditd_compat_configuration": {
+        "acceleration": true,
+        "acceleration.earliest_time": "-1h",
+        "acceleration.max_concurrent": 1
+      },
+      "status": "partial_measured",
+      "units": "bytes",
+      "evidence_ref": "EV-V3-BENCHMARK",
+      "note": "shared summary disk cost measured on disk; per-run attribution blocked because summaries are periodic and shared across runs/windows"
+    },
+    "queue_and_loss": {
+      "auditctl_kernel_lost": 0,
+      "auditctl_backlog": 0,
+      "auditctl_backlog_limit": 8192,
+      "uf_throttle_log": "Current data throughput (~261 kb/s) has reached maxKBps; forwarding may be throttled (splunkd.log 09:34-11:43)",
+      "auditbeat_burst_observed_spool_loss": 13,
+      "linux_audit_observed_tail_loss": 1832,
+      "status": "measured_with_limitations",
+      "units": "events",
+      "evidence_ref": "EV-V3-BENCHMARK"
+    }
+  },
+  "blocked_metrics": [
+    {
+      "metric": "matched_index_lag_for_repeat_runs",
+      "status": "blocked",
+      "reason": "Auditbeat spool queue is throttled by UF maxKBps; repeat runs were still pending beyond bounded observation window."
+    },
+    {
+      "metric": "linux_audit_repeat2_indexed_count_and_lag",
+      "status": "blocked",
+      "reason": "Not indexed within initial bounded observation; rapid audit.log rotation can drop tail events."
+    },
+    {
+      "metric": "linux_audit_cpu_ram_per_pipeline",
+      "status": "blocked",
+      "reason": "Linux_Auditd raw ingestion shares UF/indexer processes with other inputs; no isolated CPU/RAM attribution available without configuration change (not authorized)."
+    },
+    {
+      "metric": "actual_splunk_license_bytes_per_pipeline",
+      "status": "blocked",
+      "reason": "Only raw event byte volume proxy via len(_raw) measured; licence accounting endpoint not verified/per-cohort attribution unavailable."
+    },
+    {
+      "metric": "per_run_acceleration_disk_cost",
+      "status": "blocked",
+      "reason": "Data model summaries are periodic and shared across runs/windows; only current on-disk summary bytes measured."
+    },
+    {
+      "metric": "steady_state_throughput_latency_loss",
+      "status": "blocked",
+      "reason": "UF throttled under burst; not steady-state; repeat matched steady-state run not completed."
+    },
+    {
+      "metric": "matched_rule_search_benchmark_for_full_ESCU_inventory",
+      "status": "blocked",
+      "reason": "Only representative CIM and Linux_Auditd queries were timed; not every rule was executed live."
+    }
+  ]
+}

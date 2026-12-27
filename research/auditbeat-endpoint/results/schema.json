@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "auditbeat-endpoint-results",
+  "title": "auditbeat-endpoint-v3-results",
   "type": "object",
   "required": [
     "manifest.json",
@@ -8,7 +8,8 @@
     "dependencies.csv",
     "fields.csv",
     "checks.json",
-    "benchmark.csv"
+    "benchmark.csv",
+    "verdict-diff.csv"
   ],
   "properties": {
     "rules.csv": {
@@ -17,12 +18,14 @@
         "source",
         "scope",
         "predicted_verdict",
-        "observed_verdict",
-        "reason",
+        "predicted_reason",
+        "observed_event_loss_status",
+        "observed_evidence_ref",
+        "baseline_status",
+        "acceptance_status",
         "positive_test_status",
         "negative_test_status",
         "before_after_counts",
-        "evidence_ref",
         "proposed_fix",
         "residual_limitation"
       ]
@@ -36,6 +39,9 @@
         "dependency_path",
         "coverage",
         "negated",
+        "op_class",
+        "branch",
+        "evidence_ref",
         "impact"
       ]
     },
@@ -50,12 +56,6 @@
         "evidence_ref"
       ]
     },
-    "checks.json": {
-      "required_fields": [
-        "status",
-        "checks"
-      ]
-    },
     "benchmark.csv": {
       "required_columns": [
         "metric",
@@ -64,6 +64,23 @@
         "unit",
         "status",
         "evidence_ref"
+      ]
+    },
+    "verdict-diff.csv": {
+      "required_columns": [
+        "rule_anon_id",
+        "old_status",
+        "new_predicted_verdict",
+        "new_predicted_reason",
+        "evidence_ref",
+        "comparison_only",
+        "note"
+      ]
+    },
+    "checks.json": {
+      "required_fields": [
+        "status",
+        "checks"
       ]
     }
   }

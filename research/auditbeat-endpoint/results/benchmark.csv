@@ -1,12 +1,73 @@
 metric,cohort,value,unit,status,evidence_ref
-raw_ixe_auditbeat_events,whole_window,13256,events,measured,live_readonly_window
-endpoint_processes_summaries_false,whole_window,3558,events,measured,live_readonly_window
-endpoint_processes_summaries_true,whole_window,3558,events,measured,live_readonly_window
-endpoint_filesystem_summaries_false,whole_window,2031,events,measured,live_readonly_window
-endpoint_filesystem_summaries_true,whole_window,2031,events,measured,live_readonly_window
-minimal_by_groups,controlled_process_predicate,2501,groups,measured,live_readonly_window
-full_es_style_by_groups,controlled_process_predicate,0,groups,measured,live_readonly_window
-target_command_executions,historical_target_commands,2500,expected_commands,historical_report,FIELD-COVERAGE.md
-target_command_observed,historical_target_commands,2497,events,historical_report,FIELD-COVERAGE.md
-missing_iteration_364,historical_target_commands,"touch,stat,mv",commands,historical_unresolved,FIELD-COVERAGE.md
-cpu_ram_disk_lag,n/a,,,blocked,ssh_blocked
+raw_ixe_auditbeat_events,whole_window,13256,events,measured,EV-V3-BASELINE
+endpoint_processes_summaries_false,whole_window,3558,events,measured,EV-V3-BASELINE
+endpoint_processes_summaries_true,whole_window,3558,events,measured,EV-V3-BASELINE
+endpoint_filesystem_summaries_false,whole_window,2031,events,measured,EV-V3-BASELINE
+endpoint_filesystem_summaries_true,whole_window,2031,events,measured,EV-V3-BASELINE
+minimal_by_groups,controlled_process_predicate,2501,groups,measured,EV-V3-BASELINE
+full_by_no_fillnull_groups,controlled_process_predicate,0,groups,measured,EV-V3-BASELINE
+full_by_fillnull_null_groups,controlled_process_predicate,2501,groups,measured,EV-V3-BASELINE
+auditbeat_full_indexed_target_events,full_500,2487,events,measured,EV-V3-ACCEPTANCE-FULL
+auditbeat_full_missing_serials_count,full_500,13,serials,measured,EV-V3-ACCEPTANCE-FULL
+auditbeat_repeat1_spool_complete,repeat_run_1,125,events,measured,EV-V3-REPEAT-1
+auditbeat_repeat2_spool_complete,repeat_run_2,125,events,measured,EV-V3-REPEAT-2
+linux_audit_full_marker_execve_lines,full_500,668,events,measured_incomplete_cohort,EV-V3-BENCHMARK
+linux_audit_repeat1_execve_lines,repeat_run_1,127,events,measured,EV-V3-REPEAT-1
+lag_auditbeat_full_target_events_n,full_500,2487,count,measured,EV-V3-BENCHMARK
+lag_auditbeat_full_target_events_p50_s,full_500,5650.314,seconds,measured,EV-V3-BENCHMARK
+lag_auditbeat_full_target_events_p95_s,full_500,5659.095,seconds,measured,EV-V3-BENCHMARK
+lag_auditbeat_full_target_events_max_s,full_500,5660.933,seconds,measured,EV-V3-BENCHMARK
+lag_auditbeat_full_target_events_min_s,full_500,5639.801,seconds,measured,EV-V3-BENCHMARK
+lag_linux_audit_full_marker_events_n,full_500,1466,count,measured_incomplete_cohort,EV-V3-BENCHMARK
+lag_linux_audit_full_marker_events_p50_s,full_500,62.78,seconds,measured_incomplete_cohort,EV-V3-BENCHMARK
+lag_linux_audit_full_marker_events_p95_s,full_500,72.083,seconds,measured_incomplete_cohort,EV-V3-BENCHMARK
+lag_linux_audit_full_marker_events_max_s,full_500,118.232,seconds,measured_incomplete_cohort,EV-V3-BENCHMARK
+lag_linux_audit_full_marker_events_min_s,full_500,50.589,seconds,measured_incomplete_cohort,EV-V3-BENCHMARK
+cpu_total_ticks_delta_workload_interval,workload_interval_30s,9790,ticks,measured,EV-V3-BENCHMARK-20261227
+cpu_seconds_delta_workload_interval,workload_interval_30s,97.9,cpu_seconds,measured,EV-V3-BENCHMARK-20261227
+average_cpu_cores_workload_interval,workload_interval_30s,3.26,cores,measured,EV-V3-BENCHMARK-20261227
+rss_bytes_peak,workload_interval_30s,71929856,bytes,measured,EV-V3-BENCHMARK-20261227
+cgroup_memory_bytes_peak,workload_interval_30s,125599744,bytes,measured,EV-V3-BENCHMARK-20261227
+auditbeat_queue_filled_events_peak,workload_interval_30s,1615,events,measured,EV-V3-BENCHMARK-20261227
+auditbeat_queue_filled_pct_peak,workload_interval_30s,0.5046875,percent,measured,EV-V3-BENCHMARK-20261227
+auditbeat_output_write_bytes_workload_interval,workload_interval_30s,38203687,bytes,measured,EV-V3-BENCHMARK-20261227
+auditbeat_spool_bytes,host_current,2207123651,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+audit_log_dir_bytes,host_current,39968598,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+splunk_linux_index_bytes,host_current,1501114650,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+filesystem_avail_bytes,host_current,29915545600,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+auditbeat_full_target_raw_bytes_sum_len_raw,full_500,5963779,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+linux_audit_full_marker_raw_bytes_sum_len_raw,full_500,322425,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+auditbeat_bytes_per_target_event,full_500,2398.0,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+linux_audit_bytes_per_marker_event,full_500,219.9,bytes,measured_proxy,EV-V3-BENCHMARK-20261227
+search_latency_auditbeat_hist_cim_tstats_raw_p50,auditbeat_hist_cim_tstats_raw,2304.0,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_auditbeat_hist_cim_tstats_raw_p95,auditbeat_hist_cim_tstats_raw,3190.2,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_auditbeat_hist_cim_tstats_summary_p50,auditbeat_hist_cim_tstats_summary,754.1,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_auditbeat_hist_cim_tstats_summary_p95,auditbeat_hist_cim_tstats_summary,866.6,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_auditbeat_full_marker_cim_tstats_p50,auditbeat_full_marker_cim_tstats,1357.7,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_auditbeat_full_marker_cim_tstats_p95,auditbeat_full_marker_cim_tstats,1434.3,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_linux_audit_full_marker_raw_search_p50,linux_audit_full_marker_raw_search,613.6,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_linux_audit_full_marker_raw_search_p95,linux_audit_full_marker_raw_search,762.5,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_linux_audit_model_tstats_raw_p50,linux_audit_model_tstats_raw,1542.3,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_linux_audit_model_tstats_raw_p95,linux_audit_model_tstats_raw,1929.3,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_linux_audit_model_tstats_summary_p50,linux_audit_model_tstats_summary,260.6,milliseconds,measured,EV-V3-BENCHMARK-20261227
+search_latency_linux_audit_model_tstats_summary_p95,linux_audit_model_tstats_summary,300.7,milliseconds,measured,EV-V3-BENCHMARK-20261227
+endpoint_cim_summary_bytes_current,on_disk_shared_summaries,18511013,bytes,partial_measured,EV-V3-BENCHMARK-20261227
+linux_auditd_compat_summary_bytes_current,on_disk_shared_summaries,158152384,bytes,partial_measured,EV-V3-BENCHMARK-20261227
+datamodel_summary_bytes_total,on_disk_shared_summaries,164023559,bytes,partial_measured,EV-V3-BENCHMARK-20261227
+matched_index_lag_for_repeat_runs,blocked,,,blocked,Auditbeat spool queue is throttled by UF maxKBps; repeat runs were still pending beyond bounded observation window.
+linux_audit_repeat2_indexed_count_and_lag,blocked,,,blocked,Not indexed within initial bounded observation; rapid audit.log rotation can drop tail events.
+linux_audit_cpu_ram_per_pipeline,blocked,,,blocked,Linux_Auditd raw ingestion shares UF/indexer processes with other inputs; no isolated CPU/RAM attribution available without configuration change (not authorized).
+actual_splunk_license_bytes_per_pipeline,blocked,,,blocked,Only raw event byte volume proxy via len(_raw) measured; licence accounting endpoint not verified/per-cohort attribution unavailable.
+per_run_acceleration_disk_cost,blocked,,,blocked,Data model summaries are periodic and shared across runs/windows; only current on-disk summary bytes measured.
+steady_state_throughput_latency_loss,blocked,,,blocked,UF throttled under burst; not steady-state; repeat matched steady-state run not completed.
+matched_rule_search_benchmark_for_full_ESCU_inventory,blocked,,,blocked,Only representative CIM and Linux_Auditd queries were timed; not every rule was executed live.
+cpu_percent,matched_workload_not_run,,,blocked,UNAVAILABLE
+ram_bytes,matched_workload_not_run,,,blocked,UNAVAILABLE
+disk_bytes,matched_workload_not_run,,,blocked,UNAVAILABLE
+license_bytes,matched_workload_not_run,,,blocked,UNAVAILABLE
+queue_depth,matched_workload_not_run,,,blocked,UNAVAILABLE
+p50_lag_ms,matched_workload_not_run,,,blocked,UNAVAILABLE
+p95_lag_ms,matched_workload_not_run,,,blocked,UNAVAILABLE
+max_lag_ms,matched_workload_not_run,,,blocked,UNAVAILABLE
+search_latency_ms,matched_workload_not_run,,,blocked,UNAVAILABLE
+acceleration_cost_bytes,matched_workload_not_run,,,blocked,UNAVAILABLE

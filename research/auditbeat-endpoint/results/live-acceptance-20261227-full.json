@@ -1,0 +1,160 @@
+{
+  "mode": "acceptance",
+  "mock_only": false,
+  "status": "failed",
+  "window": {
+    "start": 1798352105,
+    "end": 1798352131
+  },
+  "scope": {
+    "index": "linux",
+    "sourcetype": "ixe:auditbeat"
+  },
+  "probes": {
+    "preflight_raw": {
+      "raw": "13939"
+    },
+    "main_index_leakage": {
+      "count": "0"
+    },
+    "processes_false": {
+      "events": "2487"
+    },
+    "processes_true": {
+      "events": "2487"
+    },
+    "filesystem_false": {
+      "events": "0"
+    },
+    "filesystem_true": {
+      "events": "0"
+    },
+    "reduced_by_groups": {
+      "groups": "2487",
+      "events": "2487"
+    },
+    "full_by_fillnull_null": {
+      "groups": "2487",
+      "events": "2487"
+    },
+    "workload_ids": {
+      "events": "2487",
+      "serials": "2487",
+      "names": [
+        "mv",
+        "rm",
+        "sha256sum",
+        "stat",
+        "touch"
+      ]
+    },
+    "failed_execve_scaffolding_events": {
+      "events": "9957"
+    },
+    "other_source_control.auditd": {
+      "count": "0"
+    }
+  },
+  "assertions": [
+    {
+      "name": "preflight_positive",
+      "ok": true,
+      "detail": "raw=13939"
+    },
+    {
+      "name": "main_index_leakage",
+      "ok": true,
+      "detail": "main_index_leakage expected 0 got 0"
+    },
+    {
+      "name": "processes_false",
+      "ok": true,
+      "detail": "processes_false expected >0 got 2487"
+    },
+    {
+      "name": "processes_true",
+      "ok": true,
+      "detail": "processes_true expected >0 got 2487"
+    },
+    {
+      "name": "filesystem_false",
+      "ok": true,
+      "detail": "filesystem_false measured events=0"
+    },
+    {
+      "name": "filesystem_true",
+      "ok": true,
+      "detail": "filesystem_true measured events=0"
+    },
+    {
+      "name": "reduced_by_groups",
+      "ok": true,
+      "detail": "reduced_by_groups expected >0 got 2487"
+    },
+    {
+      "name": "full_by_fillnull_null",
+      "ok": true,
+      "detail": "full_by_fillnull_null expected >0 got 2487"
+    },
+    {
+      "name": "workload_ids",
+      "ok": true,
+      "detail": "workload_ids expected >0 got 2487"
+    },
+    {
+      "name": "failed_execve_scaffolding_events",
+      "ok": true,
+      "detail": "failed_execve_scaffolding_events recorded"
+    },
+    {
+      "name": "other_source_control.auditd",
+      "ok": true,
+      "detail": "other_source_control.auditd recorded"
+    },
+    {
+      "name": "summary_modes_agree",
+      "ok": true,
+      "detail": "Processes 2487/2487; Filesystem 0/0"
+    },
+    {
+      "name": "expect.main_index_leakage",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "expect.full_by_fillnull_null",
+      "ok": false,
+      "detail": "groups expected 2500 got 2487; events expected 2500 got 2487"
+    },
+    {
+      "name": "independent_ground_truth_process_count",
+      "ok": false,
+      "detail": "indexed=2487 serials=2487 ground_truth=2500"
+    },
+    {
+      "name": "independent_ground_truth_id_set_size",
+      "ok": true,
+      "detail": "expected_ids=2500"
+    },
+    {
+      "name": "independent_ground_truth_processes_dataset_count",
+      "ok": false,
+      "detail": "tstats_processes=2487/2487 ground_truth=2500"
+    },
+    {
+      "name": "independent_ground_truth_filesystem_count",
+      "ok": true,
+      "detail": "indexed_filesystem=0 ground_truth=0"
+    },
+    {
+      "name": "independent_ground_truth_reduced_by_groups",
+      "ok": false,
+      "detail": "groups=2487 ground_truth=2500"
+    },
+    {
+      "name": "reviewed_target_fidelity_full_by_fillnull",
+      "ok": false,
+      "detail": "groups=2487 events=2487 ground_truth_groups=2500"
+    }
+  ]
+}

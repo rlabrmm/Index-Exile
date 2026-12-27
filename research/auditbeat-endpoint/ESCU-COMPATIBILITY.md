@@ -4,7 +4,7 @@
 
 **Question.** Which Linux detections in the installed Splunk Enterprise Security Content Update (ESCU) can operate on the current Auditbeat to CIM Endpoint pipeline, which lose events or context, and what is the minimum change that restores them?
 
-**Answer.** None of the 267 Linux-relevant ESCU detections is fully compatible as written. 148 lose matches because their `tstats` searches group or select on CIM fields that are empty in the Auditbeat output; 116 require telemetry that the pipeline does not produce; 2 are Windows-only value predicates; and 1 runs but loses context. The single dominant failure mode is not ingestion but the ESCU `BY` list combined with fields that `TA-ixe-endpoint` maps but Auditbeat does not populate.
+**Answer (v3 independent evaluation).** On the allowlisted 263-rule dependency input derived from original saved searches and macros, with predictions frozen before historical comparison and roles/operators independently parsed from SPL, the predicted outcomes are: **144** `predicted_group_collapse_without_fillnull` (ESCU `BY` fields that are empty/unknown on the Auditbeat-to-CIM path), **109** `not_compatible_as_written` (source not emitted by this pipeline), **7** `review_required` (unsupported syntax or unresolved dependencies), **1** `predicted_selection_loss`, **2** `windows_only_values`, and **0** predicted compatible or context-only passes. The dominant failure mode is not ingestion alone: ESCU `tstats BY` lists include CIM fields that `TA-ixe-endpoint` maps but Auditbeat does not populate, so groups collapse without a reviewed `fillnull_value`. The earlier 267-rule counts (148 lost-matches, 116 not-compatible-as-written, 2 windows-only-values, 1 context-loss-only, 0 fully-compatible; 3,255 edges, 318 fields) remain reconciliation references only and were not tuned to.
 
 **Scope.** This is a read-only compatibility study. No detection was enabled or modified, no alert action was executed, no audit rules were changed, and `Linux_Auditd` remains the independent main release. Full private inventories, rule SPL and raw events are deliberately kept out of Git; only aggregate matrices and redacted representative examples are published here.
 
@@ -169,20 +169,49 @@ Configuration files in this directory (`auditbeat.yml`, `props.conf`, `eventtype
 
 ## 9. Remaining limitations and blocked checks
 
-- **SSH and sudo access failed** (`Permission denied (publickey,password)`), so host identity, clock, disk and service status, `auditctl -s` / `-l`, effective `btool` outputs, host file paths and raw `/var/log/audit/audit.log` corroboration remain **blocked** and unverified in this session.
-- **No new 500-iteration workload was executed.** Field and rule evidence comes from the prior 2026-12-26 load window re-verified through the management API; three missing executions in iteration 364 and UF backlog remain unresolved.
-- **Management API TLS certificate name was unverified** (`check_hostname=False`, `CERT_NONE`); lab certificate trust was not established over SSH.
-- **Static verdicts are conservative.** Verdicts use effective SPL source, CIM calculated-field semantics and bounded live field probes, not full per-rule positive/negative ground-truth fixtures for all 267 detections. Rules with lookups, subsearches or dynamic macro arguments may have additional unverified dependencies.
-- **Asset, identity and zone enrichment** (`dest_bunit`, `user_bunit`, `cim_entity_zone` and related fields) were not evaluated; they are a separate Enterprise Security configuration concern.
-- **Performance and steady-state acceleration** were not benchmarked. The scheduler can skip runs under `max_concurrent=1`; intermediate partial summaries are not evidence of data loss.
+- **Access blockers resolved for this session:** SSH/sudo host checks and verified-TLS management API access succeeded, and host facts (`auditctl -s/-l`, clock/sync state, disk, services, spool/UF flow) were collected. Historical iteration 364 audit.log lines are no longer recoverable because audit.log retention rotated past the 2026-12-26 load window; a new-workload iteration 364 was traced from audit records to spool NDJSON.
+- **New 500-iteration workload executed:** independent `/var/log/audit/audit.log*` ground truth is **2,500** target executions; the spool and index retained **2,487**; **13** unique auditd serials were absent from both spool and index (0.52%, collector-side observed loss under burst; `auditctl lost` remained 0 and Auditbeat monitoring showed nonzero/flux `reassembler_seq_gaps`). Remediation acceptance therefore **failed** on real event loss, not on a hidden baseline assertion.
+- **Management API TLS is verified:** the legacy v1 Splunk CA lacks X.509v3 basicConstraints, so Python `ssl` rejects it; OpenSSL `s_client -partial_chain -verify_return_error -verify_hostname <cn>` plus explicit CA and certificate CN establishes full signature, validity and hostname verification with no insecure fallback.
+- **Static verdicts are conservative.** The 263-rule allowlist uses original authorized SPL, expanded macros and independently parsed roles/operators, not full per-rule positive/negative live fixtures for every rule. Rules with lookups, subsearches, joins/unions or dynamic macro arguments remain `review_required`; asset/identity/zone lookup fields (`dest_bunit`, `user_bunit`, `cim_entity_zone`, etc.) are outside this endpoint collector scope.
+- **Historical negative BY/selection evidence from v2 is retained separately:** earlier counts and denominators are preserved as reconciliation references and are never used as the v3 evaluator input.
+- **Performance and acceleration benchmark is partial/blocked:** lag, CPU/RSS, queue, disk, raw-byte volume and representative search latencies were measured on host; matched repeated index-lag runs, isolated Linux_Auditd resource attribution, actual license-accounting bytes, per-run acceleration attribution and steady-state behavior remain blocked/unmeasured and are never estimated.
 
 ## 9.1 V2 remediation/validation status (2026-12-27)
 
 - Offline evaluator fixed: schema validation rejects inconsistent totals/duplicate classes/empty suites/malformed dependencies; fixtures carry numerator/denominator/scope/action/evidence ID; partial fields are treated as unsafe for BY/exact selection; OR/NOT/wildcard/unknown-literal regression cases added; same engine evaluated the recovered normalized 267-rule matrix (`148 lost_matches, 116 not_compatible_as_written, 2 windows_only_values, 1 compatible_with_context_loss`).
 - Live runner fixed: verified TLS only (no insecure fallback), `index=linux sourcetype=ixe:auditbeat` on every primary probe including isolated BY fields, separate `index=main` leakage check, response completeness/API-error checks, explicit exit codes (`0` pass, `1` assertion failure, `2` blocked/incomplete), mocked self-test covering exit paths and contamination/failure cases.
 - Sanitized machine-readable outputs are in `results/` (`manifest.json`, `rules.csv`, `dependencies.csv`, `fields.csv`, `checks.json`, `benchmark.csv`, `schema.json`). Rule IDs are anonymized; no proprietary SPL, host identifiers, raw events or credentials.
-- Overall status remains **INCOMPLETE** for live remediation acceptance: SSH/sudo host checks blocked, no new 500-iteration run, and no verified-TLS live rerun after tool hardening.
+- Overall v2 status was **INCOMPLETE**; see §11 for v3 verified-TLS baseline/acceptance results. v3 proof does not retroactively change v2 artifacts.
 
 ## 10. Acceptance criteria and rollback
 
 Acceptance criteria, offline and opt-in live test commands, fixtures and rollback procedure are documented in [VERIFICATION.md](VERIFICATION.md). In short: acceptance requires (1) zero parser errors, (2) matching tstats groups with covered `BY` lists and positive control, (3) no fabricated values for empty fields, (4) unchanged `Linux_Auditd` main release, and (5) no enabled or modified detections in the lab. Rollback restores the original props, UF outputs, inputs and rotation policy without discarding spooled data.
+
+
+## 11. V3 independent evaluation and measured remediation status (2026-12-27)
+
+V3 separates software tests, independent inventory evaluation, live baseline reproduction, remediation acceptance and benchmarking. Machine-readable sanitized evidence is in `results/`: `rule_input.v1.json`, `measurements.v1.json`, `predictions.v1.json`, `rules.csv`, `dependencies.csv`, `fields.csv`, `verdict-diff.csv`, `gate1-self-test.json`, `live-baseline-20261226.json`, `live-acceptance-20261227-full.json`, `mapping-alternatives-20261227.json`, `benchmark.json`, `checks.json`, and `manifest.json`.
+
+| Gate / status | Result |
+| --- | --- |
+| Software tests (offline) | `PASS`: Gate 1 self-test 22/22 (strip/shuffle/invert label invariance, controlled predicate/distribution changes, OR, negation, missing vs literal unknown, partial BY, multivalue, unsupported syntax, malformed/empty, deterministic replay); Gate 2 validator and corruption tests pass; Gate 3 mock-only self-test passes all exit paths (`0/1/2`) and persistence checks |
+| Real inventory evaluation | `PASS` as independent evaluation: 263 allowlisted rules, 3,260 dependency edges; predictions frozen with `input_fingerprint`/`coverage_fingerprint`; `observed_event_loss_included=false`; see §1 answer counts |
+| Live baseline (verified TLS, read-only) | `baseline_defect_reproduced`: historical window `13256` raw, `3558` Processes both summary modes, `2031` Filesystem both modes, minimal BY control `2501` groups/events, full BY without fillnull `0` groups, with `fillnull_value=null` `2501` groups; `index=main` leakage `0`; no alert action/enablement |
+| Mapping alternatives | Evidence-backed local reviewed copy only: FIM historical window has 2,031 events with `file.path`, 1,031 with `file.name`; search-time equivalent `coalesce('file.name', replace('file.path', "^.*/", ""))` produces 2,031 names and changes 0 existing values. Local `props.conf` documents this alternative; production `TA-ixe-endpoint` is unchanged. Original full BY collapses, isolated zero BY fields collapse, reduced BY yields groups, and `fillnull_value=null` exposes groups with artificial literals |
+| Remediation acceptance (verified TLS) | **FAILED**: 500-iteration workload with independent audit.log ground truth 2,500; indexed target events `2487` (reduced BY `2487`, full BY with fillnull `2487`, Filesystem marker `0`, main leakage `0`). All 13 missing serials were absent from spool and index; see §9. |
+| Benchmark | **PARTIAL_BLOCKED**: measured Auditbeat CPU ~3.26 cores average over the 30s workload interval, RSS peak ~71.9 MB (cgroup ~125.6 MB), spool 2.207 GB, output 38.2 MB/17,600 acked events in that interval, queue peak 1615/3200 (50.5%), e2e lag p50 5650.3 s / p95 5659.1 s / max 5660.9 s for 2,487 Auditbeat target events under UF maxKBps throttle; Linux_Auditd raw marker events retained lag p50 62.8 s / p95 72.1 s (incomplete cohort: 668 EXECVE lines). Representative search latency p50: Endpoint CIM raw tstats 2304 ms vs summary 754 ms (same 2497 groups/events on historical window). Actual license accounting, isolated Linux_Auditd CPU/RAM, repeat index-lag, per-run acceleration cost and steady-state are blocked; never estimated. |
+
+**Residual blockers:** (1) Auditbeat spool/index lost 13 of 2,500 target events during the burst (collector-side); fixing requires a reviewed Auditbeat/UF configuration or resource-control change, which is not authorized here; (2) repeated short runs (25 iterations each) showed 125/125 events in spool for both Auditbeat repeat runs, while Linux_Auditd raw indexed 127 EXECVE lines for run 1 (including 2 scaffolding) and did not index run 2 within the bounded observation because of audit.log rotation/tail timing; (3) no production configuration was changed, no detections enabled/modified, no alert action fired, and `Linux_Auditd` remains the independent main release.
+
+**Exact v3 offline rebuild/verification commands (no secrets):**
+
+```bash
+python3 tests/build_rule_input.py --saved-searches <private-originals.json> --dependency-matrix <private-matrix.json> --knowledge <private-macros.json>
+python3 tests/build_measurements.py --canonical-probes <private-canonical-probes.json>
+python3 tests/offline_field_audit.py --self-test --out results/gate1-self-test.json
+python3 tests/offline_field_audit.py
+python3 tests/build_reports.py --private-compat <private-compat_final.json> --out-corruption <out-corruption.json>
+python3 tests/build_reports.py --verify
+```
+
+**Rollback:** unchanged from [VERIFICATION.md](VERIFICATION.md); no production change was made for v3, so rollback is limited to restoring any reviewed local copies before deployment.
