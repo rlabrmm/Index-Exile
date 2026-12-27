@@ -3,70 +3,102 @@
   "mock_only": true,
   "checks": [
     {
-      "name": "defect_passes_baseline",
+      "name": "substitution_same_count",
+      "ok": true,
+      "exit_code": 1,
+      "status": "failed",
+      "expected_exit": 1,
+      "expected_status": "failed"
+    },
+    {
+      "name": "reorder_pass",
+      "ok": true,
+      "exit_code": 0,
+      "status": "passed",
+      "expected_exit": 0,
+      "expected_status": "passed"
+    },
+    {
+      "name": "duplicate",
+      "ok": true,
+      "exit_code": 1,
+      "status": "failed",
+      "expected_exit": 1,
+      "expected_status": "failed"
+    },
+    {
+      "name": "missing_page",
+      "ok": true,
+      "exit_code": 2,
+      "status": "blocked",
+      "expected_exit": 2,
+      "expected_status": "blocked"
+    },
+    {
+      "name": "unrelated_host",
+      "ok": true,
+      "exit_code": 0,
+      "status": "passed",
+      "expected_exit": 0,
+      "expected_status": "passed"
+    },
+    {
+      "name": "reused_serial",
+      "ok": true,
+      "exit_code": 0,
+      "status": "passed",
+      "expected_exit": 0,
+      "expected_status": "passed"
+    },
+    {
+      "name": "reused_serial_ambiguous",
+      "ok": true,
+      "exit_code": 2,
+      "status": "blocked",
+      "expected_exit": 2,
+      "expected_status": "blocked"
+    },
+    {
+      "name": "digest_mismatch",
+      "ok": true,
+      "exit_code": 2,
+      "status": "blocked",
+      "expected_exit": 2,
+      "expected_status": "blocked"
+    },
+    {
+      "name": "delayed_delivery",
+      "ok": true,
+      "exit_code": 2,
+      "status": "blocked",
+      "expected_exit": 2,
+      "expected_status": "blocked"
+    },
+    {
+      "name": "delayed_delivery_grace",
+      "ok": true,
+      "exit_code": 0,
+      "status": "passed",
+      "expected_exit": 0,
+      "expected_status": "passed"
+    },
+    {
+      "name": "empty_fim",
+      "ok": true,
+      "exit_code": 1,
+      "status": "failed",
+      "expected_exit": 1,
+      "expected_status": "failed"
+    },
+    {
+      "name": "baseline_acceptance_independence",
       "ok": true
     },
     {
-      "name": "defect_fails_acceptance",
-      "ok": true
-    },
-    {
-      "name": "repaired_passes_acceptance",
-      "ok": true
-    },
-    {
-      "name": "empty_positive",
-      "ok": true
-    },
-    {
-      "name": "volume_limit",
-      "ok": true
-    },
-    {
-      "name": "contamination",
-      "ok": true
-    },
-    {
-      "name": "api_error_in_200",
-      "ok": true
-    },
-    {
-      "name": "partial_response",
-      "ok": true
-    },
-    {
-      "name": "timeout",
-      "ok": true
-    },
-    {
-      "name": "conflicting_profile_rejected",
-      "ok": true
-    },
-    {
-      "name": "mixed_profile_rejected",
-      "ok": true
-    },
-    {
-      "name": "persist_pass",
-      "ok": true
-    },
-    {
-      "name": "persist_fail",
-      "ok": true
-    },
-    {
-      "name": "persist_block",
+      "name": "canonical_digest_not_character_set",
       "ok": true
     }
   ],
   "failed": [],
-  "failure_details": {
-    "defect_fails_acceptance": [
-      {
-        "name": "reviewed_target_fidelity_full_by_fillnull",
-        "ok": false,
-        "detail": "groups=60 events=60 ground_truth_groups=10"
-      }
-    ]
-  }
+  "failure_details": {}
 }

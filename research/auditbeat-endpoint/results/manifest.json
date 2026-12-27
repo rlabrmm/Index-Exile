@@ -1,10 +1,48 @@
 {
-  "generated_at": "2026-12-27T00:00:00+03:30",
-  "schema_version": 3,
+  "generated_at": "2026-12-27T11:01:57.406443+00:00",
+  "schema_version": 4,
   "run_ids": [
-    "v3-verified-baseline",
-    "hist-20261226-load"
+    "base-hist-20261226-load",
+    "v4-fix-burst1-IXEV4BURSTF1A20261227",
+    "v3-benchmark-20261227"
   ],
+  "historical_run_ids": [
+    "v3-full-IXEV3FULL7B41"
+  ],
+  "run_scopes": {
+    "baseline": {
+      "run_id": "base-hist-20261226-load",
+      "scope": "whole_window",
+      "configuration": {
+        "mode": "baseline",
+        "evidence_kind": "verified_tls_live"
+      }
+    },
+    "acceptance": {
+      "run_id": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+      "scope": "marker_cohort",
+      "configuration": {
+        "mode": "acceptance",
+        "evidence_kind": "verified_tls_live_buffer_experiment"
+      }
+    },
+    "benchmark": {
+      "run_id": "v3-benchmark-20261227",
+      "scope": "matched_workload_partial",
+      "configuration": {
+        "mode": "benchmark",
+        "evidence_kind": "verified_tls_live_partial_blocked"
+      }
+    },
+    "archived_failed": {
+      "run_id": "v3-full-IXEV3FULL7B41",
+      "scope": "marker_cohort",
+      "configuration": {
+        "mode": "acceptance",
+        "evidence_kind": "verified_tls_live_archived"
+      }
+    }
+  },
   "versions": {
     "splunk": "10.4.2 build 33c3bf42cd73",
     "kernel": "Linux 5.15.0-191-generic",
@@ -13,57 +51,60 @@
   },
   "time_bounds": {
     "load_window_start_epoch": 1798286143,
-    "load_window_end_epoch": 1798286178,
+    "load_window_end_epoch": 1798368319,
     "timezone": "+03:30"
   },
   "source_fingerprints": {
-    "rule_input_sha256": "da7d5ac901356c9d57b42ca438617416894c1d6c535e3cebed09e4ebf97dfe93",
-    "predictions_sha256": "dedbdceebfce4f64990bc5ca943798e038ff9db8c1f6728bf7b0ef4d08d6606e",
-    "measurements_sha256": "f08badaa1a84fccac00bdf4b3e797c97d18949ca309d27c149bd72d8745e4519",
+    "rule_input.v1.json": "7dc5be37d2df570dc6a7b695dafe14555573bee56c60c5082d73f9339f18f6c1",
+    "predictions.v1.json": "886b81737d363163d7201f50e8329148bae80a9f9094e27d0ff329fb510d3c9a",
+    "measurements.v1.json": "a03e778e2d5dcb049f39004819eea1c952706b956ede88feefe339a238be06af",
+    "runs.json": "2c0eacc29bdfc79702244ceec533e2336b9be1d1dc06d23604db59f04eb54939",
     "allowlist_rules": 263,
     "allowlist_dependencies": 3260
   },
   "cohort_definitions": {
-    "whole_window": "index=linux sourcetype=ixe:auditbeat in load window (all modules)",
-    "controlled_process_predicate": "Endpoint.Processes where sourcetype=ixe:auditbeat and target-process-name IN predicate; BY-group probe only",
-    "hist_target_commands": "historical reported 2500-command workload; limited, not re-attributed"
+    "whole_window": "index=linux sourcetype=ixe:auditbeat in the baseline run window",
+    "marker_cohort": "explicit marker-scoped identities in v4-fix-burst1-IXEV4BURSTF1A20261227",
+    "controlled_process_predicate": "Endpoint.Processes target-process-name BY-group probe only"
   },
   "commands_no_secrets": [
-    "python3 tests/build_rule_input.py --saved-searches <private> --dependency-matrix <private> --knowledge <private>",
-    "python3 tests/build_measurements.py --canonical-probes <private-canonical-probes.json>",
-    "python3 tests/offline_field_audit.py --self-test --out results/gate1-self-test.json",
-    "python3 tests/offline_field_audit.py",
-    "python3 tests/build_reports.py --private-compat <private-compat_final.json>",
-    "python3 tests/build_reports.py --verify --out-corruption <path>",
-    "python3 tests/live_readonly_check.py --mode baseline --expect results/profiles/baseline-20261226.json --base https://<host>:8089 --ca-pem <trusted-ca.pem> --tls-cn <cert-cn> --out results/live-baseline-20261226.json",
-    "python3 tests/live_readonly_check.py --mode acceptance --expect results/profiles/acceptance-20261227-full.json --base https://<host>:8089 --ca-pem <trusted-ca.pem> --tls-cn <cert-cn> --out results/live-acceptance-20261227-full.json"
+    "python3 tests/build_reports.py --runs results/runs.json --private-compat <private> --out-corruption <path>",
+    "python3 tests/build_reports.py --verify",
+    "python3 tests/build_reports.py --self-test --out-corruption <path>"
   ],
   "evidence_availability": {
-    "verified_tls": "yes (OpenSSL full chain + hostname verification; legacy v1 CA requires -partial_chain)",
-    "ssh_sudo_host_facts": "yes (sanitized; credentials session-only)",
-    "live_baseline": "yes (results/live-baseline-20261226.json)",
-    "new_500_iteration_workload": "run (500 iterations; independent ground truth 2500)",
-    "remediation_acceptance": "failed: 13/2500 target events absent from spool and index",
-    "historical_iteration_364_audit_log_trace": "expired: audit.log retention rotated past historical load window",
-    "new_iteration_364_ndjson_trace": "captured (9 audit serials, 21 NDJSON lines including scaffolding)",
-    "matched_benchmark": "partial_blocked (measured lag/cpu/rss/disk/latency/queue; repeated index-lag, isolated Linux_Auditd resource, license attribution, steady-state blocked)"
+    "verified_tls": "yes (OpenSSL chain + hostname verification; legacy v1 CA requires -partial_chain)",
+    "live_baseline": "yes (base-hist-20261226-load: baseline_defect_reproduced)",
+    "remediation_acceptance": "v4-fix-burst1-IXEV4BURSTF1A20261227: passed (expected=2500, observed=2500, missing=0)",
+    "identity_multiset": "measured",
+    "endpoint_reconciliation": "NOT_JOINED",
+    "fim_controls": "PASS",
+    "archived_failed_acceptance": "v3-full-IXEV3FULL7B41: failed preserved",
+    "v4_controlled_trials": "results/live-trial-reconciliation.json: present",
+    "benchmark": "v3-benchmark-20261227: PARTIAL_BLOCKED"
   },
   "artifact_checksums": {
-    "benchmark.csv": "51d0c9bb61088657848400a1fa0486ddc056c156147ac28160ef381e0fe6ead9",
+    "benchmark.csv": "f69b9e25294dc53a76087542c0f40f8d1b7d1e3ec1ea7aa39ea879417c032e94",
     "benchmark.json": "f0e08cc6053880effdff968252cd75581c26b690c8129a230f182b1e0c57f648",
-    "checks.json": "ea4f9a8bb805b897389004e867cf06a6c2468ca82b334cbb6b4a904972105eff",
+    "checks.json": "f1f47777f3d223d812c94ba936c9728214f215a421416bade59849d7cf3c6ec7",
     "dependencies.csv": "a4828f77f34d26923c5fa9e539dcf02e8d5c7590415c8d945e82db3a71cea690",
     "fields.csv": "52b314b2fb002a74e9866774cd166e2bf46501bdfe1ea812b4176b6c22278a36",
     "gate1-self-test.json": "5c8f1f40bb9bc7d0e26651811b5cfac7c7f22cb418e5b658231c803e47f64970",
     "live-acceptance-20261227-full.json": "29023d4d8f36d4e1059c950c6e25df33465647e1e06943636ad0ba793c17e109",
     "live-baseline-20261226.json": "fc22b1e1c45c47ccd7e4f758d2054f4cfe8560e15d8f3e8ace1d6f51e0afbc83",
-    "live-self-test.json": "7a4229914320f8fc8183e3fe05cb86673ed5fb936b027b618352ee074176bdaf",
+    "live-self-test.json": "af3c923b25737d06313bd9ef69ef42558f029c1742e22b6bde2a6bf918025177",
+    "live-trial-reconciliation.json": "e226f67f6111ad492ad74ab75b6c6b540d264f47dc8d25882d2db0eaf8dc1464",
     "mapping-alternatives-20261227.json": "86dbcb7ec0c2d372d6354582f1f7413fd7e0a711de2ef24b3823984520371de1",
     "measurements.v1.json": "a03e778e2d5dcb049f39004819eea1c952706b956ede88feefe339a238be06af",
     "predictions.v1.json": "886b81737d363163d7201f50e8329148bae80a9f9094e27d0ff329fb510d3c9a",
+    "report-builder-corruption.json": "0eee7c3c6d6354a577ca71b6f4e743785ea8ff88046f7896e98e2a309a20c9bb",
+    "report-builder-self-test.json": "141d07400e80bb79bbf03e7bded6e235ef2a3a88f1a26697c2aa8c65e743966c",
+    "rule-grouping-tests.json": "e99ef8002861b0e56010480e4a2fc0156447c8761f38effbf8cd84f123a584b8",
     "rule_input.v1.json": "7dc5be37d2df570dc6a7b695dafe14555573bee56c60c5082d73f9339f18f6c1",
-    "rules.csv": "8cbd514f8ff59bdd15c0467d896a18a43c13e3c9219267e5ae63f39629c75c5d",
-    "schema.json": "906d7a54b25f9ec87b3e6e2f38bc4050b3e8e5ee4d5951f540e9f5b8cda9982a",
-    "verdict-diff.csv": "bcbe1c0216943575247116471c38851686382e16d6708a9f278341ea8e984302"
+    "rules.csv": "244764db0c8d0203251a033a31f54a3d56a341e486d8823ba3e27157545c97e2",
+    "runs.json": "2c0eacc29bdfc79702244ceec533e2336b9be1d1dc06d23604db59f04eb54939",
+    "schema.json": "d779e47ebecbe69f6f7090fc0cba126cf7816a5b2e8a73e05f6a640522e5be64",
+    "stable-id-reconciliation.json": "225557a9c852f2ce0405cac70ff44ddd38960263e7354d148691e197fc6223f3",
+    "verdict-diff.csv": "fe8d65aed3c98d251ace26f5f3a6c2d98387fdb00d6c547bfa287744965c8a85"
   }
 }

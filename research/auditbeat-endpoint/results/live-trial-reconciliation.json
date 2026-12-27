@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "description": "Redacted per-run live trial reconciliation for v4. Only counts, salted digests, hashes and sanitized evidence refs are published; raw events, serials, private SPL and credentials stay outside the repository.",
+  "generated_at_utc": "2026-12-27T11:00:15.501502+00:00",
+  "trials": [
+    {
+      "run_id": "v4-smoke-IXEV4SMOKED20261227",
+      "phase": "baseline_config",
+      "mode": "smoke",
+      "iterations": 3,
+      "expected_identities": 15,
+      "duration_s": 0.068,
+      "rate_iter_per_s": 44.118,
+      "workload_commands_sha256": "9f6b0febb4f72615319cce861a3aac2a8c7b3ec905af61fe7f8c0d1fafb74b6b",
+      "status": "passed",
+      "exit_code": 0,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "PASS",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 15,
+          "observed_total": 15,
+          "expected_distinct": 15,
+          "observed_distinct": 15,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "470f43751f281d0545e167bd014b256b3213f6edd3e20b26478bbda9b2bb4312"
+        },
+        "index": {
+          "expected_total": 15,
+          "observed_total": 15,
+          "expected_distinct": 15,
+          "observed_distinct": 15,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "470f43751f281d0545e167bd014b256b3213f6edd3e20b26478bbda9b2bb4312"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 15,
+        "processes_summaries_only": 0,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": null,
+      "netlink_drops_post": null,
+      "netlink_drops_final": null,
+      "netlink_drops_delta": null,
+      "evidence_hashes": {
+        "profile_sha256": "440b3619476631649797b72380611b5db50ccf15abf239620cc1e475ed8a0d84",
+        "live_result_sha256": "d7ace9b0ec669091c1e8cf2fd0df46284c3dc94931aad965696ad674474de421",
+        "frozen_ground_truth_sha256": "fb753916e669dca6d78de9a58b1ab5289cdec38009855a6b57d5f68697d22160",
+        "spool_evidence_sha256": "e5609330fac4289eb00d7bda3334b7413472a8f554ab431a1f9a83543de302ac",
+        "fim_evidence_sha256": "cc5382dcc9b2b17335bb9ba4c14a4f2d1bc7722c26af37f334fe4ec1da733c89",
+        "endpoint_evidence_sha256": "4ec40997a102b5ce5579c21ef7fb1e92ee7d5075a86564a6fbeae2c9a356ff04"
+      },
+      "profile_rel": "results/v4-trials/v4-smoke-IXEV4SMOKED20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-smoke-IXEV4SMOKED20261227/live-acceptance.json",
+      "failed_assertions": []
+    },
+    {
+      "run_id": "v4-paced-IXEV4PACED20261227",
+      "phase": "baseline_config",
+      "mode": "paced",
+      "iterations": 500,
+      "expected_identities": 2500,
+      "duration_s": 52.208,
+      "rate_iter_per_s": 9.577,
+      "workload_commands_sha256": "71d0e6ef68fe7e10328ed4a54ec71cc8f17deff5fabe7918b9aa562ff61a830e",
+      "status": "passed",
+      "exit_code": 0,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "PASS",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "534fa3209490a964ff5317a4671e149da937e9fe739e160efb5293b31d179384"
+        },
+        "index": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "534fa3209490a964ff5317a4671e149da937e9fe739e160efb5293b31d179384"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 2500,
+        "processes_summaries_only": 940,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": null,
+      "netlink_drops_post": null,
+      "netlink_drops_final": null,
+      "netlink_drops_delta": null,
+      "evidence_hashes": {
+        "profile_sha256": "06358e3e1301cacb9d6a27a518fe1343e482074dc22aba286d9748ea8cd11782",
+        "live_result_sha256": "742890d2ebf36b848e9d13c1c717781f8cf3f023814f123e7a0f1a0e501236f5",
+        "frozen_ground_truth_sha256": "f2ed0655e012d4efba2742f43fb226b6dbd7169f966b3f78ba071c814d638bd4",
+        "spool_evidence_sha256": "a08d18641118f12789c7296273d3166e091f2b0a967efc2c90ba40a9a4375c66",
+        "fim_evidence_sha256": "1e8ba7c64fd4746aa28acd657144d6bbc94fefd07ff6ece63ea03f86a53db76d",
+        "endpoint_evidence_sha256": "80a1027a9d10ed18dea6dda7b59c10cc6da6b3cc78064ac8f90a429190e2d189"
+      },
+      "profile_rel": "results/v4-trials/v4-paced-IXEV4PACED20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-paced-IXEV4PACED20261227/live-acceptance.json",
+      "failed_assertions": []
+    },
+    {
+      "run_id": "v4-burst1-IXEV4BURST1A20261227",
+      "phase": "baseline_config",
+      "mode": "burst",
+      "iterations": 500,
+      "expected_identities": 2500,
+      "duration_s": 15.309,
+      "rate_iter_per_s": 32.661,
+      "workload_commands_sha256": "71d0e6ef68fe7e10328ed4a54ec71cc8f17deff5fabe7918b9aa562ff61a830e",
+      "status": "failed",
+      "exit_code": 1,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "FAIL",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 2500,
+          "observed_total": 2497,
+          "expected_distinct": 2500,
+          "observed_distinct": 2497,
+          "missing_count": 3,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": false,
+          "canonical_list_digest_sha256": "24982ca7268f07c62a9b57da5c4b2549a2ca3185dff59cd44dcc8cc2e77b109c"
+        },
+        "index": {
+          "expected_total": 2500,
+          "observed_total": 2497,
+          "expected_distinct": 2500,
+          "observed_distinct": 2497,
+          "missing_count": 3,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": false,
+          "canonical_list_digest_sha256": "24982ca7268f07c62a9b57da5c4b2549a2ca3185dff59cd44dcc8cc2e77b109c"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 2497,
+        "processes_summaries_only": 2497,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": true,
+        "status": "modes_agree"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": null,
+      "netlink_drops_post": null,
+      "netlink_drops_final": null,
+      "netlink_drops_delta": null,
+      "evidence_hashes": {
+        "profile_sha256": "7b9dde907e9c075fa0e90804338a8f3edde625a95808b745ae8a4e3a18bda31a",
+        "live_result_sha256": "dc8e07b56be4484ef4fd2e94445e206c00160c9a0e0e0fec6cb96b249740363f",
+        "frozen_ground_truth_sha256": "08b49cfdfc3757f81d7e6af39ad4ace26f321e28cfd9d0a625c793ab5822a462",
+        "spool_evidence_sha256": "79d8909c51adee90b7f9eb2cca2fcd8510396ec4670ba248775d0d2693d15810",
+        "fim_evidence_sha256": "e4a0243bd855d4ab9568245b22f543268b4b2ba9ff139d87a173c2efcd5600ae",
+        "endpoint_evidence_sha256": "47ac75d60956bff75a4dd6a33e4c163afe7c80db3795f02c208fd7cef19f975d"
+      },
+      "profile_rel": "results/v4-trials/v4-burst1-IXEV4BURST1A20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-burst1-IXEV4BURST1A20261227/live-acceptance.json",
+      "failed_assertions": [
+        "multiset_exact_match.spool",
+        "multiset_exact_match.index",
+        "aggregate_cim_consistency"
+      ]
+    },
+    {
+      "run_id": "v4-burst2-IXEV4BURST2B20261227",
+      "phase": "baseline_config",
+      "mode": "burst",
+      "iterations": 500,
+      "expected_identities": 2500,
+      "duration_s": 9.746,
+      "rate_iter_per_s": 51.303,
+      "workload_commands_sha256": "71d0e6ef68fe7e10328ed4a54ec71cc8f17deff5fabe7918b9aa562ff61a830e",
+      "status": "failed",
+      "exit_code": 1,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "FAIL",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 2500,
+          "observed_total": 2498,
+          "expected_distinct": 2500,
+          "observed_distinct": 2498,
+          "missing_count": 2,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": false,
+          "canonical_list_digest_sha256": "6b3460bc03a173dc9c2681b03a9c94314d41df37bef6cc2583d434a2335cd0c3"
+        },
+        "index": {
+          "expected_total": 2500,
+          "observed_total": 2498,
+          "expected_distinct": 2500,
+          "observed_distinct": 2498,
+          "missing_count": 2,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": false,
+          "canonical_list_digest_sha256": "6b3460bc03a173dc9c2681b03a9c94314d41df37bef6cc2583d434a2335cd0c3"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 2498,
+        "processes_summaries_only": 2127,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": {
+        "7": 0,
+        "8": 883366
+      },
+      "netlink_drops_post": {
+        "7": 0,
+        "8": 883446
+      },
+      "netlink_drops_final": {
+        "7": 0,
+        "8": 883446
+      },
+      "netlink_drops_delta": {
+        "7": 0,
+        "8": 80
+      },
+      "evidence_hashes": {
+        "profile_sha256": "54f44840d88804e7388408ece53550fed054b4caa73f819041d6b4cea87172c4",
+        "live_result_sha256": "9a2f0abbca79e9220d11244549d89ff7765459f0a703bbe79bd6781f3f304b0e",
+        "frozen_ground_truth_sha256": "26e1fde4623832c9ea8ab4dcb25d157d15a349fa9bdcd4ce53eac33715f1c786",
+        "spool_evidence_sha256": "5d2975cc26b7052d3c62c2fcbf565e67050861011d13cc8848087892ca17587f",
+        "fim_evidence_sha256": "5d5cbcfad78b772fe14b7c03cfdb9e1f516b989bd0158844c004b687cf9cb7df",
+        "endpoint_evidence_sha256": "14bb88211e3e15ebe47f0928075f30d939d1bcfd0d5e7e055fc3301f0f1bc843"
+      },
+      "profile_rel": "results/v4-trials/v4-burst2-IXEV4BURST2B20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-burst2-IXEV4BURST2B20261227/live-acceptance.json",
+      "failed_assertions": [
+        "multiset_exact_match.spool",
+        "multiset_exact_match.index",
+        "aggregate_cim_consistency"
+      ]
+    },
+    {
+      "run_id": "v4-fix-smoke2-IXEV4SMOKEF20261227",
+      "phase": "raised_rmem_16m",
+      "mode": "smoke",
+      "iterations": 3,
+      "expected_identities": 15,
+      "duration_s": 0.096,
+      "rate_iter_per_s": 31.25,
+      "workload_commands_sha256": "9f6b0febb4f72615319cce861a3aac2a8c7b3ec905af61fe7f8c0d1fafb74b6b",
+      "status": "passed",
+      "exit_code": 0,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "PASS",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 15,
+          "observed_total": 15,
+          "expected_distinct": 15,
+          "observed_distinct": 15,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "eaa7528bf94fedfd83b9d606c84cd9273f9ead07a94d048378e2ad0668778ec8"
+        },
+        "index": {
+          "expected_total": 15,
+          "observed_total": 15,
+          "expected_distinct": 15,
+          "observed_distinct": 15,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "eaa7528bf94fedfd83b9d606c84cd9273f9ead07a94d048378e2ad0668778ec8"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 15,
+        "processes_summaries_only": 0,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_post": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_final": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_delta": {
+        "7": 0,
+        "8": 0
+      },
+      "evidence_hashes": {
+        "profile_sha256": "b68fa568c16a9b272e3ee3f26f95bbe58cea83e0b0e2bae3ea9975529a086c98",
+        "live_result_sha256": "f05a2e206c4603b6adf98de351ed3f3298527f2793d597e964c746ea02de4b58",
+        "frozen_ground_truth_sha256": "bcd3f743c5f716a47345559fe11ddddb5657afc6983314af15b61c2f7b115bc5",
+        "spool_evidence_sha256": "ea5bdc356408ae8fd4a990e3619c97bfd70295da113978d554cb35f7a24dfd40",
+        "fim_evidence_sha256": "803b9eb4ab6465706ce85b45076913e975bc08665bd24875619bd03d2403cf60",
+        "endpoint_evidence_sha256": "9ae692ae346bfef5b9f6e7ea5b0fd7a8e85221763b130780081f6a80630bbe6c"
+      },
+      "profile_rel": "results/v4-trials/v4-fix-smoke2-IXEV4SMOKEF20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-fix-smoke2-IXEV4SMOKEF20261227/live-acceptance.json",
+      "failed_assertions": []
+    },
+    {
+      "run_id": "v4-fix-paced-IXEV4PACEDF20261227",
+      "phase": "raised_rmem_16m",
+      "mode": "paced",
+      "iterations": 500,
+      "expected_identities": 2500,
+      "duration_s": 35.733,
+      "rate_iter_per_s": 13.993,
+      "workload_commands_sha256": "71d0e6ef68fe7e10328ed4a54ec71cc8f17deff5fabe7918b9aa562ff61a830e",
+      "status": "passed",
+      "exit_code": 0,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "PASS",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "77805e79d6fcf4eb67f71feb0c698c07ade660703d271829d698cd93e68a9a80"
+        },
+        "index": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "77805e79d6fcf4eb67f71feb0c698c07ade660703d271829d698cd93e68a9a80"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 2500,
+        "processes_summaries_only": 0,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_post": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_final": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_delta": {
+        "7": 0,
+        "8": 0
+      },
+      "evidence_hashes": {
+        "profile_sha256": "5ace919d46de6a9909bc5f4e822058e7df621f56892a85ec4492447c30582fa1",
+        "live_result_sha256": "4f9f393c79c1aa6b7512032982881d05c077649d4ded6f7c6e05bb442d340cb4",
+        "frozen_ground_truth_sha256": "e181ef01fc70da392454923ec08f7b1a99ab5412513edd3f4fac29500e05ef67",
+        "spool_evidence_sha256": "41391d1cb4e5b32c59a8084baf7408b0cc063c8f75aad1a7140a09d4baed8bd8",
+        "fim_evidence_sha256": "95e38e717561ee6cd0c236a48b2354570f9a14ffb2967c34b5893ca973d047ce",
+        "endpoint_evidence_sha256": "418305ec8b2ab6e9ae91a634e6d5e9bc48263d9e821304705eeb883848212bcb"
+      },
+      "profile_rel": "results/v4-trials/v4-fix-paced-IXEV4PACEDF20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-fix-paced-IXEV4PACEDF20261227/live-acceptance.json",
+      "failed_assertions": []
+    },
+    {
+      "run_id": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+      "phase": "raised_rmem_16m",
+      "mode": "burst",
+      "iterations": 500,
+      "expected_identities": 2500,
+      "duration_s": 9.827,
+      "rate_iter_per_s": 50.88,
+      "workload_commands_sha256": "71d0e6ef68fe7e10328ed4a54ec71cc8f17deff5fabe7918b9aa562ff61a830e",
+      "status": "passed",
+      "exit_code": 0,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "PASS",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "7dc48634fe26c64dad2d73d7c5ea22e85be0cc180c7ab29069bdd8983b9a04fe"
+        },
+        "index": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "7dc48634fe26c64dad2d73d7c5ea22e85be0cc180c7ab29069bdd8983b9a04fe"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 2500,
+        "processes_summaries_only": 772,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_post": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_final": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_delta": {
+        "7": 0,
+        "8": 0
+      },
+      "evidence_hashes": {
+        "profile_sha256": "cb08f187e90426892f3cbc6873f6dfce38d5a2b0659d34570df0c6583bb48bfc",
+        "live_result_sha256": "6f6a64c137d9a5ffec642e1c3c9de521dca910e501ad8c6b6e37bc08ec8c184f",
+        "frozen_ground_truth_sha256": "d1b3c642f1e469196104e9b9727b916b6a121ac51ca62fded9bb4b3a479aeb0d",
+        "spool_evidence_sha256": "276c2b993a513ae3d7806c4ac09beb840e91b598611dcf5448754e431533c787",
+        "fim_evidence_sha256": "ae907450a8c9bfb51bb2d6f45e1afbebffc947c685952e62cbe40645c218f7ee",
+        "endpoint_evidence_sha256": "77ce787b5bd5df8c23498193d8b5c74ca3468037aa148218cddb7154359f8424"
+      },
+      "profile_rel": "results/v4-trials/v4-fix-burst1-IXEV4BURSTF1A20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-fix-burst1-IXEV4BURSTF1A20261227/live-acceptance.json",
+      "failed_assertions": []
+    },
+    {
+      "run_id": "v4-fix-burst2-IXEV4BURSTF2B20261227",
+      "phase": "raised_rmem_16m",
+      "mode": "burst",
+      "iterations": 500,
+      "expected_identities": 2500,
+      "duration_s": 9.533,
+      "rate_iter_per_s": 52.449,
+      "workload_commands_sha256": "71d0e6ef68fe7e10328ed4a54ec71cc8f17deff5fabe7918b9aa562ff61a830e",
+      "status": "passed",
+      "exit_code": 0,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "PASS",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "3eb41b567b3541fc4502ca025ee553650ca9e352b88eb5339b3129568defb674"
+        },
+        "index": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "3eb41b567b3541fc4502ca025ee553650ca9e352b88eb5339b3129568defb674"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 2500,
+        "processes_summaries_only": 0,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_post": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_final": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_delta": {
+        "7": 0,
+        "8": 0
+      },
+      "evidence_hashes": {
+        "profile_sha256": "ae7363406da17cb8f1b7a8188754344edc89b6c71182c43dc772b331a5e056ea",
+        "live_result_sha256": "d9d696af4226a855ac72df91232ac2d185b7801345b3eac20168493af0086150",
+        "frozen_ground_truth_sha256": "c779fbf9aca28d7768ee2260da11e255fc2a471182d7f36f4b66456390e4ed19",
+        "spool_evidence_sha256": "779a578de133db5cf7904055f81bdb37694a99008ec021281956b76e6666f7ae",
+        "fim_evidence_sha256": "b67f82ba1254c26bfff2f9896c72ba752a2570176cf4cee3d9fb167fac207930",
+        "endpoint_evidence_sha256": "191e2e7ac67bc9e582a805c5b447780ffabb916fe0f16a8761cd20a7b432af0b"
+      },
+      "profile_rel": "results/v4-trials/v4-fix-burst2-IXEV4BURSTF2B20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-fix-burst2-IXEV4BURSTF2B20261227/live-acceptance.json",
+      "failed_assertions": []
+    },
+    {
+      "run_id": "v4-fix-burst3-IXEV4BURSTF3C20261227",
+      "phase": "raised_rmem_16m",
+      "mode": "burst",
+      "iterations": 500,
+      "expected_identities": 2500,
+      "duration_s": 8.966,
+      "rate_iter_per_s": 55.766,
+      "workload_commands_sha256": "71d0e6ef68fe7e10328ed4a54ec71cc8f17deff5fabe7918b9aa562ff61a830e",
+      "status": "passed",
+      "exit_code": 0,
+      "mock_only": false,
+      "statuses": {
+        "ingestion": "PASS",
+        "endpoint_reconciliation": "NOT_JOINED",
+        "cim_summary": "aggregate_only",
+        "fim_controls": "PASS"
+      },
+      "multiset": {
+        "spool": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "bebc72f0659c78c3e00f79ce82020c79d0455639b4c00a50ee09decb78d9d735"
+        },
+        "index": {
+          "expected_total": 2500,
+          "observed_total": 2500,
+          "expected_distinct": 2500,
+          "observed_distinct": 2500,
+          "missing_count": 0,
+          "unexpected_count": 0,
+          "duplicate_count": 0,
+          "ambiguous_count": 0,
+          "payload_mismatch_count": 0,
+          "exact_match": true,
+          "canonical_list_digest_sha256": "bebc72f0659c78c3e00f79ce82020c79d0455639b4c00a50ee09decb78d9d735"
+        }
+      },
+      "cim_summary_modes": {
+        "processes_events": 2500,
+        "processes_summaries_only": 0,
+        "filesystem_events": 0,
+        "filesystem_summaries_only": 0,
+        "modes_agree": false,
+        "status": "aggregate_only_summary_lag"
+      },
+      "fim_positive_events": 5,
+      "fim_negative_events": 0,
+      "netlink_drops_pre": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_post": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_final": {
+        "7": 0,
+        "8": 0
+      },
+      "netlink_drops_delta": {
+        "7": 0,
+        "8": 0
+      },
+      "evidence_hashes": {
+        "profile_sha256": "2b5cfecfeca3a121c06fbed810768a33a2d012d8bf434d4c19480b35fb0649d8",
+        "live_result_sha256": "9a8530dd6f3efa35370347170fc037ea591ab57e824ac5d9a8abd608451a22e9",
+        "frozen_ground_truth_sha256": "88f6f360c800e42861d8f9116e4f13029596cb403ea708e531b341650759c189",
+        "spool_evidence_sha256": "4a61c831899e248074fc466ca270ef6337131e75acc68bf279e39089e485943d",
+        "fim_evidence_sha256": "7418cc878d391f52a99cff5380c0353c1c2b6cd1495ec2055163202debbc52ef",
+        "endpoint_evidence_sha256": "c95410031c53edeab0dce8214100bc2a5f025365b13bf7e716cf176b7b238498"
+      },
+      "profile_rel": "results/v4-trials/v4-fix-burst3-IXEV4BURSTF3C20261227/profile.json",
+      "result_rel": "results/v4-trials/v4-fix-burst3-IXEV4BURSTF3C20261227/live-acceptance.json",
+      "failed_assertions": []
+    }
+  ],
+  "receive_buffer_experiment": {
+    "parameter": "net.core.rmem_default and net.core.rmem_max (runtime sysctl only; no persistent file edit)",
+    "before": {
+      "rmem_default": 212992,
+      "rmem_max": 212992,
+      "auditbeat_socket_rb": 212992,
+      "auditbeat_socket_drops_fd8": 883366
+    },
+    "raised": {
+      "rmem_default": 16777216,
+      "rmem_max": 16777216,
+      "auditbeat_socket_rb": 16777216,
+      "auditbeat_restarted": true
+    },
+    "restored": {
+      "rmem_default": 212992,
+      "rmem_max": 212992,
+      "auditbeat_socket_rb": 212992,
+      "auditbeat_restarted": true,
+      "auditbeat_socket_drops_fd8": 0,
+      "auditd_pid_unchanged": true,
+      "audit_rules_count": 207,
+      "audit_enabled_after_restore": 0
+    },
+    "single_change": true,
+    "auditd_multicast_preserved": true,
+    "config_files_changed": false,
+    "detections_enabled_or_changed": false,
+    "scope_note": "Temporary lab receive-buffer sizing to test the evidenced netlink socket overflow; restored and verified. Passing runs under the raised buffer do not establish historical 13/2,500 cause and do not remediate the restored default automatically."
+  },
+  "conclusion": "Pre-change burst trials reproduced capture-stage loss: 3/2500 and 2/2500 identities were missing from both spool and index while independent audit.log ground truth was complete; the Auditbeat AUDIT multicast netlink socket drop counter increased by 80 in the instrumented baseline burst. Raising the default netlink receive buffer to 16 MiB and restarting Auditbeat only eliminated drops (delta 0) and all three repeated 500-iteration bursts (plus smoke and paced) passed exact identity multiset checks. The temporary sysctl was restored and verified."
+}

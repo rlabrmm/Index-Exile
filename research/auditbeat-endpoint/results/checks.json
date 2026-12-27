@@ -1,14 +1,27 @@
 {
-  "status": "BLOCKED",
+  "status": "INCOMPLETE",
   "statuses": {
     "software_tests": "PASS",
     "inventory_evaluation": "PASS",
+    "rule_tests": "synthetic_representative:PASS",
+    "stable_id_reconciliation": "PASS",
     "live_baseline": "baseline_defect_reproduced",
-    "remediation_acceptance": "failed",
+    "ingestion": "PASS",
+    "cim_summary": "aggregate_only",
+    "endpoint_reconciliation": "NOT_JOINED",
+    "fim_controls": "PASS",
+    "remediation_acceptance": "passed",
     "benchmark": "PARTIAL_BLOCKED",
-    "historical_iteration_364_audit_log_trace": "EXPIRED_NOT_AVAILABLE"
+    "archived_failed_run": "failed",
+    "v4_controlled_trials": "PASS_WITH_LIMITATIONS"
   },
-  "reason": "Verified-TLS baseline reproduced; verified-TLS acceptance failed on real observed event loss 13/2500 despite mapping probes agreeing; benchmark partially measured with blocked steady-state/repeat metrics. Never estimated or hidden.",
+  "reason": "base-hist-20261226-load status=baseline_defect_reproduced; v4-fix-burst1-IXEV4BURSTF1A20261227 status=passed (expected=2500, observed=2500, missing=0, identity_multiset=measured, ingestion=PASS, cim=aggregate_only, endpoint=NOT_JOINED, fim=PASS); archived failed run v3-full-IXEV3FULL7B41 preserved (expected=2500, observed=2487, aggregate_missing=13, missing_ids_published=false); v3-benchmark-20261227 benchmark=PARTIAL_BLOCKED. Never estimated or hidden.",
+  "active_runs": {
+    "baseline": "base-hist-20261226-load",
+    "acceptance": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+    "benchmark": "v3-benchmark-20261227",
+    "archived_failed": "v3-full-IXEV3FULL7B41"
+  },
   "checks": [
     {
       "name": "gate1_independence_and_regressions",
@@ -17,21 +30,41 @@
       "actual": "22 checks, failed=[]"
     },
     {
+      "name": "representative_rule_grouping_tests",
+      "status": "PASS",
+      "expected": "original/reduced/fillnull grouping, sentinel collisions and threshold changes behave as specified",
+      "actual": "7 synthetic cases"
+    },
+    {
       "name": "allowlist_and_measurement_table",
       "status": "PASS",
-      "expected": "no historical keys; relevant roles/operators independently parsed from SPL; unique keys; exclusive categories; no ambiguous scope",
-      "actual": "rules=263 deps=3260 measurements=71"
+      "expected": "no historical keys; unique keys; exclusive categories; no ambiguous scope",
+      "actual": "verified by validate_reports"
     },
     {
       "name": "frozen_prediction_fingerprints",
       "status": "PASS",
       "expected": "predictions frozen before historical comparison",
+      "actual": "verified by validate_reports"
+    },
+    {
+      "name": "stable_id_set_reconciliation",
+      "status": "PASS",
+      "expected": "267 prior vs 263 current stable-ID differences in both directions",
       "actual": {
-        "predicted_group_collapse_without_fillnull": 144,
-        "not_compatible_as_written": 109,
-        "review_required": 7,
-        "predicted_selection_loss": 1,
-        "windows_only_values": 2
+        "prior_total_rules": 267,
+        "current_total_rules": 263,
+        "prior_only_stable_ids": 0,
+        "current_only_stable_ids": 0,
+        "prior_duplicates": 0,
+        "unmapped_prior_rule_entries": 4,
+        "documented_differences": {
+          "additions_current_only_stable_ids": [],
+          "exclusions_prior_only_stable_ids": [],
+          "exclusions_unmapped_prior_rule_entries": 4,
+          "prior_duplicates": 0,
+          "current_duplicates": 0
+        }
       }
     },
     {
@@ -39,8 +72,8 @@
       "status": "PASS_WITH_LIMITATIONS",
       "expected": "baseline defect reproduced on verified TLS; not acceptance",
       "actual": {
+        "run_id": "base-hist-20261226-load",
         "status": "baseline_defect_reproduced",
-        "assertions": 49,
         "full_by_no_fillnull_groups": "0",
         "minimal_by_control_groups": "2501"
       }
@@ -58,68 +91,141 @@
       }
     },
     {
-      "name": "verified_tls_remediation_acceptance",
-      "status": "failed",
-      "expected": "marker-scoped independent audit.log ground truth 2500; all mapping and negative-control assertions pass",
+      "name": "identity_multiset_reconciliation",
+      "status": "measured",
+      "expected": "exact per-identity multiset across spool and index for v4-fix-burst1-IXEV4BURSTF1A20261227",
       "actual": {
-        "status": "failed",
-        "assertions": 20,
-        "failed_assertions": [
-          "expect.full_by_fillnull_null",
-          "independent_ground_truth_process_count",
-          "independent_ground_truth_processes_dataset_count",
-          "independent_ground_truth_reduced_by_groups",
-          "reviewed_target_fidelity_full_by_fillnull"
-        ],
-        "failed_details": [
-          {
-            "name": "expect.full_by_fillnull_null",
-            "ok": false,
-            "detail": "groups expected 2500 got 2487; events expected 2500 got 2487"
-          },
-          {
-            "name": "independent_ground_truth_process_count",
-            "ok": false,
-            "detail": "indexed=2487 serials=2487 ground_truth=2500"
-          },
-          {
-            "name": "independent_ground_truth_processes_dataset_count",
-            "ok": false,
-            "detail": "tstats_processes=2487/2487 ground_truth=2500"
-          },
-          {
-            "name": "independent_ground_truth_reduced_by_groups",
-            "ok": false,
-            "detail": "groups=2487 ground_truth=2500"
-          },
-          {
-            "name": "reviewed_target_fidelity_full_by_fillnull",
-            "ok": false,
-            "detail": "groups=2487 events=2487 ground_truth_groups=2500"
-          }
-        ]
+        "run_id": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+        "expected_total": 2500,
+        "observed_total": 2500,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "archive_aggregate": {
+          "identity_multiset_status": "NOT_AVAILABLE_ARCHIVED_RUN",
+          "missing_ids_published": false,
+          "expected_total": 2500,
+          "observed_total": 2487,
+          "aggregate_missing_count": 13,
+          "canonical_list_digest_sha256": "e2fc09918eaee5bd123afb331a225b24640cb1c6dd9b016cf563ffb8d9616526",
+          "per_id_digest_count": 2500,
+          "note": "Archived failed run is replayed from its saved aggregate result; missing identities are not invented."
+        }
       }
     },
     {
-      "name": "bounded_full_500_iteration_workload",
+      "name": "ingestion_status",
       "status": "PASS",
-      "expected": "500 iterations, independent audit.log ground truth, marker-scoped measurements",
+      "expected": "complete identities, no unexplained loss or duplication on every target trial",
       "actual": {
-        "expected_commands": 2500,
-        "indexed_auditbeat_target_events": 2487,
-        "observed_loss": 13,
-        "auditbeat_spool_loss": 13,
-        "linux_audit_raw_observed_execve": 668
+        "run_id": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "endpoint_join_key_reconciliation",
+      "status": "NOT_JOINED",
+      "expected": "verified join key or explicit aggregate-only labeling",
+      "actual": {
+        "aggregate_only": true
+      }
+    },
+    {
+      "name": "fim_positive_negative_controls",
+      "status": "PASS",
+      "expected": "known positive and negative controls in dedicated watched directory",
+      "actual": {
+        "status": "PASS"
       }
     },
     {
       "name": "matched_auditbeat_vs_linux_auditd_benchmark",
       "status": "PARTIAL_BLOCKED",
-      "expected": "repeated matched runs with CPU/RAM/disk/license/queue/loss/lag/search-latency/acceleration units and denominators",
+      "expected": "repeated matched runs with units/denominators; missing metrics blocked",
       "actual": {
-        "measured_metrics_present": true,
-        "blocked_metrics": 7,
+        "run_id": "v3-benchmark-20261227",
         "status": "PARTIAL_BLOCKED"
+      }
+    },
+    {
+      "name": "archived_failed_run_preserved",
+      "status": "PASS",
+      "expected": "archived failed December 27 run preserved with unchanged hashes and no invented IDs",
+      "actual": {
+        "run_id": "v3-full-IXEV3FULL7B41",
+        "identity_multiset_status": "NOT_AVAILABLE_ARCHIVED_RUN",
+        "missing_ids_published": false,
+        "expected_total": 2500,
+        "observed_total": 2487,
+        "aggregate_missing_count": 13,
+        "canonical_list_digest_sha256": "e2fc09918eaee5bd123afb331a225b24640cb1c6dd9b016cf563ffb8d9616526",
+        "per_id_digest_count": 2500,
+        "note": "Archived failed run is replayed from its saved aggregate result; missing identities are not invented."
+      }
+    },
+    {
+      "name": "v4_controlled_trial_reconciliation",
+      "status": "PASS_WITH_LIMITATIONS",
+      "expected": "smoke/paced + at least three 500-iteration bursts; baseline burst loss localized to AUDIT multicast socket drops; one temporary receive-buffer change; restored and verified",
+      "actual": {
+        "baseline_bursts": [
+          {
+            "run_id": "v4-burst1-IXEV4BURST1A20261227",
+            "status": "failed",
+            "spool_missing": 3,
+            "index_missing": 3,
+            "netlink_drops_delta": null
+          },
+          {
+            "run_id": "v4-burst2-IXEV4BURST2B20261227",
+            "status": "failed",
+            "spool_missing": 2,
+            "index_missing": 2,
+            "netlink_drops_delta": {
+              "7": 0,
+              "8": 80
+            }
+          }
+        ],
+        "raised_buffer_bursts": [
+          {
+            "run_id": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+            "status": "passed",
+            "duration_s": 9.827,
+            "spool_observed": 2500,
+            "index_observed": 2500,
+            "netlink_drops_delta": {
+              "7": 0,
+              "8": 0
+            }
+          },
+          {
+            "run_id": "v4-fix-burst2-IXEV4BURSTF2B20261227",
+            "status": "passed",
+            "duration_s": 9.533,
+            "spool_observed": 2500,
+            "index_observed": 2500,
+            "netlink_drops_delta": {
+              "7": 0,
+              "8": 0
+            }
+          },
+          {
+            "run_id": "v4-fix-burst3-IXEV4BURSTF3C20261227",
+            "status": "passed",
+            "duration_s": 8.966,
+            "spool_observed": 2500,
+            "index_observed": 2500,
+            "netlink_drops_delta": {
+              "7": 0,
+              "8": 0
+            }
+          }
+        ],
+        "temporary_buffer_restored": true,
+        "single_change": true,
+        "note": "Temporary receive-buffer increase passed the trials and was restored; passing under raised buffer does not establish historical v3 13/2,500 cause."
       }
     }
   ]

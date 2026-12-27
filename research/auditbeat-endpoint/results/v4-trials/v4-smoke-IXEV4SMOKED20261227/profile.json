@@ -1,0 +1,92 @@
+{
+  "mode": "acceptance",
+  "reproduces_defect": false,
+  "run_id": "v4-smoke-IXEV4SMOKED20261227",
+  "description": "v4 bounded workload with frozen independent audit.log identity multiset, spool/index boundary checks, FIM positive/negative controls and verified join-key reconciliation.",
+  "window": {
+    "start": 1798366605,
+    "end": 1798366610
+  },
+  "host_scope": "lab-host",
+  "index": "linux",
+  "sourcetype": "ixe:auditbeat",
+  "expectations": {
+    "main_index_leakage": {
+      "count": "0"
+    }
+  },
+  "endpoint_join_key": {
+    "key": "auditd.sequence+host+boot+event_time",
+    "verified_coverage_required": true
+  },
+  "fim_controls": {
+    "watched_directory": "/usr/local/bin/ixe-fim-control",
+    "positive_control": {
+      "file": "ixe-fim-positive-IXEV4FIM68a20f270842.txt",
+      "renamed_to": "ixe-fim-renamed-IXEV4FIM68a20f270842.txt",
+      "required_actions": [
+        "created",
+        "updated",
+        "moved",
+        "deleted"
+      ]
+    },
+    "negative_control": {
+      "file": "ixe-fim-negative-IXEV4FIM68a20f270842.swp"
+    },
+    "expected_positive_events": 5,
+    "expected_negative_events": 0
+  },
+  "ground_truth": {
+    "run_id": "v4-smoke-IXEV4SMOKED20261227",
+    "marker": "IXEV4SMOKED20261227",
+    "target_commands": [
+      "touch",
+      "stat",
+      "mv",
+      "sha256sum",
+      "rm"
+    ],
+    "expected_ids_sha256": [
+      "5cce3532a8d91ff72cfcdb90",
+      "551caada66f95e00fde8f19d",
+      "05af8084fa5215947f8ebdac",
+      "cbd920ee88f611a844fd101a",
+      "89622a34b3612a3680e6f0fb",
+      "6de6177843d1913de0c521b1",
+      "184732dea266c1543770777c",
+      "85faefada14509fb4fb6def5",
+      "a35b4dc181745ca7754fcdac",
+      "11cc51af15b3d224d5078281",
+      "912860f6111118603098b1f6",
+      "55ed480944982b946e68b4d0",
+      "71fcdf0aadc3e3dc940b52c2",
+      "687f45a82521eb65012791b1",
+      "ba1642081c00ffeb50eb3c75"
+    ],
+    "expected_ids_digest_sha256": "470f43751f281d0545e167bd014b256b3213f6edd3e20b26478bbda9b2bb4312",
+    "expected_process_events": 15,
+    "expected_filesystem_events": 0,
+    "expected_reduced_by_groups": 15,
+    "expected_full_by_fillnull_groups": 15,
+    "exclusions": [
+      "python3 PATH-search failed execve scaffolding",
+      "background target-name commands outside marker scope"
+    ],
+    "identity_salt": "v4-smoke-IXEV4SMOKED20261227",
+    "expected_host_digest": "764200563d2d6104",
+    "expected_boot_digest": "590765f9aceab1ea",
+    "expected_executables": [
+      "/usr/bin/mv",
+      "/usr/bin/rm",
+      "/usr/bin/sha256sum",
+      "/usr/bin/stat",
+      "/usr/bin/touch"
+    ],
+    "iterations": 3,
+    "iteration_pattern": "IXEV4SMOKED20261227-i<iteration>",
+    "workload_start_epoch": 1798366607.732748,
+    "workload_end_epoch": 1798366607.801148,
+    "source": "independent /var/log/audit/audit.log*"
+  }
+}

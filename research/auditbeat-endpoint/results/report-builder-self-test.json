@@ -1,0 +1,168 @@
+{
+  "self_test": "PASS",
+  "mock_only": true,
+  "checks": [
+    {
+      "name": "archived_failed_run_replay",
+      "ok": true
+    },
+    {
+      "name": "synthetic_clean_50",
+      "ok": true,
+      "status": "passed"
+    },
+    {
+      "name": "synthetic_substitution_50",
+      "ok": true,
+      "status": "failed"
+    },
+    {
+      "name": "synthetic_missing_evidence",
+      "ok": true,
+      "status": "blocked"
+    },
+    {
+      "name": "deterministic_double_rebuild",
+      "ok": true
+    },
+    {
+      "name": "corruption_tests_reject_all",
+      "ok": true
+    },
+    {
+      "name": "reject_mixed_run",
+      "ok": true
+    },
+    {
+      "name": "reject_mock_as_live",
+      "ok": true
+    },
+    {
+      "name": "reject_stale_hash",
+      "ok": true
+    },
+    {
+      "name": "reject_contradictory_assertions",
+      "ok": true
+    },
+    {
+      "name": "stable_id_reconciliation_both_directions",
+      "ok": true
+    },
+    {
+      "name": "representative_grouping_tests",
+      "ok": true
+    }
+  ],
+  "failed": [],
+  "failure_details": {},
+  "corruption": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "duplicate_measurement_key",
+        "rejected": true,
+        "detail": [
+          "measurement table validation failed",
+          "manifest checksum mismatch measurements.v1.json"
+        ]
+      },
+      {
+        "name": "category_sum_mismatch",
+        "rejected": true,
+        "detail": [
+          "measurement table validation failed",
+          "prediction coverage fingerprint mismatch"
+        ]
+      },
+      {
+        "name": "forbidden_scope_qualifier",
+        "rejected": true,
+        "detail": [
+          "measurement table validation failed",
+          "prediction coverage fingerprint mismatch"
+        ]
+      },
+      {
+        "name": "forbidden_historical_key_in_allowlist",
+        "rejected": true,
+        "detail": [
+          "allowlist validation failed",
+          "prediction input fingerprint mismatch"
+        ]
+      },
+      {
+        "name": "prediction_fingerprint_mismatch",
+        "rejected": true,
+        "detail": [
+          "prediction input fingerprint mismatch",
+          "manifest checksum mismatch predictions.v1.json"
+        ]
+      },
+      {
+        "name": "benchmark_estimated_value",
+        "rejected": true,
+        "detail": [
+          "estimated benchmark value forbidden",
+          "manifest checksum mismatch benchmark.csv"
+        ]
+      },
+      {
+        "name": "checks_false_success",
+        "rejected": true,
+        "detail": [
+          "empty/inconsistent success status in checks.json",
+          "manifest checksum mismatch checks.json"
+        ]
+      },
+      {
+        "name": "manifest_checksum_drift",
+        "rejected": true,
+        "detail": [
+          "manifest checksum mismatch benchmark.csv"
+        ]
+      },
+      {
+        "name": "stale_artifact_hash",
+        "rejected": true,
+        "detail": [
+          "stale artifact hash for results/live-SYNTH-BASE.json in SYNTH-BASE",
+          "manifest checksum mismatch runs.json"
+        ]
+      },
+      {
+        "name": "mock_as_live",
+        "rejected": true,
+        "detail": [
+          "mock posing as live in SYNTH-BASE",
+          "mock result cannot assert live success"
+        ]
+      },
+      {
+        "name": "mixed_run_role",
+        "rejected": true,
+        "detail": [
+          "mixed runs: each role must name a distinct run_id",
+          "mixed role/run: acceptance role has profile mode baseline"
+        ]
+      },
+      {
+        "name": "contradictory_result_assertions",
+        "rejected": true,
+        "detail": [
+          "contradictory status baseline_defect_reproduced with 1 failed assertions",
+          "manifest checksum mismatch live-SYNTH-BASE.json"
+        ]
+      },
+      {
+        "name": "global_baseline_copied_into_rule_status",
+        "rejected": true,
+        "detail": [
+          "global status copied into per-rule positive test status",
+          "manifest checksum mismatch rules.csv"
+        ]
+      }
+    ],
+    "failed": []
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "synthetic": true,
+  "mock_only": true,
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "positive_original_by_all_fields",
+      "kind": "original",
+      "groups": 0,
+      "events": 0,
+      "expected": 0,
+      "ok": true,
+      "note": "missing BY fields drop all rows without fillnull"
+    },
+    {
+      "name": "positive_reduced_by",
+      "kind": "reduced",
+      "groups": 3,
+      "events": 15,
+      "expected": 3,
+      "ok": true
+    },
+    {
+      "name": "positive_full_by_fillnull",
+      "kind": "fillnull",
+      "groups": 3,
+      "events": 15,
+      "expected": 3,
+      "ok": true
+    },
+    {
+      "name": "negative_sentinel_collision",
+      "kind": "fillnull_sentinel",
+      "original_groups": 1,
+      "fillnull_groups": 1,
+      "events": 11,
+      "expected": 1,
+      "ok": true,
+      "note": "literal 'null' survives original BY, missing value is dropped; fillnull collides both into one artificial group; fillnull is not real source data"
+    },
+    {
+      "name": "negative_threshold_gt_2",
+      "kind": "threshold",
+      "threshold": 2,
+      "events_above_threshold": 15,
+      "expected": 15,
+      "ok": true
+    },
+    {
+      "name": "negative_threshold_gt_6",
+      "kind": "threshold",
+      "threshold": 6,
+      "events_above_threshold": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "name": "negative_threshold_gt_10",
+      "kind": "threshold",
+      "threshold": 10,
+      "events_above_threshold": 0,
+      "expected": 0,
+      "ok": true
+    }
+  ],
+  "note": "Representative positive/negative grouping semantics only; never copied into per-rule live status."
+}

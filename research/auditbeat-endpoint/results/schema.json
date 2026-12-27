@@ -1,15 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "auditbeat-endpoint-v3-results",
+  "title": "auditbeat-endpoint-v4-results",
   "type": "object",
   "required": [
     "manifest.json",
+    "runs.json",
     "rules.csv",
     "dependencies.csv",
     "fields.csv",
     "checks.json",
     "benchmark.csv",
-    "verdict-diff.csv"
+    "verdict-diff.csv",
+    "stable-id-reconciliation.json",
+    "rule-grouping-tests.json"
   ],
   "properties": {
     "rules.csv": {
@@ -80,6 +83,7 @@
     "checks.json": {
       "required_fields": [
         "status",
+        "statuses",
         "checks"
       ]
     }

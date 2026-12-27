@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "duplicate_measurement_key",
+      "rejected": true,
+      "detail": [
+        "measurement table validation failed",
+        "manifest checksum mismatch measurements.v1.json"
+      ]
+    },
+    {
+      "name": "category_sum_mismatch",
+      "rejected": true,
+      "detail": [
+        "measurement table validation failed",
+        "prediction coverage fingerprint mismatch"
+      ]
+    },
+    {
+      "name": "forbidden_scope_qualifier",
+      "rejected": true,
+      "detail": [
+        "measurement table validation failed",
+        "prediction coverage fingerprint mismatch"
+      ]
+    },
+    {
+      "name": "forbidden_historical_key_in_allowlist",
+      "rejected": true,
+      "detail": [
+        "allowlist validation failed",
+        "prediction input fingerprint mismatch"
+      ]
+    },
+    {
+      "name": "prediction_fingerprint_mismatch",
+      "rejected": true,
+      "detail": [
+        "prediction input fingerprint mismatch",
+        "manifest checksum mismatch predictions.v1.json"
+      ]
+    },
+    {
+      "name": "benchmark_estimated_value",
+      "rejected": true,
+      "detail": [
+        "estimated benchmark value forbidden",
+        "manifest checksum mismatch benchmark.csv"
+      ]
+    },
+    {
+      "name": "checks_false_success",
+      "rejected": true,
+      "detail": [
+        "empty/inconsistent success status in checks.json",
+        "manifest checksum mismatch checks.json"
+      ]
+    },
+    {
+      "name": "manifest_checksum_drift",
+      "rejected": true,
+      "detail": [
+        "manifest checksum mismatch benchmark.csv"
+      ]
+    },
+    {
+      "name": "stale_artifact_hash",
+      "rejected": true,
+      "detail": [
+        "stale artifact hash for results/live-baseline-20261226.json in base-hist-20261226-load",
+        "manifest checksum mismatch runs.json"
+      ]
+    },
+    {
+      "name": "mock_as_live",
+      "rejected": true,
+      "detail": [
+        "mock posing as live in base-hist-20261226-load",
+        "mock result cannot assert live success"
+      ]
+    },
+    {
+      "name": "mixed_run_role",
+      "rejected": true,
+      "detail": [
+        "mixed runs: each role must name a distinct run_id",
+        "mixed role/run: acceptance role has profile mode baseline"
+      ]
+    },
+    {
+      "name": "contradictory_result_assertions",
+      "rejected": true,
+      "detail": [
+        "contradictory status baseline_defect_reproduced with 1 failed assertions",
+        "manifest checksum mismatch live-baseline-20261226.json"
+      ]
+    },
+    {
+      "name": "global_baseline_copied_into_rule_status",
+      "rejected": true,
+      "detail": [
+        "global status copied into per-rule positive test status",
+        "manifest checksum mismatch rules.csv"
+      ]
+    },
+    {
+      "name": "stale_trial_artifact_hash",
+      "rejected": true,
+      "detail": [
+        "stale trial artifact hash profile_sha256 for v4-smoke-IXEV4SMOKED20261227",
+        "manifest checksum mismatch live-trial-reconciliation.json"
+      ]
+    },
+    {
+      "name": "trial_restoration_unverified",
+      "rejected": true,
+      "detail": [
+        "receive buffer restoration not verified: rmem_default",
+        "manifest checksum mismatch live-trial-reconciliation.json"
+      ]
+    }
+  ],
+  "failed": []
+}

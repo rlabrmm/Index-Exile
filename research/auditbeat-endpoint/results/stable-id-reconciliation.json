@@ -1,0 +1,30 @@
+{
+  "comparison_only": true,
+  "prior_total_rules": 267,
+  "current_total_rules": 263,
+  "prior_stable_ids": 263,
+  "current_stable_ids": 263,
+  "mapped_prior_rules": 263,
+  "prior_duplicate_stable_ids": {},
+  "current_duplicate_stable_ids": {},
+  "prior_only_stable_ids": [],
+  "current_only_stable_ids": [],
+  "common_stable_ids_count": 263,
+  "unmapped_prior_names_count": 4,
+  "unmapped_prior_name_digests_sha256_16": [
+    "180fd478a92b0175",
+    "6941d59aa837248d",
+    "9aaf7da416a44693",
+    "ca1f59c15da969ee"
+  ],
+  "net_rule_count_change": -4,
+  "documented_differences": {
+    "additions_current_only_stable_ids": [],
+    "exclusions_prior_only_stable_ids": [],
+    "exclusions_unmapped_prior_rule_entries": 4,
+    "prior_duplicates": 0,
+    "current_duplicates": 0
+  },
+  "note": "Stable-ID set differences in both directions; additions/exclusions/duplicates/unmapped documented (private historical names are hashed, not published). Historical verdicts are comparison-only and never feed predictions.",
+  "status": "PASS"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 4,
+  "description": "Explicit run-keyed inputs for v4 report derivation. Active acceptance uses the redacted post-change burst run; the archived failed December 27 run remains an immutable historical role. Every role names a distinct run; mixed runs, mocks as live, stale hashes and contradictory assertions are rejected at load time.",
+  "roles": {
+    "baseline": "base-hist-20261226-load",
+    "acceptance": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+    "benchmark": "v3-benchmark-20261227",
+    "archived_failed": "v3-full-IXEV3FULL7B41"
+  },
+  "runs": {
+    "base-hist-20261226-load": {
+      "run_id": "base-hist-20261226-load",
+      "scope": "whole_window",
+      "configuration": {
+        "mode": "baseline",
+        "profile": "results/profiles/baseline-20261226.json",
+        "result": "results/live-baseline-20261226.json",
+        "evidence_kind": "verified_tls_live"
+      },
+      "artifacts": {
+        "results/profiles/baseline-20261226.json": "ddee08eda7c37294ac6eb43c54f71e61ebf811c0fd73a38626f942f0fffe2c65",
+        "results/live-baseline-20261226.json": "fc22b1e1c45c47ccd7e4f758d2054f4cfe8560e15d8f3e8ace1d6f51e0afbc83"
+      }
+    },
+    "v3-benchmark-20261227": {
+      "run_id": "v3-benchmark-20261227",
+      "scope": "matched_workload_partial",
+      "configuration": {
+        "mode": "benchmark",
+        "benchmark": "results/benchmark.json",
+        "evidence_kind": "verified_tls_live_partial_blocked"
+      },
+      "artifacts": {
+        "results/benchmark.json": "f0e08cc6053880effdff968252cd75581c26b690c8129a230f182b1e0c57f648"
+      }
+    },
+    "v3-full-IXEV3FULL7B41": {
+      "run_id": "v3-full-IXEV3FULL7B41",
+      "scope": "marker_cohort",
+      "configuration": {
+        "mode": "acceptance",
+        "profile": "results/profiles/acceptance-20261227-full.json",
+        "result": "results/live-acceptance-20261227-full.json",
+        "evidence_kind": "verified_tls_live_archived"
+      },
+      "artifacts": {
+        "results/profiles/acceptance-20261227-full.json": "8e1a0ea3ffb5f7c4b87806441cab50c74eef3fc859edaae873e2e9ffd082812d",
+        "results/live-acceptance-20261227-full.json": "29023d4d8f36d4e1059c950c6e25df33465647e1e06943636ad0ba793c17e109"
+      }
+    },
+    "v4-fix-burst1-IXEV4BURSTF1A20261227": {
+      "run_id": "v4-fix-burst1-IXEV4BURSTF1A20261227",
+      "scope": "marker_cohort",
+      "configuration": {
+        "mode": "acceptance",
+        "profile": "results/v4-trials/v4-fix-burst1-IXEV4BURSTF1A20261227/profile.json",
+        "result": "results/v4-trials/v4-fix-burst1-IXEV4BURSTF1A20261227/live-acceptance.json",
+        "evidence_kind": "verified_tls_live_buffer_experiment"
+      },
+      "artifacts": {
+        "results/v4-trials/v4-fix-burst1-IXEV4BURSTF1A20261227/profile.json": "cb08f187e90426892f3cbc6873f6dfce38d5a2b0659d34570df0c6583bb48bfc",
+        "results/v4-trials/v4-fix-burst1-IXEV4BURSTF1A20261227/live-acceptance.json": "6f6a64c137d9a5ffec642e1c3c9de521dca910e501ad8c6b6e37bc08ec8c184f"
+      }
+    }
+  }
+}

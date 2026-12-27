@@ -1,0 +1,248 @@
+{
+  "mode": "acceptance",
+  "mock_only": false,
+  "status": "passed",
+  "window": {
+    "start": 1798368137,
+    "end": 1798368178
+  },
+  "scope": {
+    "index": "linux",
+    "sourcetype": "ixe:auditbeat"
+  },
+  "probes": {
+    "preflight_raw": {
+      "raw": "11511"
+    },
+    "main_index_leakage": {
+      "count": "0"
+    },
+    "processes_false": {
+      "events": "2500"
+    },
+    "processes_true": {
+      "events": "0"
+    },
+    "filesystem_false": {
+      "events": "0"
+    },
+    "filesystem_true": {
+      "events": "0"
+    },
+    "reduced_by_groups": {
+      "groups": "2500",
+      "events": "2500"
+    },
+    "full_by_fillnull_null": {
+      "groups": "2500",
+      "events": "2500"
+    },
+    "failed_execve_scaffolding_events": {
+      "events": "7501"
+    },
+    "other_source_control.auditd": {
+      "count": "0"
+    }
+  },
+  "assertions": [
+    {
+      "name": "preflight_positive",
+      "ok": true,
+      "detail": "raw=11511"
+    },
+    {
+      "name": "main_index_leakage",
+      "ok": true,
+      "detail": "main_index_leakage expected 0 got 0"
+    },
+    {
+      "name": "processes_false",
+      "ok": true,
+      "detail": "processes_false expected >0 got 2500"
+    },
+    {
+      "name": "processes_true",
+      "ok": true,
+      "detail": "processes_true recorded"
+    },
+    {
+      "name": "filesystem_false",
+      "ok": true,
+      "detail": "filesystem_false measured events=0"
+    },
+    {
+      "name": "filesystem_true",
+      "ok": true,
+      "detail": "filesystem_true measured events=0"
+    },
+    {
+      "name": "reduced_by_groups",
+      "ok": true,
+      "detail": "reduced_by_groups expected >0 got 2500"
+    },
+    {
+      "name": "full_by_fillnull_null",
+      "ok": true,
+      "detail": "full_by_fillnull_null expected >0 got 2500"
+    },
+    {
+      "name": "failed_execve_scaffolding_events",
+      "ok": true,
+      "detail": "failed_execve_scaffolding_events recorded"
+    },
+    {
+      "name": "other_source_control.auditd",
+      "ok": true,
+      "detail": "other_source_control.auditd recorded"
+    },
+    {
+      "name": "cim_summary_modes_recorded",
+      "ok": true,
+      "aggregate_only": true,
+      "detail": "Processes 2500/0; Filesystem 0/0 (summary lag is separate CIM status)"
+    },
+    {
+      "name": "expect.main_index_leakage",
+      "ok": true,
+      "detail": "matched"
+    },
+    {
+      "name": "canonical_list_digest_vs_per_id_digests",
+      "ok": true,
+      "detail": "canonical_list_digest_sha256=77805e79d6fcf4eb67f71feb0c698c07ade660703d271829d698cd93e68a9a80 per_id_digests=2500 (distinct types)"
+    },
+    {
+      "name": "multiset_exact_match.spool",
+      "ok": true,
+      "detail": "expected=2500 observed=2500 missing=0 unexpected=0 duplicate=0 ambiguous=0 payload_mismatch=0"
+    },
+    {
+      "name": "multiset_exact_match.index",
+      "ok": true,
+      "detail": "expected=2500 observed=2500 missing=0 unexpected=0 duplicate=0 ambiguous=0 payload_mismatch=0"
+    },
+    {
+      "name": "aggregate_cim_consistency",
+      "ok": true,
+      "aggregate_only": true,
+      "detail": "reduced_groups=2500 fillnull_groups=2500 fillnull_events=2500 ground_truth=2500"
+    },
+    {
+      "name": "aggregate_filesystem_count",
+      "ok": true,
+      "aggregate_only": true,
+      "detail": "indexed_filesystem=0 ground_truth=0"
+    },
+    {
+      "name": "endpoint_join_key_unavailable_aggregate_only",
+      "ok": true,
+      "aggregate_only": true,
+      "detail": "no verified join-key population; summary checks are aggregate-only"
+    },
+    {
+      "name": "fim_positive_negative_controls",
+      "ok": true,
+      "detail": "positive=5/5 negative=0/0 genuine_names=True rename_delete=True"
+    }
+  ],
+  "statuses": {
+    "ingestion": "PASS",
+    "endpoint_reconciliation": "NOT_JOINED",
+    "cim_summary": "aggregate_only",
+    "fim_controls": "PASS"
+  },
+  "endpoint_aggregate_only": true,
+  "multiset": {
+    "spool": {
+      "expected_total": 2500,
+      "observed_total": 2500,
+      "expected_distinct": 2500,
+      "observed_distinct": 2500,
+      "missing_count": 0,
+      "under_count": 0,
+      "unexpected_count": 0,
+      "duplicate_count": 0,
+      "ambiguous_count": 0,
+      "payload_mismatch_count": 0,
+      "exact_match": true,
+      "canonical_list_digest_sha256": "77805e79d6fcf4eb67f71feb0c698c07ade660703d271829d698cd93e68a9a80"
+    },
+    "index": {
+      "expected_total": 2500,
+      "observed_total": 2500,
+      "expected_distinct": 2500,
+      "observed_distinct": 2500,
+      "missing_count": 0,
+      "under_count": 0,
+      "unexpected_count": 0,
+      "duplicate_count": 0,
+      "ambiguous_count": 0,
+      "payload_mismatch_count": 0,
+      "exact_match": true,
+      "canonical_list_digest_sha256": "77805e79d6fcf4eb67f71feb0c698c07ade660703d271829d698cd93e68a9a80"
+    }
+  },
+  "evidence_refs": {
+    "frozen_audit_log": {
+      "sha256": "e181ef01fc70da392454923ec08f7b1a99ab5412513edd3f4fac29500e05ef67",
+      "frozen_at_epoch": 1798368209.736689,
+      "canonical_list_digest_sha256": "77805e79d6fcf4eb67f71feb0c698c07ade660703d271829d698cd93e68a9a80",
+      "per_id_digest_count": 2500
+    },
+    "spool": {
+      "sha256": "41391d1cb4e5b32c59a8084baf7408b0cc063c8f75aad1a7140a09d4baed8bd8",
+      "rotation_count": 3,
+      "rotation_digests": [
+        {
+          "name": "endpoint-20261227-33.ndjson",
+          "sha256": "5d7a52135eeb8af162d04ae29f55e65ec79b851d62b7ddbdabdd8f1a9e65f31c"
+        },
+        {
+          "name": "endpoint-20261227-34.ndjson",
+          "sha256": "0e73543d7afc63edbfb36d4f7efc5c76b33c485a512935f7211c5ef9a57a3213"
+        },
+        {
+          "name": "endpoint-20261227-35.ndjson",
+          "sha256": "ed33f03c79ec8a29f62959da3e3fc77f8e00939380ef0f731a723bdd46c38770"
+        }
+      ],
+      "coverage": {
+        "window_start_ms": 1798368139374,
+        "window_end_ms": 1798368175107,
+        "covered_start_ms": 1798366863765,
+        "covered_end_ms": 1798368198135,
+        "gap_count": 1,
+        "relevant_gap_count": 0,
+        "irrelevant_gaps_outside_window": 1,
+        "completed": true,
+        "truncation": false
+      }
+    },
+    "raw_index": {
+      "pages": 6,
+      "reported_total": 2500,
+      "fetched": 2500,
+      "evidence_ref": "job:ba8ea4ff6e76b824",
+      "out_of_boundary": 0,
+      "excluded_unrelated_host": 0
+    },
+    "endpoint": {
+      "sha256": "418305ec8b2ab6e9ae91a634e6d5e9bc48263d9e821304705eeb883848212bcb",
+      "join_key": {
+        "key": "auditd.sequence+host+boot+event_time",
+        "verified_coverage_required": true
+      }
+    },
+    "fim_controls": {
+      "sha256": "95e38e717561ee6cd0c236a48b2354570f9a14ffb2967c34b5893ca973d047ce"
+    }
+  },
+  "cim_summary_modes": {
+    "processes_events": 2500,
+    "processes_summaries_only": 0,
+    "filesystem_events": 0,
+    "filesystem_summaries_only": 0,
+    "modes_agree": false,
+    "status": "aggregate_only_summary_lag"
+  }
+}
