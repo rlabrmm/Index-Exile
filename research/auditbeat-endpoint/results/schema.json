@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "auditbeat-endpoint-results",
+  "type": "object",
+  "required": [
+    "manifest.json",
+    "rules.csv",
+    "dependencies.csv",
+    "fields.csv",
+    "checks.json",
+    "benchmark.csv"
+  ],
+  "properties": {
+    "rules.csv": {
+      "required_columns": [
+        "rule_anon_id",
+        "source",
+        "scope",
+        "predicted_verdict",
+        "observed_verdict",
+        "reason",
+        "positive_test_status",
+        "negative_test_status",
+        "before_after_counts",
+        "evidence_ref",
+        "proposed_fix",
+        "residual_limitation"
+      ]
+    },
+    "dependencies.csv": {
+      "required_columns": [
+        "rule_anon_id",
+        "dataset",
+        "field",
+        "role",
+        "dependency_path",
+        "coverage",
+        "negated",
+        "impact"
+      ]
+    },
+    "fields.csv": {
+      "required_columns": [
+        "dataset",
+        "field",
+        "coverage",
+        "affected_distinct_rules",
+        "roles",
+        "cohort",
+        "evidence_ref"
+      ]
+    },
+    "checks.json": {
+      "required_fields": [
+        "status",
+        "checks"
+      ]
+    },
+    "benchmark.csv": {
+      "required_columns": [
+        "metric",
+        "cohort",
+        "value",
+        "unit",
+        "status",
+        "evidence_ref"
+      ]
+    }
+  }
+}

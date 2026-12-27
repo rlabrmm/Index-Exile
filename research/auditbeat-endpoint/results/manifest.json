@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-27T00:00:00+03:30",
+  "run_ids": [
+    "historical-load-2026-12-26T15:25:43+0330",
+    "api-readonly-2026-12-26-window",
+    "offline-fixtures-2026-12-27"
+  ],
+  "versions": {
+    "splunk": "10.4.2 build 33c3bf42cd73",
+    "escu": "6.13.0 build 20261217212146",
+    "es": "8.3.0",
+    "cim": "6.4.0",
+    "ta_nix": "10.4.0",
+    "auditbeat": "9.5.9",
+    "kernel": "Linux 5.15.0-191-generic"
+  },
+  "time_bounds": {
+    "load_window_start_epoch": 1798286143,
+    "load_window_end_epoch": 1798286178,
+    "timezone": "+03:30"
+  },
+  "source_fingerprints": {
+    "escu_savedsearches_rows": 2391,
+    "escu_classification_rows": 2309,
+    "compat_rules": 267,
+    "matrix_rows": 3255,
+    "matrix_unique_fields": 318
+  },
+  "cohort_definitions": {
+    "whole_window_raw": "index=linux sourcetype=ixe:auditbeat in load window (all modules)",
+    "target_commands": "process_name in touch/stat/mv/sha256sum/rm AND process working directory under dedicated test path (historical report; not re-derived from raw here)",
+    "cim_processes": "Endpoint.Processes where sourcetype=ixe:auditbeat",
+    "cim_filesystem": "Endpoint.Filesystem where sourcetype=ixe:auditbeat"
+  },
+  "commands_no_secrets": [
+    "python3 tests/offline_field_audit.py --real-matrix <private-compat_final.json> --out <out>",
+    "python3 tests/live_readonly_check.py --self-test --out <out>",
+    "python3 tests/live_readonly_check.py --user <user> --base https://<splunk-mgmt>:8089 --start 1798286143 --end 1798286178 --out <out> (interactive password; verified TLS only)"
+  ],
+  "evidence_availability": {
+    "historical_load_report": "available (sanitized summary in FIELD-COVERAGE.md)",
+    "api_readonly_window": "available (aggregate counts only)",
+    "ssh_sudo_host_checks": "blocked (authentication failure)",
+    "raw_audit_log_corroboration": "blocked (no SSH)",
+    "new_500_iteration_test": "not_run",
+    "transcript_session_e18307cd": "missing at recorded path; not used"
+  },
+  "artifact_checksums": {
+    "benchmark.csv": "33cd6003a1df8545b2bb8e520d7f411c25660a69314993c9d6d594b850f0ff1c",
+    "checks.json": "94274b46f6486ae31b9b5920de79a00bf855f0b819458fbdfd137e4aeb28a410",
+    "dependencies.csv": "d10be4a931bec0f1ec74adea7656f8a867c125e5468f30ec7b859d877019bcea",
+    "fields.csv": "389e9dda4754dda5e43f9bde952a2c6e4f5f7af0e0bcfc16eccdb65c97ff1bc8",
+    "rules.csv": "56a4f748a07db39d3b6cdb41ec836daacd41ed826b0db53281a7482bdaae9b98",
+    "schema.json": "2422f003b7ee605ac6155fd9a41b76bcc1bbb31e2df2a248e99ab9d641b53ffd",
+    "live-self-test.json": "55dcf887fb2608e1c69639d32676a646dd7a0d86aa55fb7d36aab459b7e8547e",
+    "offline-fixtures.json": "f64ded9e9e70d40d0e2f7e085eb1dfe6771b4f278022f6869506779b4c9a3e92"
+  }
+}

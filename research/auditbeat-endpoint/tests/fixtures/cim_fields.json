@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "description": "Measured Auditbeat->CIM Endpoint coverage facts. Synthetic/public-safe summary only; no raw events or host identifiers.",
+  "evidence": {
+    "E1": {
+      "id": "E1",
+      "type": "live_bounded_tstats",
+      "window": "2026-12-26T15:25:43+03:30/2026-12-26T15:26:18+03:30",
+      "scope": "whole_window",
+      "source_filter": "index=linux sourcetype=ixe:auditbeat"
+    },
+    "E2": {
+      "id": "E2",
+      "type": "controlled_by_probe",
+      "window": "2026-12-26T15:25:43+03:30/2026-12-26T15:26:18+03:30",
+      "scope": "narrow_process_predicate",
+      "source_filter": "index=linux sourcetype=ixe:auditbeat"
+    }
+  },
+  "datasets": {
+    "Processes": {
+      "denominator": 3558,
+      "fields": {
+        "action": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "dest": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "os": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_process_id": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process_current_directory": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process_exec": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process_id": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process_name": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process_path": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "tag": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1","notes":"multivalue"},
+        "user": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "user_id": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "vendor_product": {"state":"present","numerator":3558,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process_hash": {"state":"partial","numerator":12,"denominator":3558,"scope":"whole_window","evidence":"E1","notes":"sparse real values; not safe for BY or exact selection"},
+        "process_guid": {"state":"partial","numerator":13,"denominator":3558,"scope":"whole_window","evidence":"E1","notes":"sparse real values; not safe for BY or exact selection"},
+        "cpu_load_percent": {"state":"missing","numerator":0,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "mem_used": {"state":"missing","numerator":0,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_process_exec": {"state":"missing","numerator":0,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_process_hash": {"state":"missing","numerator":0,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_process_guid": {"state":"missing","numerator":0,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_process_path": {"state":"missing","numerator":0,"denominator":3558,"scope":"whole_window","evidence":"E1"},
+        "process_integrity_level": {"state":"missing","numerator":0,"denominator":3558,"scope":"whole_window","evidence":"E1","notes":"Windows-only concept"},
+        "loaded_file": {"state":"unknown_literal","numerator":0,"denominator":3558,"unknown_literal":3558,"scope":"whole_window","evidence":"E1"},
+        "original_file_name": {"state":"unknown_literal","numerator":0,"denominator":3558,"unknown_literal":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_process": {"state":"unknown_literal","numerator":0,"denominator":3558,"unknown_literal":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_process_name": {"state":"unknown_literal","numerator":0,"denominator":3558,"unknown_literal":3558,"scope":"whole_window","evidence":"E1"},
+        "parent_user": {"state":"unknown_literal","numerator":0,"denominator":3558,"unknown_literal":3558,"scope":"whole_window","evidence":"E1"}
+      }
+    },
+    "Filesystem": {
+      "denominator": 2031,
+      "fields": {
+        "action": {"state":"present","numerator":2031,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "dest": {"state":"present","numerator":2031,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "file_path": {"state":"present","numerator":2031,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "vendor_product": {"state":"present","numerator":2031,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "file_name": {"state":"partial","numerator":1031,"denominator":2031,"scope":"whole_window","evidence":"E1","notes":"unknown on many moved/deleted actions"},
+        "file_hash": {"state":"partial","numerator":1030,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "file_size": {"state":"partial","numerator":1031,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "file_modify_time": {"state":"partial","numerator":1032,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "file_access_time": {"state":"missing","numerator":0,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "file_create_time": {"state":"missing","numerator":0,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "image": {"state":"missing","numerator":0,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "process_guid": {"state":"missing","numerator":0,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "process_id": {"state":"missing","numerator":0,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "tag": {"state":"missing","numerator":0,"denominator":2031,"scope":"whole_window","evidence":"E1"},
+        "file_acl": {"state":"unknown_literal","numerator":0,"denominator":2031,"unknown_literal":2031,"scope":"whole_window","evidence":"E1"},
+        "user": {"state":"unknown_literal","numerator":0,"denominator":2031,"unknown_literal":2031,"scope":"whole_window","evidence":"E1"}
+      }
+    }
+  },
+  "raw_sources_not_emitted": ["auditd-raw","sysmon-linux-raw","osquery-raw","linux-syslog","other-unmapped"]
+}

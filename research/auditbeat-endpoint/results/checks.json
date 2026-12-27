@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-27T00:00:00+03:30",
+  "status": "INCOMPLETE",
+  "reason": "Mandatory live host evidence blocked (SSH/sudo auth failure); no new 500-iteration test; TLS cert-name verification unavailable in lab. Offline fixes and mocked live-runner checks passed.",
+  "checks": [
+    {
+      "name": "offline_fixture_schema_and_regressions",
+      "status": "PASS",
+      "expected": "all fixtures pass; invalid schema rejected",
+      "actual": "13/13 passed"
+    },
+    {
+      "name": "offline_real_matrix_same_engine",
+      "status": "PASS",
+      "expected": "same evaluator runs on recovered normalized matrix",
+      "actual": "total=267 counts={lost_matches:148,not_compatible_as_written:116,windows_only_values:2,compatible_with_context_loss:1}"
+    },
+    {
+      "name": "live_runner_self_test_exit_paths",
+      "status": "PASS",
+      "expected": "mocked failures + exit paths 0/1/2 exercised",
+      "actual": {
+        "self_test": "PASS",
+        "exit_paths": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "historical_window_probe",
+      "status": "PASS_WITH_LIMITATIONS",
+      "expected": "reproduced control-vs-full BY behavior on bounded window",
+      "actual": {
+        "processes_false": {
+          "events": "3558"
+        },
+        "processes_true": {
+          "events": "3558"
+        },
+        "filesystem_false": {
+          "events": "2031"
+        },
+        "filesystem_true": {
+          "events": "2031"
+        },
+        "minimal_by_control": {
+          "groups": "2501",
+          "events": "2501"
+        },
+        "full_es_by": {
+          "groups": "0"
+        },
+        "isolated_proc_zero_by": {
+          "parent_process_exec": {
+            "groups": "0"
+          },
+          "parent_process_guid": {
+            "groups": "0"
+          },
+          "parent_process_path": {
+            "groups": "0"
+          },
+          "process_guid": {
+            "groups": "0"
+          },
+          "process_hash": {
+            "groups": "0"
+          },
+          "process_integrity_level": {
+            "groups": "0"
+          }
+        },
+        "isolated_fs_zero_by": {
+          "file_access_time": {
+            "groups": "0"
+          },
+          "file_create_time": {
+            "groups": "0"
+          },
+          "image": {
+            "groups": "0"
+          },
+          "process_guid": {
+            "groups": "0"
+          },
+          "process_id": {
+            "groups": "0"
+          },
+          "tag": {
+            "groups": "0"
+          }
+        },
+        "non_unknown_counts": {
+          "Processes.parent_process_name": {
+            "count": "0"
+          },
+          "Processes.original_file_name": {
+            "count": "0"
+          },
+          "Filesystem.user": {
+            "count": "0"
+          },
+          "Filesystem.file_name": {
+            "count": "1031"
+          },
+          "Filesystem.file_hash": {
+            "count": "1030"
+          }
+        }
+      }
+    },
+    {
+      "name": "main_index_leakage_probe",
+      "status": "NOT_RUN_LIVE_RECHECK",
+      "expected": "index=main sourcetype=ixe:auditbeat count==0 in same window",
+      "actual": "not rerun after tool fix; historical evidence reported no main leakage"
+    },
+    {
+      "name": "ssh_host_identity_clock_disk_auditctl_btool",
+      "status": "BLOCKED",
+      "expected": "verified host facts",
+      "actual": "SSH/sudo authentication failed"
+    },
+    {
+      "name": "new_500_iteration_workload",
+      "status": "NOT_RUN",
+      "expected": "bounded smoke then 500-iteration run with stop thresholds",
+      "actual": "not run"
+    }
+  ]
+}

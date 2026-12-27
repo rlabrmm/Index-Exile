@@ -1,0 +1,12 @@
+metric,cohort,value,unit,status,evidence_ref
+raw_ixe_auditbeat_events,whole_window,13256,events,measured,live_readonly_window
+endpoint_processes_summaries_false,whole_window,3558,events,measured,live_readonly_window
+endpoint_processes_summaries_true,whole_window,3558,events,measured,live_readonly_window
+endpoint_filesystem_summaries_false,whole_window,2031,events,measured,live_readonly_window
+endpoint_filesystem_summaries_true,whole_window,2031,events,measured,live_readonly_window
+minimal_by_groups,controlled_process_predicate,2501,groups,measured,live_readonly_window
+full_es_style_by_groups,controlled_process_predicate,0,groups,measured,live_readonly_window
+target_command_executions,historical_target_commands,2500,expected_commands,historical_report,FIELD-COVERAGE.md
+target_command_observed,historical_target_commands,2497,events,historical_report,FIELD-COVERAGE.md
+missing_iteration_364,historical_target_commands,"touch,stat,mv",commands,historical_unresolved,FIELD-COVERAGE.md
+cpu_ram_disk_lag,n/a,,,blocked,ssh_blocked

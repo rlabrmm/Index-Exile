@@ -1,0 +1,217 @@
+{
+  "fixture_result": {
+    "status": "pass",
+    "schema_errors": [],
+    "passed": 13,
+    "total": 13,
+    "rows": [
+      {
+        "id": "FX-001",
+        "name": "Covered BY and exact selection",
+        "expected": {
+          "verdict": "fully_compatible",
+          "reason_contains": "all_covered"
+        },
+        "actual": {
+          "verdict": "fully_compatible",
+          "reasons": [
+            "all_covered"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-002",
+        "name": "Partial BY field (process_guid sparse) loses groups",
+        "expected": {
+          "verdict": "lost_matches",
+          "reason_contains": "by_partial"
+        },
+        "actual": {
+          "verdict": "lost_matches",
+          "reasons": [
+            "by_partial_sparse_coverage",
+            "Processes.process_guid"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-003",
+        "name": "Partial BY field (process_hash sparse) loses groups",
+        "expected": {
+          "verdict": "lost_matches",
+          "reason_contains": "by_partial"
+        },
+        "actual": {
+          "verdict": "lost_matches",
+          "reasons": [
+            "by_partial_sparse_coverage",
+            "Processes.process_hash"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-004",
+        "name": "Exact selection on unknown literal cannot match real value",
+        "expected": {
+          "verdict": "lost_matches",
+          "reason_contains": "selection_unmatchable"
+        },
+        "actual": {
+          "verdict": "lost_matches",
+          "reasons": [
+            "selection_unmatchable"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-005",
+        "name": "Wildcard on unknown literal is false-positive risk",
+        "expected": {
+          "verdict": "false_positive_risk",
+          "reason_contains": "wildcard_unknown_literal"
+        },
+        "actual": {
+          "verdict": "false_positive_risk",
+          "reasons": [
+            "wildcard_unknown_literal"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-006",
+        "name": "NOT equals on unknown literal is false-positive risk",
+        "expected": {
+          "verdict": "false_positive_risk",
+          "reason_contains": "negated_unknown_literal"
+        },
+        "actual": {
+          "verdict": "false_positive_risk",
+          "reasons": [
+            "negated_unknown_literal"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-007",
+        "name": "OR alternative with one safe branch is partial coverage",
+        "expected": {
+          "verdict": "partial_match_risk",
+          "reason_contains": "or_branch_unmatchable"
+        },
+        "actual": {
+          "verdict": "partial_match_risk",
+          "reasons": [
+            "or_branch_unmatchable"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-008",
+        "name": "Raw auditd source not emitted by pipeline",
+        "expected": {
+          "verdict": "not_compatible_as_written",
+          "reason_contains": "source_not_emitted"
+        },
+        "actual": {
+          "verdict": "not_compatible_as_written",
+          "reasons": [
+            "source_not_emitted:auditd-raw"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-009",
+        "name": "Windows-only selection values",
+        "expected": {
+          "verdict": "windows_only_values",
+          "reason_contains": "windows_only"
+        },
+        "actual": {
+          "verdict": "windows_only_values",
+          "reasons": [
+            "windows_only_values"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-010",
+        "name": "Filesystem partial field in wildcard selection",
+        "expected": {
+          "verdict": "partial_match_risk",
+          "reason_contains": "partial_wildcard"
+        },
+        "actual": {
+          "verdict": "partial_match_risk",
+          "reasons": [
+            "partial_wildcard_selection"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-011",
+        "name": "Filesystem zero BY field loses matches",
+        "expected": {
+          "verdict": "lost_matches",
+          "reason_contains": "by_zero_or_missing"
+        },
+        "actual": {
+          "verdict": "lost_matches",
+          "reasons": [
+            "by_zero_or_missing",
+            "Filesystem.process_id"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-012",
+        "name": "Unresolved dependency requires review",
+        "expected": {
+          "verdict": "review_required",
+          "reason_contains": "unresolved_field"
+        },
+        "actual": {
+          "verdict": "review_required",
+          "reasons": [
+            "unresolved_field_or_dependency"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "FX-013",
+        "name": "Mismatched field/value arrays are malformed",
+        "expected": {
+          "verdict": "review_required",
+          "reason_contains": "malformed"
+        },
+        "actual": {
+          "verdict": "review_required",
+          "reasons": [
+            "malformed_rule"
+          ]
+        },
+        "passed": true
+      }
+    ],
+    "verdict_counts": {
+      "fully_compatible": 1,
+      "lost_matches": 4,
+      "false_positive_risk": 2,
+      "partial_match_risk": 2,
+      "not_compatible_as_written": 1,
+      "windows_only_values": 1,
+      "review_required": 2
+    }
+  }
+}

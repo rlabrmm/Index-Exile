@@ -1,0 +1,281 @@
+[
+  {
+    "id": "FX-001",
+    "name": "Covered BY and exact selection",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.process_name",
+        "op": "=",
+        "value": "touch",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.process_name",
+      "Processes.user"
+    ],
+    "expected": {
+      "verdict": "fully_compatible",
+      "reason_contains": "all_covered"
+    }
+  },
+  {
+    "id": "FX-002",
+    "name": "Partial BY field (process_guid sparse) loses groups",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.process_name",
+        "op": "=",
+        "value": "touch",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.process_guid",
+      "Processes.process_name"
+    ],
+    "expected": {
+      "verdict": "lost_matches",
+      "reason_contains": "by_partial"
+    }
+  },
+  {
+    "id": "FX-003",
+    "name": "Partial BY field (process_hash sparse) loses groups",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.process_name",
+        "op": "=",
+        "value": "touch",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.process_hash",
+      "Processes.process_name"
+    ],
+    "expected": {
+      "verdict": "lost_matches",
+      "reason_contains": "by_partial"
+    }
+  },
+  {
+    "id": "FX-004",
+    "name": "Exact selection on unknown literal cannot match real value",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.parent_process_name",
+        "op": "=",
+        "value": "bash",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.process_name"
+    ],
+    "expected": {
+      "verdict": "lost_matches",
+      "reason_contains": "selection_unmatchable"
+    }
+  },
+  {
+    "id": "FX-005",
+    "name": "Wildcard on unknown literal is false-positive risk",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.parent_process_name",
+        "op": "LIKE",
+        "value": "*bash*",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.process_name"
+    ],
+    "expected": {
+      "verdict": "false_positive_risk",
+      "reason_contains": "wildcard_unknown_literal"
+    }
+  },
+  {
+    "id": "FX-006",
+    "name": "NOT equals on unknown literal is false-positive risk",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.original_file_name",
+        "op": "!=",
+        "value": "expected.bin",
+        "negated": true
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.process_name"
+    ],
+    "expected": {
+      "verdict": "false_positive_risk",
+      "reason_contains": "negated_unknown_literal"
+    }
+  },
+  {
+    "id": "FX-007",
+    "name": "OR alternative with one safe branch is partial coverage",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.process_name",
+        "op": "=",
+        "value": "curl",
+        "negated": false,
+        "branch": "A"
+      },
+      {
+        "field": "Processes.original_file_name",
+        "op": "=",
+        "value": "curl",
+        "negated": false,
+        "branch": "B"
+      }
+    ],
+    "where_logic": "A OR B",
+    "by": [
+      "Processes.dest",
+      "Processes.process_name"
+    ],
+    "expected": {
+      "verdict": "partial_match_risk",
+      "reason_contains": "or_branch_unmatchable"
+    }
+  },
+  {
+    "id": "FX-008",
+    "name": "Raw auditd source not emitted by pipeline",
+    "source": "auditd-raw",
+    "where": [],
+    "by": [],
+    "expected": {
+      "verdict": "not_compatible_as_written",
+      "reason_contains": "source_not_emitted"
+    }
+  },
+  {
+    "id": "FX-009",
+    "name": "Windows-only selection values",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.process_name",
+        "op": "=",
+        "value": "mstsc.exe",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.user"
+    ],
+    "expected": {
+      "verdict": "windows_only_values",
+      "reason_contains": "windows_only"
+    }
+  },
+  {
+    "id": "FX-010",
+    "name": "Filesystem partial field in wildcard selection",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Filesystem.file_name",
+        "op": "LIKE",
+        "value": "*",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Filesystem.dest",
+      "Filesystem.file_path"
+    ],
+    "expected": {
+      "verdict": "partial_match_risk",
+      "reason_contains": "partial_wildcard"
+    }
+  },
+  {
+    "id": "FX-011",
+    "name": "Filesystem zero BY field loses matches",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Filesystem.file_path",
+        "op": "LIKE",
+        "value": "/tmp/*",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Filesystem.dest",
+      "Filesystem.file_path",
+      "Filesystem.process_id"
+    ],
+    "expected": {
+      "verdict": "lost_matches",
+      "reason_contains": "by_zero_or_missing"
+    }
+  },
+  {
+    "id": "FX-012",
+    "name": "Unresolved dependency requires review",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.process_name",
+        "op": "=",
+        "value": "touch",
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest",
+      "Processes.mystery_field"
+    ],
+    "expected": {
+      "verdict": "review_required",
+      "reason_contains": "unresolved_field"
+    }
+  },
+  {
+    "id": "FX-013",
+    "name": "Mismatched field/value arrays are malformed",
+    "source": "cim-endpoint",
+    "where": [
+      {
+        "field": "Processes.process_name",
+        "op": "IN",
+        "values": [
+          "a",
+          "b"
+        ],
+        "negated": false
+      }
+    ],
+    "by": [
+      "Processes.dest"
+    ],
+    "malformed": true,
+    "expected": {
+      "verdict": "review_required",
+      "reason_contains": "malformed"
+    }
+  }
+]

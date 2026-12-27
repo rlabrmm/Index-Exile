@@ -1,4 +1,17 @@
-# Index Exile: Linux Auditd
+# Index Exile: Linux audit data in Splunk
+
+Choose the approach by the question you need to answer:
+
+| Approach | Purpose | Start here |
+| --- | --- | --- |
+| Standalone Linux_Auditd model (main release) | Search Linux audit records by type using the extended Linux TA and a dedicated model. | [Installation](docs/INSTALL.md) · [Design](docs/DESIGN.md) |
+| Auditbeat and CIM Endpoint (research) | Evaluate how much process and file activity can be represented in the existing CIM model, and which Linux ESCU detections work with it. | [Study](research/auditbeat-endpoint/README.md) · [Field coverage](research/auditbeat-endpoint/FIELD-COVERAGE.md) · [ESCU compatibility](research/auditbeat-endpoint/ESCU-COMPATIBILITY.md) · [Verification](research/auditbeat-endpoint/VERIFICATION.md) |
+
+The approaches are independent. The build, packaging and validation instructions below apply to the standalone model. The research files are optional lab materials.
+
+## Standalone Linux_Auditd model
+
+See the [ESCU alignment study and single-root prototype](research/auditd-escu/README.md) before planning a migration.
 
 Portable, record-oriented Splunk data model, locally extended Linux TA, and reusable maintenance skills. All rule conversions are review candidates. No detection has been replaced or enabled, and acceleration is initially disabled.
 

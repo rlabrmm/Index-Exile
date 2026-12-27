@@ -1,0 +1,17 @@
+/var/spool/ixe/*.ndjson {
+    daily
+    minage 2
+    missingok
+    notifempty
+    nocreate
+    compress
+    olddir archive
+    rotate 7
+    maxage 7
+    prerotate
+        if fuser "$1" >/dev/null 2>&1; then exit 1; fi
+    endscript
+    lastaction
+        find /var/spool/ixe/archive -type f -name 'endpoint-*.ndjson.*.gz' -mtime +7 -delete
+    endscript
+}

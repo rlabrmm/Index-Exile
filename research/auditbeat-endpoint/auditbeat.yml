@@ -1,0 +1,27 @@
+auditbeat.modules:
+  - module: auditd
+    socket_type: multicast
+    resolve_ids: true
+    include_raw_message: false
+    include_warnings: true
+  - module: system
+    datasets: [process]
+    period: 10s
+    state.period: 12h
+  - module: file_integrity
+    paths: [/etc, /usr/local/bin]
+    recursive: true
+    scan_at_start: false
+    exclude_files: ['(?i)\.swp$', '~$']
+processors:
+  - add_host_metadata: ~
+output.file:
+  path: /var/spool/ixe
+  filename: endpoint
+  rotate_every_kb: 65536
+  number_of_files: 32
+  rotate_on_startup: true
+  permissions: 0600
+  codec.json:
+    pretty: false
+logging.level: info
