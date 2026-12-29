@@ -1,49 +1,73 @@
-# Deployment and rollback (research release candidate)
+# Deployment guide — Linux_Auditd_ESCompatibility_2.0.0
 
-Status: **NOT READY**. Do not deploy as production-ready. These steps document the reviewed candidate and a safe staging path for the next qualification iteration.
+Status: READY on tested bytes; no production deployment performed here. All steps are for an approved
+Splunk search head/standalone environment using native auditd collection. Never enable ESCU saved searches
+or alert actions from this package.
 
-## Package contents
+## Package contents and explicit destinations
 
-Built by `build_package.py` under `dist/Linux_Auditd_ESCompatibility_2026-12-27/`:
+See `dist/Linux_Auditd_ESCompatibility_2.0.0/INSTALL.md` and `MANIFEST.json` (`install_map`):
 
-- `TA_ixe_compat/` — search-time extraction app (`default/props.conf`, `default/transforms.conf`, `default/app.conf`, `metadata/default.meta`).
-- `model/Linux_Auditd_Compat.json` — clean single-root model (`modelName=Linux_Auditd_Compat`, 121 declared fields).
-- `ESCU/linux_auditd_local_macros.conf` — separately mergeable macro override `[linux_auditd]`.
-- `MANIFEST.json`, `SHA256SUMS`, `README.md`, `COMPATIBILITY.md`.
-- Tarballs: `TA_ixe_compat-1.0.0.tgz` and `Linux_Auditd_ESCompatibility_2026-12-27.tar.gz`.
+| Package path | Destination / action |
+| --- | --- |
+| `TA_ixe_compat/` | Extract to `$SPLUNK_HOME/etc/apps/TA_ixe_compat/` (preserve existing `local/` if upgrading) |
+| `model/Linux_Auditd_Compat.json` | Install as `$SPLUNK_HOME/etc/apps/search/local/data/models/Linux_Auditd_Compat.json` (or import as data model `Linux_Auditd_Compat` in Search app); reload data models/apps |
+| `model/datamodels.conf.optional` | Optional acceleration settings; merge `[Linux_Auditd_Compat]` into local `datamodels.conf` only after sizing approval (default `acceleration = false`) |
+| `ESCU/linux_auditd_local_macros.conf` | Merge only the `[linux_auditd]` stanza into `$SPLUNK_HOME/etc/apps/DA-ESS-ContentUpdate/local/macros.conf` after backup; preserve all other stanzas |
 
-The package does not include credentials, host keys, raw events, or vendor ESCU SPL. The released standalone `Linux_Auditd` model and existing local configurations are not overwritten by this tree.
+Package hashes must match `dist/SHA256SUMS`; internal `sha256sum -c SHA256SUMS` must pass before installation.
 
 ## Pre-deployment snapshot (mandatory)
 
-On the search head, before any change:
+Store privately (not in Git/public artifacts), restricted permissions:
 
 ```sh
-# Private backup location, not in the repository
-sudo cp -a /opt/splunk/etc/apps/DA-ESS-ContentUpdate/local/macros.conf \
-  /path/private/DA-ESS-ContentUpdate.local.macros.conf.pre-2026-12-27
-sudo cp -a /opt/splunk/etc/apps/search/local/data/models \
-  /path/private/search-local-data-models.pre-2026-12-27
-sudo tar -C /opt/splunk/etc/apps -czf /path/private/TA_ixe_compat.pre-2026-12-27.tgz TA_ixe_compat 2>/dev/null || true
+sudo cp -a $SPLUNK_HOME/etc/apps/DA-ESS-ContentUpdate/local/macros.conf  <private>/DA-ESS.macros.conf.bak
+sudo cp -a $SPLUNK_HOME/etc/apps/search/local/data/models                  <private>/search-models.bak
+sudo cp -a $SPLUNK_HOME/etc/apps/search/local/datamodels.conf             <private>/search-datamodels.conf.bak
+sudo cp -a $SPLUNK_HOME/etc/apps/search/local/savedsearches.conf          <private>/search-savedsearches.conf.bak
+sudo tar -C $SPLUNK_HOME/etc/apps -czf <private>/TA_ixe_compat.bak.tgz TA_ixe_compat 2>/dev/null || true
 ```
 
-Record `splunk version`, model state, app permissions, and the existing `linux_auditd` macro output. Do not put the snapshot in Git or a public artifact directory.
+Record `auditctl -s`, `auditctl -l | sha256sum`, model REST metadata/ACL, btool effective props/macros and a
+closed-window baseline count. Preserve immutable audit settings.
 
-## Staging deployment outline
+## Staging installation
 
-1. Extract the release candidate tarball to a fresh staging directory; verify SHA-256 values in `SHA256SUMS` and verify `MANIFEST.json` file hashes.
-2. Install `TA_ixe_compat/` as a clean app under the SH `etc/apps` (or review the changed files against the currently installed TA first). Set `metadata/default.meta` permissions as reviewed; keep app visibility restricted to administrators for a pilot.
-3. Merge only the `[linux_auditd]` stanza from `ESCU/linux_auditd_local_macros.conf` into `DA-ESS-ContentUpdate/local/macros.conf`, preserving all other stanzas and comments. Back up the previous file first.
-4. Import `model/Linux_Auditd_Compat.json` into the Search app or a dedicated research app; keep the existing model intact. Verify model name, root object `Auditd`, field count (121 declared fields; 125 entries after import when built-ins are included), and scope `index=linux` with `(sourcetype=linux_audit OR sourcetype=auditd)`.
-5. Run `btool check` and confirm no candidate-specific errors. Do not enable saved searches or alerts during staging.
-6. Validate with read-only fixed-window checks (`escu_runner.py --mode lab/compare`) and only enable acceleration after a separate sizing/review decision.
+1. Verify archive and internal checksums; extract to a staging directory.
+2. Extract `TA_ixe_compat-2.0.0.tgz` into `$SPLUNK_HOME/etc/apps/`; set ownership/modes (dirs 755, files
+   644, config files readable by Splunk) and confirm `default/app.conf` version `2.0.0`.
+3. Install `model/Linux_Auditd_Compat.json` as above (130 declared fields). Splunk adds built-in BaseEvent
+   fields implicitly at query time; model search returns fields with `Auditd.` prefix.
+4. Merge `[linux_auditd]` macro override into DA-ESS local `macros.conf` without overwriting other stanzas.
+   Merge is idempotent (replace existing `[linux_auditd]` stanza only).
+5. Optionally install acceleration config only after sizing review (default disabled). If enabling, set
+   `acceleration=true`, `earliest_time=-1h`, `cron_schedule=*/5 * * * *`, `max_concurrent=1`,
+   `allow_old_summaries=false` as reviewed baseline.
+6. Reload models, apps and macros (or restart Splunk through approved change procedure).
+7. Set model ACL for least-privilege analysts (verified: `ess_analyst` read, admin write):
+   `read = [admin, ess_analyst]`, `write = [admin]`, sharing `app` (apply via Splunk ACL or local.meta per
+   site policy).
+8. Verify `btool check` has 0 candidate-specific error lines; `btool props list linux_audit --app=TA_ixe_compat`,
+   `btool transforms list ixe_ordered_args --app=TA_ixe_compat`, `btool macros list linux_auditd`.
+9. Search visibility: run raw vs model counts over a closed window; confirm `msg`, `execve_command`,
+   `proctitle`, `a4`-`a8`, `SYSCALL`, `UID`, `AUID`, and macro selector counts match. Test with a
+   least-privilege role user (model read allowed, write denied). Do not enable detections or actions.
 
-## Rollback
+## Upgrade from published Linux_Auditd / 1.0.0
 
-1. Disable/remove the staged `TA_ixe_compat` app or restore the prior app archive; do not leave extracted search-time props active.
-2. Restore the prior `DA-ESS-ContentUpdate/local/macros.conf` from the private snapshot, then reload search knowledge (`splunk reload search` or the supported management operation for the deployment).
-3. Remove or disable the `Linux_Auditd_Compat` research model/acceleration and restore the prior model files if the model location was changed.
-4. Verify `btool macros list linux_auditd --debug`, `btool props list linux_audit --debug`, model listing, and a closed-window raw count against the pre-change baseline.
-5. Remove any temporary staging directories and confirm no credentials or snapshots were left in public release directories.
+See `MIGRATION.md` and `migration.csv`. Keep legacy model and tags until consumers are migrated; test
+side-by-side on fixed windows. For 1.0.0 RC installed layout, replace TA app with 2.0.0 and update model
+source/acceleration as above; verify baseline snapshots.
 
-See [ROLLBACK.md](ROLLBACK.md) for the lab-state rollback record.
+## Verification and rollback
+
+Run read-only closed-window checks; on failure restore the private snapshot (see `ROLLBACK.md`), reload
+search knowledge, and verify baseline model/TA hashes, btool, ACL, audit state and counts.
+
+## Collector prerequisites
+
+- Native `/var/log/audit/audit.log` collected by existing UF (`Splunk_TA_nix`) into `index=linux`,
+  `sourcetype=linux_audit`; monitor `/var/log` avoids per-file duplicates and includes rotated logs.
+- `TA_ixe_compat` search-time props/transforms apply to `linux_audit` and preserve vendor defaults.
+- Do not add duplicate monitors or route audit logs to main. No Auditbeat/Endpoint dependency.

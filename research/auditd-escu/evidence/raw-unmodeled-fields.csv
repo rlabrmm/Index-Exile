@@ -1,0 +1,77 @@
+raw_field,in_model,referenced_by_in_scope_rules,classification,rationale
+ARCH,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+EGID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+EUID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+FSGID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+FSUID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+GID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+ID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+OGID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+OLD_AUID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+PATH,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+SGID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+SUID,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+a10,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+a11,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+a9,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+action,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+app,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+apparmor,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+audit_enabled,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+change_type,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+cmd,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+command,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+configFile,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+data,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_hour,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_mday,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_minute,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_month,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_second,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_wday,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_year,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+date_zone,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+dvc,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+eventtype,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+host,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+id,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+index,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+info,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+ixe_arg,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+ixe_quoted_title,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+linecount,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+nlnk_fam,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+nlnk_pid,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+object,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+object_attrs,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+object_category,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+object_id,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+old_auid,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+old_ses,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+operation,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+profile,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+prog_id,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+punct,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+reason,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+result,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+saddr_fam,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+session_id,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+source,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+sourcetype,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+splunk_server,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+splunk_server_group,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+src,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+src_user,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+src_user_id,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+src_user_name,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+status,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+tag,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+tag::action,no,no,non_auth_field,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+tag::app,no,no,non_auth_field,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+tag::eventtype,no,no,non_auth_field,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+tag::object_category,no,no,non_auth_field,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+timeendpos,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+timestartpos,no,no,raw_only_unmodeled,Not required by any in-scope model rule or preserved only in raw; not added to model to bound acceleration/field cost.
+user_id,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+user_name,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.
+vendor_product,no,no,vendor_ta_alias,Vendor Splunk_TA_nix enrichment field retained in raw search; not required as model field by in-scope rules.

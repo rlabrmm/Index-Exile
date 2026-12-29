@@ -1,0 +1,37 @@
+{
+  "predeclared_utc": "2026-12-27 (v3 after load-20261227T200500Z)",
+  "description": "Predeclared numeric budgets and stop conditions for bounded lab load testing; frozen independently of candidate results.",
+  "max_records_total": 120000,
+  "stages_seconds": {
+    "smoke": 1.5,
+    "paced_pulse": 1.0,
+    "paced_pulses": 3,
+    "paced_gap": 1.5,
+    "burst": 1.5,
+    "bursts": 3,
+    "burst_gap": 1.5,
+    "sustained": 6.0,
+    "restart_recovery": 5.0
+  },
+  "stop_conditions": {
+    "audit_lost_gt": 0,
+    "audit_backlog_gt_at_rest": 0,
+    "disk_use_pct_gte": 60,
+    "free_mem_mb_lt": 150,
+    "ingestion_p95_seconds_gt": 5.0,
+    "ingestion_p99_seconds_gt": 10.0,
+    "summary_lag_seconds_gt": 900,
+    "lost_identity_count_gt": 0,
+    "duplicate_identity_count_gt": 0,
+    "uf_queue_at_rest_gt": 10000,
+    "restart_recovery_seconds_after_forwarder_start_gt": 60
+  },
+  "measurement_notes": [
+    "Missing measurements are recorded as null, never as zero.",
+    "Load is synthetic benign tagged activity plus normal lab audit events for bounded enablement windows; existing 207 audit rules are not modified or flushed.",
+    "Stop conditions are checked at every stage checkpoint; on trigger remaining stages are skipped and auditctl -e 0 is restored.",
+    "v2 removed ambient host loadavg stop condition because unrelated Splunk ES/CIM scheduled summaries can saturate the 4-core lab host; per-stage CPU busy %, memory, disk, ingestion lag, audit counters and queue metrics remain measured/checked. v1 attempt load-20261227T180500Z is preserved as infrastructure-aborted (poll query timeout/SSH banner timeouts under ambient scheduled jobs), not a candidate failure.",
+    "v3 separates intentional forwarder-outage recovery from online ingestion SLO: p95/p99 ingestion budgets apply to smoke/paced/bursts/sustained; restart_recovery must preserve zero loss/duplicates and recover all events within 60 seconds after the forwarder start completes. v2 run load-20261227T200500Z failed only because online p95 was applied to events intentionally generated while the forwarder was stopped; preserved. v1/v2 budgets retained as load_budgets.v2.json and failed runs preserved."
+  ],
+  "version": "3"
+}

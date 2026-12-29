@@ -1,0 +1,37 @@
+{
+  "decision": "READY",
+  "status": "READY on tested bytes — qualification package 2.0.0; no production deployment performed",
+  "decided_utc": "2026-12-28",
+  "package_version": "2.0.0",
+  "model": "Linux_Auditd_Compat.Auditd",
+  "model_fields": 130,
+  "required_gates": {
+    "scope_reconciliation": "PASS",
+    "model_and_field_contract": "PASS",
+    "branch_fixture_parity": "PASS",
+    "live_capture_real_records": "PASS",
+    "live_closed_window_parity_and_finalized_acceleration": "PASS",
+    "resource_budgets_and_load": "PASS",
+    "package_reproducibility": "PASS",
+    "lab_install_acl_btool_visibility_least_privilege_migration_reinstall_rollback_baseline": "PASS",
+    "negative_verifier_self_tests": "PASS"
+  },
+  "evidence_runs": {
+    "fixtures_final": "fixtures-20261228T190000Z",
+    "live_capture_and_parity": "live-20261227T174500Z",
+    "load_final": "load-20261228T185000Z",
+    "package_lab_final": "pkgtest-final-20261228T191000Z"
+  },
+  "excluded_with_reasons": {
+    "indirect_cross_source_risk": ["14e85a390ab7"],
+    "reason": "Owner-disabled cross-source Risk.All_Risk data dependency; not a native auditd search and no enabled Risk pipeline; 53 direct auditd rules declare risk actions versus this one Risk data dependency. Tracked in exclusions.csv."
+  },
+  "residual_limitations": [
+    "Rule-branch fixtures are sanitized synthetic isolated records; they prove detection logic and original-vs-model equivalence, not production traffic distribution.",
+    "Bounded lab load test is not a production capacity guarantee; sizing requires production review.",
+    "Per-file source basename attribution during audit.log rotation is ambiguous in UF metadata (totals and identities match).",
+    "Data model acceleration summary lag is bounded by the 5-minute schedule (observed ~142-352 seconds).",
+    "A pre-existing unrelated lab test webhook alert was temporarily disabled for stable measurement and restored during baseline restoration."
+  ],
+  "no_production_deployment": true
+}

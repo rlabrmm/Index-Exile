@@ -1,57 +1,49 @@
-# Evidence runner
+# Qualification runner and verification commands
 
-`escu_runner.py` is a read-only qualification runner. It never enables saved searches, dispatches alerts, writes lookups, or modifies the lab. Secrets are accepted only through `SPLUNK_USER` / `SPLUNK_PASSWORD` (or command-line arguments that are not persisted) and are never included in output.
+The development qualification workspace provides an automated runner (`escu_runner.py`) and
+lab-side scripts for offline validation, live capture/parity, evidence verification, deterministic
+packaging and baseline restoration. Lab-side tooling and private evidence snapshots are not distributed
+in this public tree; the release package and summary evidence are included here.
 
-## Modes
+## Public/offline commands
 
-| Mode | Requires lab opt-in | Purpose |
-| --- | --- | --- |
-| `offline` | no | Validate model/TA/macro source, evidence matrices, and 15 synthetic extraction fixtures. |
-| `lab` | yes (`--lab-opt-in`) | Read-only server/model metadata and closed-window raw vs datamodel vs `tstats` field/type parity. |
-| `compare` | yes (`--lab-opt-in`) | Strong per-identity comparison (host + audit event key + record type, preserving multiplicity) across raw, datamodel search, `tstats summariesonly=false`, and `tstats summariesonly=true`. |
-| `report` | no | Read the last sanitized lab/compare JSON and coverage artifacts; prints `READY`/`NOT READY` and exits nonzero unless all gates pass. |
-
-## Commands used for the 2026-12-27 evidence
-
-Set credentials only in the current shell; do not save them in files:
+Run from the repository root (`Index-Exile`) or the development `Dev` workspace as appropriate:
 
 ```sh
-export SPLUNK_USER=admin
-export SPLUNK_PASSWORD='<from approved secret source>'
+# Offline source/schema/fixture-summary validation (no network)
+python3 research/auditd-escu/escu_runner.py --mode offline
 
-python3 escu_runner.py --mode offline
+# Deterministic package build: builds twice and compares SHA-256 (requires build decision snapshot)
+python3 research/auditd-escu/escu_runner.py --mode build --twice
 
-# Verified TLS using the lab certificate chain and CN resolution:
-python3 escu_runner.py --mode lab --lab-opt-in \
-  --server https://SplunkServerDefaultCert:8089 \
-  --ca-cert /path/to/splunk-cert-chain.pem \
-  --resolve SplunkServerDefaultCert:8089:192.0.2.10 \
-  --start 1798357800 --end 1798357860 --timeout 60 \
-  --output evidence/lab-parity-2026-12-27.json
-
-python3 escu_runner.py --mode compare --lab-opt-in \
-  --server https://SplunkServerDefaultCert:8089 \
-  --ca-cert /path/to/splunk-cert-chain.pem \
-  --resolve SplunkServerDefaultCert:8089:192.0.2.10 \
-  --start 1798357800 --end 1798357860 --timeout 120 \
-  --output evidence/lab-compare-2026-12-27.json
-
-python3 escu_runner.py --mode report \
-  --report-json evidence/lab-compare-2026-12-27.json
+# Decision report
+python3 research/auditd-escu/escu_runner.py --mode report
 ```
 
-`--allow-insecure` exists only for explicitly acknowledged non-production debugging; it was not used for the recorded evidence. The management API certificate in the lab has CN `SplunkServerDefaultCert` with issuer `SplunkCommonCA`; the recorded run used the certificate chain plus curl `--resolve` with full hostname verification.
+## Development/lab commands (development workspace only)
 
-## Safety rules implemented
+The following modes are implemented in the development runner and were used for the recorded evidence
+(`PRODUCTION-QUALIFICATION.md` summarizes results):
 
-- SPL must start with `search` or `|`; destructive or action-bearing commands (`collect`, `delete`, `outputlookup`, `outputcsv`, `sendemail`, `sendalert`, `script`, `run`, `dispatch`, `savedsearch`, `map`, `mcollect`, `mevent`, `tscollect`, `close`, `refresh`, `summarize`) are rejected before dispatch.
-- Only `/services/search/jobs/export` is used for reads. No saved-search actions or enablement endpoints are called.
-- Intervals are explicit closed ranges (`--start`, `--end`); open-ended live windows are rejected.
-- Results contain only aggregate counts, field names, identity digests, and error strings; raw events and credentials are not written.
-- Each curl call has a bounded timeout; failures return nonzero.
+```sh
+python3 research/auditd-escu/escu_runner.py --mode live --lab-opt-in --enable-seconds 7
+python3 research/auditd-escu/escu_runner.py --mode verify --lab-opt-in
+python3 research/auditd-escu/escu_runner.py --mode restore --lab-opt-in
+```
 
-## Exit codes
+- `live`: bounded fresh capture and closed-window parity; credentials only from environment; verified
+  SSH host key and TLS; temporary `auditctl -e 0/1` restored even on failure.
+- `verify`: validates evidence hashes, run-ID coherence, scope/branch completeness and negative verifier
+  self-tests; exits nonzero unless decision is READY.
+- `restore`: restores private pre-change baseline snapshot and verifies baseline hashes/counts/ACL.
+- `build`: deterministic archives; `--twice` fails if two clean builds differ.
+- Exit codes: 0 success/READY, 1 gate/validation failure, 2 CLI/precondition failure. Secrets are never
+  stored in outputs or files.
 
-- `0`: mode checks passed; for `report`, readiness is `READY`.
-- `1`: gate failure, validation error, missing report input, or `NOT READY` readiness.
-- `2`: CLI/connection/gate precondition error.
+## Package verification
+
+```sh
+cd research/auditd-escu/dist
+sha256sum -c SHA256SUMS --ignore-missing
+# verify internal stage checksums after extracting the archive
+```

@@ -1,21 +1,42 @@
-# Rollback record — lab changes made during qualification
+# Rollback and lab restoration record
 
-Date: 2026-12-27 (UTC)
+## Package rollback (tested in isolated lab)
 
-## Kernel auditing change
+Tested with final archives in `pkgtest-final-20261228T191000Z` and independent `restore-final-20261228T193000Z`:
 
-- Pre-change observation: `auditctl -s` reported `enabled 0`; auditd service active (`Main PID 60899`); 207 loaded rules (`auditctl -l | wc -l`); `/var/log/audit/audit.log` present and receiving some audit records.
-- Temporary change: `auditctl -e 1` executed at approximately 2026-12-27T06:02:52Z to permit live positive extraction testing. No audit rules were added, removed, or weakened; no rule flush or immutable-mode action was taken.
-- Verification after enable: `auditctl -s` reported `enabled 1`.
-- Cleanup completed: `auditctl -e 0` executed at 2026-12-27T08:28:57Z. Verified `auditctl -s` reports `enabled 0`, `lost 0`, `backlog 0`; `/tmp` helper scripts and fixture directories removed (no leftovers); `/var/log/audit` about 40 MB; root filesystem 28 GB available (50% used).
+1. Disable/remove staged `TA_ixe_compat` and restore pre-change TA archive (baseline layout had TA
+   props/transforms/metadata without `app.conf`).
+2. Restore pre-change `DA-ESS-ContentUpdate/local/macros.conf` (baseline `[linux_auditd]` override).
+3. Restore pre-change `search/local/data/models/` (baseline `Linux_Auditd_Compat.json` 125 REST fields
+   = 121 declared + 4 built-ins, plus Study) and remove QA/test model.
+4. Restore `datamodels.conf` and `savedsearches.conf` baseline contents.
+5. Restore model ACL baseline (`read=[admin]`, `write=[admin]`), remove legacy temporary app and QA index
+   `ixeqa_audit`, reload models/apps/macros/saved searches.
+6. Verify `btool check` candidate error lines 0, baseline props/transforms hashes, baseline macro, model
+   fields 125, baseline model search 3851 over `[1798394630,1798394640)`, `auditctl` enabled 0/lost 0/
+   backlog 0, universal forwarder running, temp files removed.
 
-## Other lab state
+## Lab changes made and restoration status
 
-- The existing `Linux_Auditd_Compat` model acceleration was already enabled with `*/5 * * * *`, `-1h`, `max_concurrent=1` before the fixed-window checks; it was not changed during this run. It remains a research pilot and must be reviewed before production.
-- No ESCU saved searches were enabled, disabled, or modified. No alerts were dispatched.
-- No package was installed, upgraded, or rolled back in the lab during this run; those gates remain unverified.
-- No production deployment was performed.
+- **Kernel auditing**: initially `enabled 0` (daemon pid 60899, 207 rules). Temporarily enabled with
+  `auditctl -e 1` only for bounded live/load windows and accompanied by `auditctl -e 0` in `finally`
+  blocks; no rules added/removed/flushed, no immutable changes. No audit rule deltas were proposed.
+  After a lab VM reboot, boot default auditing came up `enabled 1`; reset to `enabled 0` and verified.
+  Final verified: `enabled 0`, `lost 0`, `backlog 0`; rules count/hash unchanged from baseline.
+- **Model/TA/macro/package**: candidate v2 installed temporarily for live/load/package tests; baseline
+  restored from private pre-change snapshot at end of final package test and again by independent restore
+  run. QA model `Linux_Auditd_QA` and test index `ixeqa_audit` removed. Baseline model 125 fields,
+  admin-only ACL, TA hashes, macro, datamodels and savedsearches baseline hashes verified.
+- **Pre-existing unrelated lab test alert** (`[this is a test]` in `search/local/savedsearches.conf`,
+  webhook action every minute) generated severe alert-error flooding and host contention during early
+  attempts. It was temporarily disabled for stable measurement and its original baseline file was restored
+  during final baseline restoration (matching baseline hash). It was not created or used by this track.
+- **Forwarder**: restarted after VM reboot; recovery test stopped/restarted it within bounded stage;
+  final process running and caught up.
+- **Temporary files**: `/tmp/ixeqa_*`, `/tmp/ixe_*`, uploaded package/restore files, HEC test token, temp
+  fixture index/model and activity directories removed/cleaned.
 
-## Rollback of the release candidate package
+## Failure handling
 
-Follow [DEPLOYMENT.md](DEPLOYMENT.md#rollback): restore the saved `DA-ESS-ContentUpdate/local/macros.conf`, restore/remove the pilot TA and model from the private pre-change snapshot, reload search knowledge, verify btool precedence and fixed-window counts, and remove staging directories.
+All scripts restore `auditctl -e 0` in `finally` blocks even on exception. If package/gate failure occurs,
+restore the private snapshot as above and confirm baseline model search and audit state before re-testing.

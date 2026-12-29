@@ -1,0 +1,387 @@
+{
+  "window": {
+    "earliest": 1798394630,
+    "latest": 1798394640
+  },
+  "total": 3851,
+  "fields": {
+    "type": {
+      "raw_present": 3851,
+      "raw_null": 0,
+      "raw_blank": 0,
+      "model_present": 3851,
+      "model_null": 0,
+      "model_blank": 0
+    },
+    "audit_type": {
+      "raw_present": 3851,
+      "raw_null": 0,
+      "raw_blank": 0,
+      "model_present": 3851,
+      "model_null": 0,
+      "model_blank": 0
+    },
+    "audit_event_key": {
+      "raw_present": 3851,
+      "raw_null": 0,
+      "raw_blank": 0,
+      "model_present": 3851,
+      "model_null": 0,
+      "model_blank": 0
+    },
+    "audit_event_id": {
+      "raw_present": 3851,
+      "raw_null": 0,
+      "raw_blank": 0,
+      "model_present": 3851,
+      "model_null": 0,
+      "model_blank": 0
+    },
+    "audit_id": {
+      "raw_present": 3851,
+      "raw_null": 0,
+      "raw_blank": 0,
+      "model_present": 3851,
+      "model_null": 0,
+      "model_blank": 0
+    },
+    "msg": {
+      "raw_present": 3851,
+      "raw_null": 0,
+      "raw_blank": 0,
+      "model_present": 3851,
+      "model_null": 0,
+      "model_blank": 0
+    },
+    "execve_command": {
+      "raw_present": 171,
+      "raw_null": 3680,
+      "raw_blank": 0,
+      "model_present": 171,
+      "model_null": 3680,
+      "model_blank": 0
+    },
+    "proctitle": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "comm": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "exe": {
+      "raw_present": 735,
+      "raw_null": 3116,
+      "raw_blank": 0,
+      "model_present": 735,
+      "model_null": 3116,
+      "model_blank": 0
+    },
+    "syscall": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "SYSCALL": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "uid": {
+      "raw_present": 741,
+      "raw_null": 3110,
+      "raw_blank": 0,
+      "model_present": 741,
+      "model_null": 3110,
+      "model_blank": 0
+    },
+    "UID": {
+      "raw_present": 735,
+      "raw_null": 3116,
+      "raw_blank": 0,
+      "model_present": 735,
+      "model_null": 3116,
+      "model_blank": 0
+    },
+    "auid": {
+      "raw_present": 742,
+      "raw_null": 3109,
+      "raw_blank": 0,
+      "model_present": 742,
+      "model_null": 3109,
+      "model_blank": 0
+    },
+    "AUID": {
+      "raw_present": 741,
+      "raw_null": 3110,
+      "raw_blank": 0,
+      "model_present": 741,
+      "model_null": 3110,
+      "model_blank": 0
+    },
+    "pid": {
+      "raw_present": 741,
+      "raw_null": 3110,
+      "raw_blank": 0,
+      "model_present": 741,
+      "model_null": 3110,
+      "model_blank": 0
+    },
+    "ppid": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "argc": {
+      "raw_present": 171,
+      "raw_null": 3680,
+      "raw_blank": 0,
+      "model_present": 171,
+      "model_null": 3680,
+      "model_blank": 0
+    },
+    "a0": {
+      "raw_present": 885,
+      "raw_null": 2966,
+      "raw_blank": 0,
+      "model_present": 885,
+      "model_null": 2966,
+      "model_blank": 0
+    },
+    "a1": {
+      "raw_present": 885,
+      "raw_null": 2966,
+      "raw_blank": 0,
+      "model_present": 885,
+      "model_null": 2966,
+      "model_blank": 0
+    },
+    "a2": {
+      "raw_present": 818,
+      "raw_null": 3033,
+      "raw_blank": 0,
+      "model_present": 818,
+      "model_null": 3033,
+      "model_blank": 0
+    },
+    "a3": {
+      "raw_present": 745,
+      "raw_null": 3106,
+      "raw_blank": 1,
+      "model_present": 745,
+      "model_null": 3106,
+      "model_blank": 1
+    },
+    "a4": {
+      "raw_present": 12,
+      "raw_null": 3839,
+      "raw_blank": 0,
+      "model_present": 12,
+      "model_null": 3839,
+      "model_blank": 0
+    },
+    "a5": {
+      "raw_present": 10,
+      "raw_null": 3841,
+      "raw_blank": 0,
+      "model_present": 10,
+      "model_null": 3841,
+      "model_blank": 0
+    },
+    "a6": {
+      "raw_present": 8,
+      "raw_null": 3843,
+      "raw_blank": 0,
+      "model_present": 8,
+      "model_null": 3843,
+      "model_blank": 0
+    },
+    "a7": {
+      "raw_present": 7,
+      "raw_null": 3844,
+      "raw_blank": 0,
+      "model_present": 7,
+      "model_null": 3844,
+      "model_blank": 0
+    },
+    "a8": {
+      "raw_present": 7,
+      "raw_null": 3844,
+      "raw_blank": 0,
+      "model_present": 7,
+      "model_null": 3844,
+      "model_blank": 0
+    },
+    "cwd": {
+      "raw_present": 640,
+      "raw_null": 3211,
+      "raw_blank": 0,
+      "model_present": 640,
+      "model_null": 3211,
+      "model_blank": 0
+    },
+    "name": {
+      "raw_present": 1574,
+      "raw_null": 2277,
+      "raw_blank": 0,
+      "model_present": 1574,
+      "model_null": 2277,
+      "model_blank": 0
+    },
+    "nametype": {
+      "raw_present": 1574,
+      "raw_null": 2277,
+      "raw_blank": 0,
+      "model_present": 1574,
+      "model_null": 2277,
+      "model_blank": 0
+    },
+    "item": {
+      "raw_present": 1574,
+      "raw_null": 2277,
+      "raw_blank": 0,
+      "model_present": 1574,
+      "model_null": 2277,
+      "model_blank": 0
+    },
+    "unit": {
+      "raw_present": 0,
+      "raw_null": 3851,
+      "raw_blank": 0,
+      "model_present": 0,
+      "model_null": 3851,
+      "model_blank": 0
+    },
+    "key": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "sig": {
+      "raw_present": 0,
+      "raw_null": 3851,
+      "raw_blank": 0,
+      "model_present": 0,
+      "model_null": 3851,
+      "model_blank": 0
+    },
+    "success": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "ses": {
+      "raw_present": 742,
+      "raw_null": 3109,
+      "raw_blank": 0,
+      "model_present": 742,
+      "model_null": 3109,
+      "model_blank": 0
+    },
+    "tty": {
+      "raw_present": 716,
+      "raw_null": 3135,
+      "raw_blank": 0,
+      "model_present": 716,
+      "model_null": 3135,
+      "model_blank": 0
+    },
+    "res": {
+      "raw_present": 28,
+      "raw_null": 3823,
+      "raw_blank": 0,
+      "model_present": 28,
+      "model_null": 3823,
+      "model_blank": 0
+    },
+    "op": {
+      "raw_present": 25,
+      "raw_null": 3826,
+      "raw_blank": 0,
+      "model_present": 25,
+      "model_null": 3826,
+      "model_blank": 0
+    },
+    "terminal": {
+      "raw_present": 21,
+      "raw_null": 3830,
+      "raw_blank": 0,
+      "model_present": 21,
+      "model_null": 3830,
+      "model_blank": 0
+    },
+    "subj": {
+      "raw_present": 742,
+      "raw_null": 3109,
+      "raw_blank": 0,
+      "model_present": 742,
+      "model_null": 3109,
+      "model_blank": 0
+    },
+    "exit": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "arch": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "gid": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "euid": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    },
+    "egid": {
+      "raw_present": 714,
+      "raw_null": 3137,
+      "raw_blank": 0,
+      "model_present": 714,
+      "model_null": 3137,
+      "model_blank": 0
+    }
+  },
+  "unknown_columns": [],
+  "incorrect_values": []
+}

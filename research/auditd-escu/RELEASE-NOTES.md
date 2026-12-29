@@ -1,37 +1,57 @@
-# Release notes — Linux_Auditd_ESCompatibility_2026-12-27 (RC 1.0.0)
+# Release notes — Linux_Auditd_ESCompatibility_2.0.0
 
-Status: **RELEASE CANDIDATE — NOT READY**. Built for reproducible staging and further evidence work; not approved for production promotion.
+Date: 2026-12-28. Decision: **READY** on tested bytes (no production deployment performed).
 
 ## Included
 
-- Clean `TA_ixe_compat` 1.0.0 app tree with `app.conf`, search-time `props.conf`, and ordered-argument transform.
-- Clean single-root `Linux_Auditd_Compat` model source (121 declared fields, `Auditd` root, index=linux plus `linux_audit`/`auditd` note).
-- Separately mergeable ESCU local macro override (`ESCU/linux_auditd_local_macros.conf`).
-- Deterministic package manifest and SHA-256 checksums under `dist/Linux_Auditd_ESCompatibility_2026-12-27/`.
-- Qualification runner, 15 synthetic extraction fixtures, scope/field evidence matrices, and this production qualification report.
+- `TA_ixe_compat/` 2.0.0 app tree (`default/app.conf`, `default/props.conf`, `default/transforms.conf`,
+  `metadata/default.meta`).
+- `model/Linux_Auditd_Compat.json` — single-root `Auditd` model, 130 declared fields, constraint
+  `index=linux (sourcetype=linux_audit OR sourcetype=auditd)`.
+- `model/datamodels.conf.optional` — optional acceleration settings (default disabled; sizing approval required).
+- `ESCU/linux_auditd_local_macros.conf` — separately mergeable `[linux_auditd]` macro override.
+- `MANIFEST.json` with explicit `install_map`, content hashes, versions and decision snapshot.
+- `SHA256SUMS`, `INSTALL.md`, `README.md`, `decision.json`.
+- Package contains no credentials, host keys, raw events, private evidence, internal paths or vendor ESCU SPL.
 
-## Evidence highlights
+## Checksums (two clean builds identical)
 
-- Fixed closed interval [1798357800, 1798357860): 26,997 records; raw, datamodel search, `tstats summariesonly=false`, and `tstats summariesonly=true` matched by type, field counts, and 20,149 identity groups (26,997 total; 3,088 repeated-PATH multiplicity groups).
-- 15/15 offline synthetic extraction fixtures passed.
-- Live benign fixture verified quoted/hex EXECVE decoding, repeated arguments, multi-PATH events, audit key correlation, and pending-summary behavior.
+- `TA_ixe_compat-2.0.0.tgz` — `e5d654a831bf340a04e34847e814dc58b12436350ad0874b73ed03c73becb9a2`
+- `Linux_Auditd_ESCompatibility_2.0.0.tar.gz` — `5e1166169e2fab924a3c34d5921793599024c7736b7203ca12a92a15500e5504`
+- Stage `SHA256SUMS` — `3e25271e184936cf1b9a25011ed663b7faeb0d47e03308ee2ce898255a93e968`
+- Stage `MANIFEST.json` — `f522cfd0de800f2c286ad81580db951e2df8fc84aca7d22bb2e3520fccdb1ed7`
 
-## Open blockers (must clear before promotion)
+## Qualification highlights
 
-1. 11 direct rules depend on `msg`, which is absent from the model search output; resolve via reviewed model/extraction change or rule rewrite.
-2. Indirect cross-source rule `14e85a390ab7` has an unresolved Risk dependency.
-3. 0/72 direct rules have constructed positive, near-miss negative, and missing-field branch fixtures/results.
-4. No rule conversion equivalence has been claimed or proven.
-5. Clean install, upgrade, rollback, permission, and post-rollback checks were not performed in the lab for this package.
-6. UF queue/backlog/latency, summary size, and production sizing/stop-limit measurements are incomplete.
+- Scope: 72 direct rules + 1 shared branch applicable; 1 owner-disabled cross-source Risk dependency
+  (`14e85a390ab7`) excluded with reason; 1266 Windows-only + 17 owner-disabled Risk rules excluded with IDs.
+- Field contract: added `msg`, `SYSCALL`, `UID`, `AUID`, `a4`-`a8`; missing required columns none;
+  47 field presence counts and 12 value distributions matched across raw/model/`tstats false/true`;
+  unknown 0, incorrect 0; blank `a3` matches.
+- Branch fixtures: 73/73 rules, 240/240 cases (88 positive, 73 near-miss, 73 missing-input, 6 boundary);
+  original read-only SPL vs model equivalent identical on identical inputs.
+- Live capture (`live-20261227T174500Z`, window `[1798394630,1798394640)`): 3851 records; independent host
+  rotated logs, raw, model search, `tstats false`, `tstats true` all identical identity digest
+  `8020cccb...cdeda12` and fields; 18 tagged marker records verified; summary finalized after bounded wait
+  (~352s lag).
+- Load (final budgets v3, `load-20261228T185000Z`): 2841 records across smoke/paced/3 bursts/sustained/
+  restart-recovery; all stages passed; 0 loss/duplicates; online p95/p99 <=2.9s; summary lag 150.9s;
+  restart recovery 3.268s; queue drained; disk 49%.
+- Package lab (`pkgtest-final-20261228T191000Z`): fresh install, ownership/ACL, btool, search visibility,
+  least-privilege `ess_analyst` read + write denied, simulated legacy migration side-by-side counts,
+  reinstall idempotence, rollback and baseline restoration all passed.
+- Independent baseline restore (`restore-final-20261228T193000Z`) passed all checks.
 
-## Checksums
+## Open/ongoing limitations
 
-Verified by two consecutive builds producing byte-identical files and by `sha256sum -c` on both checksum files:
+See `LIMITATIONS.md` and `KNOWN-GAPS.md`. Synthetic fixtures are not production traffic; shared branch
+needs Sysmon for Linux for its cross-source join; cross-source Risk rule excluded; lab load is not a
+production capacity guarantee; acceleration summary lag bounded by cron; rotation source-basename metadata
+ambiguous though identity parity holds; no production deployment, commits or pushes.
 
-- `TA_ixe_compat-1.0.0.tgz` — `1e6b77161110044200546e3eece7ad00c1de3efd53c097416ef5bf24ff967ebd`
-- `Linux_Auditd_ESCompatibility_2026-12-27.tar.gz` — `cf41af026f45b6976718e157a3083f7fa099df6a08c5f84ccd7476975a0041ca`
-- Stage `SHA256SUMS` — `eb0e53405136dea6a93ddc184b9e593b7c884968837cea36b6120ae234c7d561`
-- Stage `MANIFEST.json` — `b92f4068c84277354e0c21fc58ad6dc6a0f8dae363e1dec5b636638eb6cb42b8`
+## Upgrade notes
 
-Reproduce with `python3 build_package.py`; the package secret scan found no credential patterns or private keys.
+From 1.0.0 RC or legacy `Linux_Auditd`: install TA 2.0.0, model 130-field source, merge `[linux_auditd]`
+macro override, set model ACL as reviewed, reload models/apps. Existing standalone `Linux_Auditd` and
+tags are preserved; migration table in `MIGRATION.md` / `migration.csv`. Roll back by restoring backups;
+see `ROLLBACK.md` / `DEPLOYMENT.md`.

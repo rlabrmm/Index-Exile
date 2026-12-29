@@ -1,21 +1,36 @@
 #!/usr/bin/env python3
-"""Build deterministic release-candidate package from clean compatibility sources.
-Never deploys, never includes credentials/raw events/vendor ESCU content."""
+"""Build deterministic release package from clean compatibility sources.
+
+Never deploys, never includes credentials/raw events/vendor ESCU SPL.
+Run twice from clean inputs and compare hashes to prove reproducibility.
+"""
 from __future__ import annotations
-import gzip, hashlib, io, json, os, re, shutil, tarfile
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import re
+import shutil
+import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+DEV = ROOT.parent.parent
+STANDALONE = DEV / "standalone-auditd"
 DIST = ROOT / "dist"
-STAGE_NAME = "Linux_Auditd_ESCompatibility_2026-12-27"
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 DATE = "2026-12-27"
+STAGE_NAME = f"Linux_Auditd_ESCompatibility_{VERSION}"
+
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
+
 def file_sha(path: Path) -> str:
     return sha(path.read_bytes())
+
 
 def write_deterministic_tar(src_dir: Path, arcroot: str, target: Path) -> dict:
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -30,98 +45,164 @@ def write_deterministic_tar(src_dir: Path, arcroot: str, target: Path) -> dict:
             tar.addfile(info, io.BytesIO(data))
     return {"file": target.name, "sha256": file_sha(target), "bytes": target.stat().st_size}
 
-def copy_clean(src: Path, dst: Path):
+
+def copy_clean_ta(src: Path, dst: Path):
     for p in sorted(src.rglob("*")):
         if not p.is_file():
             continue
         rel = p.relative_to(src)
-        # Explicit clean allow-list for the compatibility TA
-        if src.name == "TA_ixe_compat" and not (rel.parts[0] in ("default", "metadata") or rel.as_posix() == "metadata/default.meta"):
+        if not (rel.parts[0] in ("default", "metadata")):
             raise RuntimeError(f"Unexpected TA file: {rel}")
         q = dst / rel
         q.parent.mkdir(parents=True, exist_ok=True)
         q.write_bytes(p.read_bytes())
 
+
+def load_decision() -> dict:
+    p = STANDALONE / "decision.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {
+        "decision": "NOT READY",
+        "status": "RELEASE CANDIDATE - NOT READY (decision not yet computed)",
+        "failed_or_blocked_gates": ["decision.json not present"],
+    }
+
+
 def build():
     if DIST.exists():
         shutil.rmtree(DIST)
     stage = DIST / STAGE_NAME
-    # TA app
-    ta_dst = stage / "TA_ixe_compat"
-    copy_clean(ROOT / "TA_ixe_compat", ta_dst)
-    # model and macro override
+    decision = load_decision()
+    # 1. TA app
+    copy_clean_ta(ROOT / "TA_ixe_compat", stage / "TA_ixe_compat")
+    # 2. Model source (importable JSON) + optional acceleration config
     (stage / "model").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "Linux_Auditd_Compat.json", stage / "model" / "Linux_Auditd_Compat.json")
+    (stage / "model" / "datamodels.conf.optional").write_text(
+        "[Linux_Auditd_Compat]\n"
+        "; Optional. Enable acceleration only after sizing and scheduler review.\n"
+        "acceleration = false\n"
+        "acceleration.earliest_time = -7d\n"
+        "acceleration.cron_schedule = */5 * * * *\n"
+        "acceleration.max_concurrent = 1\n"
+        "acceleration.allow_old_summaries = false\n", encoding="utf-8")
+    # 3. Separately mergeable macro override
     (stage / "ESCU").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "ESCU" / "local" / "macros.conf", stage / "ESCU" / "linux_auditd_local_macros.conf")
-    # package-specific README (all internal links resolve; source repo docs are referenced by name)
-    (stage / "README.md").write_text("""# Linux Auditd ESCU Compatibility release candidate
+    # 4. decision snapshot (sanitized)
+    (stage / "decision.json").write_text(json.dumps(decision, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # 5. installation guide & readme
+    install_map = {
+        "TA_ixe_compat/": "Extract to $SPLUNK_HOME/etc/apps/TA_ixe_compat/ (search head; preserve existing local/ if upgrading).",
+        "model/Linux_Auditd_Compat.json": "Import as data model Linux_Auditd_Compat into the Search app, or place at $SPLUNK_HOME/etc/apps/search/local/data/models/Linux_Auditd_Compat.json; reload data models.",
+        "model/datamodels.conf.optional": "Optional acceleration settings: merge [Linux_Auditd_Compat] into a local datamodels.conf only after sizing approval.",
+        "ESCU/linux_auditd_local_macros.conf": "Merge the [linux_auditd] stanza into $SPLUNK_HOME/etc/apps/DA-ESS-ContentUpdate/local/macros.conf after backing it up; do not overwrite other stanzas.",
+    }
+    (stage / "INSTALL.md").write_text(f"""# Installation destinations — {STAGE_NAME} ({VERSION})
 
-Status: **NOT READY** for production promotion. Built 2026-12-27; version 1.0.0.
+Status: {decision.get('decision', 'NOT READY')} — {decision.get('status', '')}
 
-## Contents
+| Package path | Destination / action |
+| --- | --- |
+| `TA_ixe_compat/` | `{install_map['TA_ixe_compat/']}` |
+| `model/Linux_Auditd_Compat.json` | {install_map['model/Linux_Auditd_Compat.json']} |
+| `model/datamodels.conf.optional` | {install_map['model/datamodels.conf.optional']} |
+| `ESCU/linux_auditd_local_macros.conf` | {install_map['ESCU/linux_auditd_local_macros.conf']} |
 
-- `TA_ixe_compat/` — extraction app (props, transforms, app.conf, metadata).
-- `model/Linux_Auditd_Compat.json` — clean single-root model source (121 declared fields).
-- `ESCU/linux_auditd_local_macros.conf` — separately mergeable `[linux_auditd]` override stanza.
-- `MANIFEST.json` and `SHA256SUMS` — hashes and package status.
-
-See the source repository's `PRODUCTION-QUALIFICATION.md`, `DEPLOYMENT.md`, `ROLLBACK.md`, `RUNNER.md`, `SIZING.md`, `KNOWN-GAPS.md`, and `RELEASE-NOTES.md` for the full qualification record before staging. Do not enable ESCU rules, dispatch alerts, or deploy this candidate to production while the blockers in the qualification record remain open.
+Back up `DA-ESS-ContentUpdate/local/macros.conf`, the existing model file and the TA directory before
+staging. Do not enable ESCU saved searches or alert actions from this package. Roll back by restoring the
+backups and reloading knowledge objects; see the source repository ROLLBACK.md and DEPLOYMENT.md.
 """, encoding="utf-8")
-    # manifest
+    (stage / "README.md").write_text(f"""# Linux Auditd ESCU Compatibility release package
+
+Version: {VERSION} ({DATE})
+Decision: **{decision.get('decision', 'NOT READY')}**
+
+Contents: `TA_ixe_compat/` (search-time extraction app), `model/Linux_Auditd_Compat.json`
+(single-root Auditd model, 130 declared fields), `model/datamodels.conf.optional`,
+`ESCU/linux_auditd_local_macros.conf` (separately mergeable macro override), `decision.json`,
+`MANIFEST.json`, `SHA256SUMS`, `INSTALL.md`.
+
+The package contains no credentials, host keys, raw events, private evidence, or vendor ESCU SPL.
+See the source repository `PRODUCTION-QUALIFICATION.md`, `KNOWN-GAPS.md`, `RUNNER.md`, `DEPLOYMENT.md`,
+`ROLLBACK.md`, `SIZING.md` and `RELEASE-NOTES.md` for qualification status and reproducible commands.
+""", encoding="utf-8")
+    # 6. manifest with hashes, version info and explicit destinations
+    model = json.loads((stage / "model" / "Linux_Auditd_Compat.json").read_text(encoding="utf-8"))
     files = {}
     for p in sorted(stage.rglob("*")):
-        if p.is_file():
+        if p.is_file() and p.name not in ("MANIFEST.json", "SHA256SUMS"):
             files[p.relative_to(stage).as_posix()] = file_sha(p)
-    model = json.loads((stage / "model" / "Linux_Auditd_Compat.json").read_text())
     manifest = {
         "package": STAGE_NAME,
         "version": VERSION,
         "date_utc": DATE,
-        "status": "RELEASE CANDIDATE - NOT READY (rule branch fixtures, model msg dependency and cross-source Risk rule unresolved; clean-install/upgrade/rollback not lab-verified)",
+        "decision": decision.get("decision", "NOT READY"),
+        "status": decision.get("status", "RELEASE CANDIDATE - NOT READY"),
+        "failed_or_blocked_gates": decision.get("failed_or_blocked_gates", []),
+        "install_map": install_map,
         "contents": files,
-        "model": {"modelName": model.get("modelName"), "displayName": model.get("displayName"), "objects": len(model.get("objects", [])), "fields": len(model["objects"][0]["fields"])},
+        "model": {"modelName": model.get("modelName"), "displayName": model.get("displayName"),
+                  "objects": len(model.get("objects", [])), "fields": len(model["objects"][0]["fields"]),
+                  "constraint": "; ".join(c.get("search", "") for c in model["objects"][0].get("constraints", []))},
+        "ta": {"app": "TA_ixe_compat", "version": "2.0.0",
+               "props_sha256": files.get("TA_ixe_compat/default/props.conf"),
+               "transforms_sha256": files.get("TA_ixe_compat/default/transforms.conf")},
         "notes": [
-            "Preserves released Linux_Auditd standalone model; no existing local configuration is modified by this tree.",
-            "No credentials, host keys, raw events, or vendor ESCU SPL are included.",
-            "Merge ESCU/linux_auditd_local_macros.conf into DA-ESS-ContentUpdate/local/macros.conf after backup; do not replace the file blindly.",
-            "Model acceleration was enabled in the lab for validation; production enablement requires separate review and sizing."
-        ]
+            "Preserves published Linux_Auditd standalone model; no existing local configuration is modified by this tree.",
+            "No credentials, host keys, raw events, private evidence, or vendor ESCU SPL are included.",
+            "Merge ESCU/linux_auditd_local_macros.conf into DA-ESS-ContentUpdate/local/macros.conf after backup.",
+            "Model includes msg, sig and enriched uppercase aliases plus a4-a8 required by ESCU field contract.",
+            "Do not enable ESCU saved searches or alert actions; status reflects tested gates only.",
+        ],
     }
     (stage / "MANIFEST.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    # deterministic tarballs
-    ta_tgz = DIST / f"TA_ixe_compat-{VERSION}.tgz"
-    ta_meta = write_deterministic_tar(ta_dst, "TA_ixe_compat", ta_tgz)
-    all_tgz = DIST / f"{STAGE_NAME}.tar.gz"
-    all_meta = write_deterministic_tar(stage, STAGE_NAME, all_tgz)
-    # checksums: stage tree file sums, plus a dist-level sums file for tarballs
+    # stage SHA256SUMS excluding itself
     sums = []
     for p in sorted(stage.rglob("*")):
         if p.is_file() and p.name != "SHA256SUMS":
             sums.append(f"{file_sha(p)}  {p.relative_to(stage).as_posix()}")
     (stage / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
+    # 7. deterministic tarballs
+    ta_tgz = DIST / f"TA_ixe_compat-{VERSION}.tgz"
+    ta_meta = write_deterministic_tar(stage / "TA_ixe_compat", "TA_ixe_compat", ta_tgz)
+    all_tgz = DIST / f"{STAGE_NAME}.tar.gz"
+    all_meta = write_deterministic_tar(stage, STAGE_NAME, all_tgz)
     dist_sums = []
     for p in (ta_tgz, all_tgz, stage / "SHA256SUMS", stage / "MANIFEST.json"):
         dist_sums.append(f"{file_sha(p)}  {p.relative_to(DIST).as_posix()}")
     (DIST / "SHA256SUMS").write_text("\n".join(dist_sums) + "\n", encoding="utf-8")
-    # secret/forbidden scan over stage files
-    forbidden = [re.compile(r"(?i)(password\s*=|\.password\s*=|passwd\s*=|secret\s*=)"),
-                 re.compile(r"(?i)-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----")]
+    # 8. secret / sensitive / raw event scan over stage files
+    forbidden = [re.compile(r"(?i)(password\s*=|passwd\s*=|secret\s*=|api[_-]?key\s*=|token\s*=)"),
+                 re.compile(r"(?i)-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+                 re.compile(r"192\.168\.136\.128|SplunkServerDefaultCert"),
+                 re.compile(r"type=(?:SYSCALL|EXECVE|PROCTITLE|PATH|CWD) msg=audit\([0-9]")]
     hits = []
-    for p in stage.rglob("*"):
-        if p.is_file():
-            try:
-                text = p.read_text(encoding="utf-8")
-            except UnicodeDecodeError:
-                continue
-            for pat in forbidden:
-                if pat.search(text):
-                    hits.append({"file": p.relative_to(stage).as_posix(), "pattern": pat.pattern})
+    for p in sorted(stage.rglob("*")):
+        if not p.is_file():
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for pat in forbidden:
+            if pat.search(text):
+                hits.append({"file": p.relative_to(stage).as_posix(), "pattern": pat.pattern})
     if hits:
-        raise RuntimeError(f"Forbidden secret pattern found in package: {hits}")
-    return {"stage": str(stage), "ta_tgz": ta_meta, "all_tgz": all_meta,
-            "manifest": manifest, "secret_scan_hits": hits,
-            "files": len(files)}
+        raise RuntimeError(f"Forbidden pattern found in package: {hits}")
+    summary = {"stage": str(stage), "ta_tgz": ta_meta, "all_tgz": all_meta,
+               "manifest_sha256": file_sha(stage / "MANIFEST.json"),
+               "stage_sums_sha256": file_sha(stage / "SHA256SUMS"),
+               "decision": decision.get("decision", "NOT READY"),
+               "model_fields": len(model["objects"][0]["fields"]),
+               "files": len(files), "secret_scan_hits": hits}
+    (DIST / "build-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
+
 
 if __name__ == "__main__":
     print(json.dumps(build(), indent=2, sort_keys=True))

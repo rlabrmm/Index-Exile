@@ -1,0 +1,35 @@
+{
+  "run_id": "live-20261227T174500Z",
+  "window": {
+    "earliest": 1798394630,
+    "latest": 1798394640
+  },
+  "acceleration_enabled_epoch": 1798394662,
+  "poll_result_ready_observed_elapsed_seconds": 325.748,
+  "poll_started_epoch_approx": 1798394666,
+  "summary_ready_epoch_inferred": 1798394992,
+  "summary_lag_seconds_from_window_end": 352,
+  "cron_schedule": "*/5 * * * *",
+  "job": {
+    "label": "_ACCELERATE_DM_search_Linux_Auditd_Compat_ACCELERATE_",
+    "request": {
+      "earliest_time": "-1h",
+      "latest_time": "now"
+    },
+    "searchEarliestTime": 1798391400,
+    "searchLatestTime": 1798395000,
+    "scanCount": 3851,
+    "eventCount": 3851,
+    "runDuration": 6.753,
+    "diskUsageBytes": 466944,
+    "allow_old_summaries": "false"
+  },
+  "summariesonly_true_window_counts_at_ready": {
+    "count": 3851,
+    "msg": 3851,
+    "SYSCALL": 714,
+    "a4": 12
+  },
+  "stale_check": "summariesonly=true matched current raw counts and new fields; no prior summaries present (returned 0 before completion)",
+  "note": "Lag bounded by the 5-minute cron schedule; observed ready after next scheduled run. Measurement inferred from poll timestamps."
+}
