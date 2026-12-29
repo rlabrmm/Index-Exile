@@ -1,37 +1,72 @@
 {
   "decision": "READY",
-  "status": "READY on tested bytes — qualification package 2.0.0; no production deployment performed",
-  "decided_utc": "2026-12-28",
-  "package_version": "2.0.0",
+  "status": "READY on tested bytes \u2014 qualification package 2.0.1; no production deployment performed",
+  "decided_utc": "2026-12-29",
+  "package_version": "2.0.1",
   "model": "Linux_Auditd_Compat.Auditd",
   "model_fields": 130,
-  "required_gates": {
-    "scope_reconciliation": "PASS",
-    "model_and_field_contract": "PASS",
-    "branch_fixture_parity": "PASS",
-    "live_capture_real_records": "PASS",
-    "live_closed_window_parity_and_finalized_acceleration": "PASS",
-    "resource_budgets_and_load": "PASS",
-    "package_reproducibility": "PASS",
-    "lab_install_acl_btool_visibility_least_privilege_migration_reinstall_rollback_baseline": "PASS",
-    "negative_verifier_self_tests": "PASS"
+  "bundle": "standalone-auditd/evidence-bundle.json",
+  "bundle_sha256": "355064b073714b249a1355bd1801b671faffc394ae4bde41a378942b9c6ba42b",
+  "package_artifacts": {
+    "TA_ixe_compat-2.0.1.tgz": "b5ab9e0fb23b17da8b5e12a81953e47b60fd04a4300aa10fc32be9f589a1e10c",
+    "Linux_Auditd_ESCompatibility_2.0.1.tar.gz": "901632f7f9de1f63afb68860a5c23841b874d8bf5f1a1de904a5266b987e4710",
+    "Linux_Auditd_ESCompatibility_2.0.1/SHA256SUMS": "ccbe5958fc333a063b90463d33e0b6ee471c334fd51f0dee1cc96e05ffa959d5",
+    "Linux_Auditd_ESCompatibility_2.0.1/MANIFEST.json": "4aa75d75df37142421a31cfdec985363c65e33a14fea18ab4887df3ad3bbc1a6"
   },
   "evidence_runs": {
-    "fixtures_final": "fixtures-20261228T190000Z",
-    "live_capture_and_parity": "live-20261227T174500Z",
-    "load_final": "load-20261228T185000Z",
-    "package_lab_final": "pkgtest-final-20261228T191000Z"
+    "fixtures_final": "fixtures-2.0.1-r4",
+    "live_capture_and_parity": "live-2.0.1-r3",
+    "load_final": "load-2.0.1-r4",
+    "package_lab_final": "pkgtest-2.0.1-candidate3",
+    "build": "build-2.0.1-final",
+    "negative_verifier": "selftest-2.0.1-final"
   },
-  "excluded_with_reasons": {
-    "indirect_cross_source_risk": ["14e85a390ab7"],
-    "reason": "Owner-disabled cross-source Risk.All_Risk data dependency; not a native auditd search and no enabled Risk pipeline; 53 direct auditd rules declare risk actions versus this one Risk data dependency. Tracked in exclusions.csv."
+  "gates": {
+    "scope": {
+      "ok": true,
+      "errors": []
+    },
+    "fixtures": {
+      "ok": true,
+      "errors": []
+    },
+    "live_capture": {
+      "ok": true,
+      "errors": []
+    },
+    "live_parity": {
+      "ok": true,
+      "errors": []
+    },
+    "load": {
+      "ok": true,
+      "errors": []
+    },
+    "package_build": {
+      "ok": true,
+      "errors": []
+    },
+    "package_lab": {
+      "ok": true,
+      "errors": []
+    },
+    "negative_verifier": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "blockers": [],
+  "host_status": {
+    "qualification_note": "Package qualification passed on restored baseline; current lab host audit restored disabled (enabled=0) is NOT OPERATIONAL; see live/load reports.",
+    "host_operational_after_restore": false
   },
   "residual_limitations": [
-    "Rule-branch fixtures are sanitized synthetic isolated records; they prove detection logic and original-vs-model equivalence, not production traffic distribution.",
-    "Bounded lab load test is not a production capacity guarantee; sizing requires production review.",
-    "Per-file source basename attribution during audit.log rotation is ambiguous in UF metadata (totals and identities match).",
-    "Data model acceleration summary lag is bounded by the 5-minute schedule (observed ~142-352 seconds).",
-    "A pre-existing unrelated lab test webhook alert was temporarily disabled for stable measurement and restored during baseline restoration."
+    "Rule-branch fixtures are sanitized synthetic isolated records with independent frozen oracles; they prove detection logic/oracle parity, not production traffic distribution.",
+    "Bounded lab load is not a production capacity guarantee; sizing requires production review.",
+    "Per-file source basename attribution during audit.log rotation can differ; totals and per-record identities matched.",
+    "Data model acceleration summary lag is bounded by the 5-minute cron (observed via live/load reports).",
+    "Lab host audit was restored to its captured disabled state (enabled=0): package qualification is separate from host operational readiness. Run post-install canary/preflight before production enablement.",
+    "No production deployment, commit or push was performed."
   ],
   "no_production_deployment": true
 }

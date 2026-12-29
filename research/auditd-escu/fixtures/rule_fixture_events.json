@@ -1,0 +1,2157 @@
+{
+ "description": "Sanitized synthetic audit raw records for isolated rule-branch tests; not real lab activity.",
+ "base_epoch": 1797500700,
+ "slot_seconds": 900,
+ "cases": {
+  "030a84f165d5__positive__find_pem": {
+   "slot": 1797500700,
+   "slot_end": 1797500820,
+   "events": [
+    "type=EXECVE msg=audit(1797500705.101:7000001): argc=4 a0=\"find\" a1=\"/etc\" a2=\"-name\" a3=\"*.pem\""
+   ],
+   "hec_events": []
+  },
+  "030a84f165d5__near_miss__near_miss_ext": {
+   "slot": 1797501600,
+   "slot_end": 1797501720,
+   "events": [
+    "type=EXECVE msg=audit(1797501605.101:7000001): argc=4 a0=\"find\" a1=\"/etc\" a2=\"-name\" a3=\"*.txt\""
+   ],
+   "hec_events": []
+  },
+  "030a84f165d5__missing_input__missing_argc": {
+   "slot": 1797502500,
+   "slot_end": 1797502620,
+   "events": [
+    "type=EXECVE msg=audit(1797502505.101:7000001): a0=\"find\" a1=\"/etc\" a2=\"-name\" a3=\"*.pem\""
+   ],
+   "hec_events": []
+  },
+  "07a5abfeb325__positive__type_DAEMON_END": {
+   "slot": 1797503400,
+   "slot_end": 1797503520,
+   "events": [
+    "type=DAEMON_END msg=audit(1797503405.101:7000001): op=terminate res=success auid=1000 pid=60899"
+   ],
+   "hec_events": []
+  },
+  "07a5abfeb325__near_miss__near_miss_other_daemon_type": {
+   "slot": 1797504300,
+   "slot_end": 1797504420,
+   "events": [
+    "type=DAEMON_CONFIG msg=audit(1797504305.101:7000001): op=reconfigure res=success auid=1000 pid=60899"
+   ],
+   "hec_events": []
+  },
+  "07a5abfeb325__missing_input__missing_type": {
+   "slot": 1797505200,
+   "slot_end": 1797505320,
+   "events": [
+    "msg=audit(1797505205.101:7000001): op=start res=success"
+   ],
+   "hec_events": []
+  },
+  "0a9b421f5a02__positive__fifty_spray_plus_privesc": {
+   "slot": 1797506100,
+   "slot_end": 1797506220,
+   "events": [
+    "type=SYSCALL msg=audit(1797506105.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.103:7000003): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.105:7000005): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.106:7000006): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.107:7000007): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.108:7000008): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.109:7000009): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.110:7000010): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.111:7000011): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.112:7000012): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.113:7000013): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.114:7000014): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.115:7000015): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.116:7000016): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.117:7000017): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.118:7000018): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.119:7000019): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.120:7000020): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.121:7000021): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.122:7000022): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.123:7000023): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.124:7000024): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.125:7000025): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.126:7000026): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.127:7000027): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.128:7000028): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.129:7000029): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.130:7000030): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.131:7000031): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.132:7000032): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.133:7000033): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.134:7000034): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.135:7000035): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.136:7000036): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.137:7000037): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.138:7000038): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.139:7000039): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.140:7000040): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.141:7000041): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.142:7000042): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.143:7000043): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.144:7000044): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.145:7000045): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.146:7000046): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.147:7000047): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.148:7000048): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.149:7000049): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506105.150:7000050): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797506114.151:7000051): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"sudo\" exe=\"/usr/bin/sudo\" key=\"process_creation\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "0a9b421f5a02__boundary__boundary_49_spray": {
+   "slot": 1797507000,
+   "slot_end": 1797507120,
+   "events": [
+    "type=SYSCALL msg=audit(1797507005.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.103:7000003): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.105:7000005): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.106:7000006): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.107:7000007): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.108:7000008): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.109:7000009): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.110:7000010): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.111:7000011): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.112:7000012): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.113:7000013): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.114:7000014): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.115:7000015): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.116:7000016): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.117:7000017): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.118:7000018): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.119:7000019): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.120:7000020): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.121:7000021): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.122:7000022): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.123:7000023): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.124:7000024): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.125:7000025): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.126:7000026): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.127:7000027): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.128:7000028): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.129:7000029): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.130:7000030): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.131:7000031): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.132:7000032): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.133:7000033): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.134:7000034): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.135:7000035): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.136:7000036): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.137:7000037): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.138:7000038): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.139:7000039): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.140:7000040): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.141:7000041): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.142:7000042): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.143:7000043): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.144:7000044): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.145:7000045): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.146:7000046): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.147:7000047): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.148:7000048): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507005.149:7000049): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507014.150:7000050): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"sudo\" exe=\"/usr/bin/sudo\" key=\"process_creation\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "0a9b421f5a02__missing_input__missing_privesc_inner": {
+   "slot": 1797507900,
+   "slot_end": 1797508020,
+   "events": [
+    "type=SYSCALL msg=audit(1797507905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.103:7000003): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.105:7000005): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.106:7000006): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.107:7000007): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.108:7000008): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.109:7000009): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.110:7000010): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.111:7000011): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.112:7000012): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.113:7000013): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.114:7000014): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.115:7000015): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.116:7000016): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.117:7000017): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.118:7000018): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.119:7000019): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.120:7000020): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.121:7000021): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.122:7000022): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.123:7000023): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.124:7000024): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.125:7000025): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.126:7000026): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.127:7000027): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.128:7000028): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.129:7000029): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.130:7000030): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.131:7000031): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.132:7000032): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.133:7000033): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.134:7000034): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.135:7000035): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.136:7000036): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.137:7000037): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.138:7000038): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.139:7000039): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.140:7000040): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.141:7000041): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.142:7000042): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.143:7000043): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.144:7000044): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.145:7000045): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.146:7000046): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.147:7000047): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.148:7000048): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.149:7000049): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797507905.150:7000050): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"spray\" exe=\"/tmp/spray\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "122ea2de522d__positive__etc_profile": {
+   "slot": 1797508800,
+   "slot_end": 1797508920,
+   "events": [
+    "type=PATH msg=audit(1797508805.101:7000001): item=0 name=\"/etc/profile\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "122ea2de522d__near_miss__near_miss_path": {
+   "slot": 1797509700,
+   "slot_end": 1797509820,
+   "events": [
+    "type=PATH msg=audit(1797509705.101:7000001): item=0 name=\"/tmp/profile\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "122ea2de522d__missing_input__missing_name": {
+   "slot": 1797510600,
+   "slot_end": 1797510720,
+   "events": [
+    "type=PATH msg=audit(1797510605.101:7000001): item=0 inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "13dbb972a1b3__positive__shell_low_uid": {
+   "slot": 1797511500,
+   "slot_end": 1797511620,
+   "events": [
+    "type=SYSCALL msg=audit(1797511505.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=48 uid=48 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"test\" UID=apache AUID=apache ARCH=x86_64 SYSCALL=execve AUID=\"apache\" UID=\"apache\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "13dbb972a1b3__near_miss__near_miss_user_uid": {
+   "slot": 1797512400,
+   "slot_end": 1797512520,
+   "events": [
+    "type=SYSCALL msg=audit(1797512405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1000 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"test\" UID=reza AUID=reza ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"reza\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "13dbb972a1b3__missing_input__missing_tty": {
+   "slot": 1797513300,
+   "slot_end": 1797513420,
+   "events": [
+    "type=SYSCALL msg=audit(1797513305.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=48 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "13dbb972a1b3__positive__audit_user_list_branch_uid1000": {
+   "slot": 1797514200,
+   "slot_end": 1797514320,
+   "events": [
+    "type=SYSCALL msg=audit(1797514205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1000 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"test\" UID=daemon AUID=daemon ARCH=x86_64 SYSCALL=execve AUID=\"daemon\" UID=\"daemon\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "148031327b41__positive__grep_password": {
+   "slot": 1797515100,
+   "slot_end": 1797515220,
+   "events": [
+    "type=EXECVE msg=audit(1797515105.101:7000001): argc=4 a0=\"grep\" a1=\"-r\" a2=\"password\" a3=\"/etc\""
+   ],
+   "hec_events": []
+  },
+  "148031327b41__near_miss__near_miss_user": {
+   "slot": 1797516000,
+   "slot_end": 1797516120,
+   "events": [
+    "type=EXECVE msg=audit(1797516005.101:7000001): argc=4 a0=\"grep\" a1=\"-r\" a2=\"username\" a3=\"/etc\""
+   ],
+   "hec_events": []
+  },
+  "148031327b41__missing_input__missing_argc": {
+   "slot": 1797516900,
+   "slot_end": 1797517020,
+   "events": [
+    "type=EXECVE msg=audit(1797516905.101:7000001): a0=\"grep\" a1=\"-r\" a2=\"password\" a3=\"/etc\""
+   ],
+   "hec_events": []
+  },
+  "16848f37ec2e__positive__cron_path": {
+   "slot": 1797517800,
+   "slot_end": 1797517920,
+   "events": [
+    "type=PATH msg=audit(1797517805.101:7000001): item=0 name=\"/etc/crontab\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "16848f37ec2e__near_miss__near_miss_path": {
+   "slot": 1797518700,
+   "slot_end": 1797518820,
+   "events": [
+    "type=PATH msg=audit(1797518705.101:7000001): item=0 name=\"/tmp/cron.txt\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "16848f37ec2e__missing_input__missing_name": {
+   "slot": 1797519600,
+   "slot_end": 1797519720,
+   "events": [
+    "type=PATH msg=audit(1797519605.101:7000001): item=0 inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "1a5212ea4fd7__positive__sudoers_path": {
+   "slot": 1797520500,
+   "slot_end": 1797520620,
+   "events": [
+    "type=PATH msg=audit(1797520505.101:7000001): item=0 name=\"/etc/sudoers.d/test\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "1a5212ea4fd7__near_miss__near_miss_path": {
+   "slot": 1797521400,
+   "slot_end": 1797521520,
+   "events": [
+    "type=PATH msg=audit(1797521405.101:7000001): item=0 name=\"/tmp/sudoers\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "1a5212ea4fd7__missing_input__missing_name": {
+   "slot": 1797522300,
+   "slot_end": 1797522420,
+   "events": [
+    "type=PATH msg=audit(1797522305.101:7000001): item=0 inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "201aab11582a__positive__doas_create": {
+   "slot": 1797523200,
+   "slot_end": 1797523320,
+   "events": [
+    "type=CWD msg=audit(1797523205.101:7000001): cwd=\"/tmp\"",
+    "type=PATH msg=audit(1797523205.101:7000001): item=0 name=\"/etc/doas.conf\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "201aab11582a__near_miss__near_miss_path": {
+   "slot": 1797524100,
+   "slot_end": 1797524220,
+   "events": [
+    "type=CWD msg=audit(1797524105.101:7000001): cwd=\"/tmp\"",
+    "type=PATH msg=audit(1797524105.101:7000001): item=0 name=\"/etc/other.conf\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "201aab11582a__missing_input__missing_nametype": {
+   "slot": 1797525000,
+   "slot_end": 1797525120,
+   "events": [
+    "type=PATH msg=audit(1797525005.101:7000001): item=0 name=\"/etc/doas.conf\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "2289feea7ba2__positive__modprobe": {
+   "slot": 1797525900,
+   "slot_end": 1797526020,
+   "events": [
+    "type=SYSCALL msg=audit(1797525905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"modprobe\" exe=\"/usr/sbin/modprobe\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "2289feea7ba2__near_miss__near_miss": {
+   "slot": 1797526800,
+   "slot_end": 1797526920,
+   "events": [
+    "type=SYSCALL msg=audit(1797526805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"insmod\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "2289feea7ba2__missing_input__missing_comm": {
+   "slot": 1797527700,
+   "slot_end": 1797527820,
+   "events": [
+    "type=SYSCALL msg=audit(1797527705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "22cff635b9d6__positive__stop_firewalld": {
+   "slot": 1797528600,
+   "slot_end": 1797528720,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797528605.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=firewalld"
+   ],
+   "hec_events": []
+  },
+  "22cff635b9d6__positive__stop_ufw": {
+   "slot": 1797529500,
+   "slot_end": 1797529620,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797529505.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=ufw"
+   ],
+   "hec_events": []
+  },
+  "22cff635b9d6__near_miss__near_miss_unit": {
+   "slot": 1797530400,
+   "slot_end": 1797530520,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797530405.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=sshd"
+   ],
+   "hec_events": []
+  },
+  "22cff635b9d6__missing_input__missing_unit": {
+   "slot": 1797531300,
+   "slot_end": 1797531420,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797531305.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success"
+   ],
+   "hec_events": []
+  },
+  "29df7fdce943__positive__lower_syscall_memfd": {
+   "slot": 1797532200,
+   "slot_end": 1797532320,
+   "events": [
+    "type=SYSCALL msg=audit(1797532205.101:7000001): arch=c000003e syscall=memfd_create success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/usr/bin/bash\" key=\"test\" SYSCALL=memfd_create ARCH=x86_64 SYSCALL=memfd_create AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "29df7fdce943__positive__uppercase_syscall_memfd": {
+   "slot": 1797533100,
+   "slot_end": 1797533220,
+   "events": [
+    "type=SYSCALL msg=audit(1797533105.101:7000001): arch=c000003e syscall=319 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"payload\" exe=\"/tmp/payload\" key=\"test\" SYSCALL=memfd_create ARCH=x86_64 SYSCALL=memfd_create AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "29df7fdce943__near_miss__near_miss_success_no": {
+   "slot": 1797534000,
+   "slot_end": 1797534120,
+   "events": [
+    "type=SYSCALL msg=audit(1797534005.101:7000001): arch=c000003e syscall=memfd_create success=no exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/usr/bin/bash\" key=\"test\" SYSCALL=memfd_create ARCH=x86_64 SYSCALL=memfd_create AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "29df7fdce943__missing_input__missing_syscall": {
+   "slot": 1797534900,
+   "slot_end": 1797535020,
+   "events": [
+    "type=SYSCALL msg=audit(1797534905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/usr/bin/bash\" key=\"test\" ARCH=x86_64 AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "2d15b4f3ff92__positive__find_db": {
+   "slot": 1797535800,
+   "slot_end": 1797535920,
+   "events": [
+    "type=EXECVE msg=audit(1797535805.101:7000001): argc=4 a0=\"find\" a1=\"/var\" a2=\"-name\" a3=\"data.db\""
+   ],
+   "hec_events": []
+  },
+  "2d15b4f3ff92__near_miss__near_miss_ext": {
+   "slot": 1797536700,
+   "slot_end": 1797536820,
+   "events": [
+    "type=EXECVE msg=audit(1797536705.101:7000001): argc=4 a0=\"find\" a1=\"/var\" a2=\"-name\" a3=\"notes.txt\""
+   ],
+   "hec_events": []
+  },
+  "2d15b4f3ff92__missing_input__missing_argc": {
+   "slot": 1797537600,
+   "slot_end": 1797537720,
+   "events": [
+    "type=EXECVE msg=audit(1797537605.101:7000001): a0=\"find\" a1=\"/var\" a2=\"-name\" a3=\"data.db\""
+   ],
+   "hec_events": []
+  },
+  "2f9a6b5d493d__positive__useradd": {
+   "slot": 1797538500,
+   "slot_end": 1797538620,
+   "events": [
+    "type=PROCTITLE msg=audit(1797538505.101:7000001): proctitle=75736572616464202d6d20626f62"
+   ],
+   "hec_events": []
+  },
+  "2f9a6b5d493d__positive__adduser": {
+   "slot": 1797539400,
+   "slot_end": 1797539520,
+   "events": [
+    "type=PROCTITLE msg=audit(1797539405.101:7000001): proctitle=6164647573657220626f62"
+   ],
+   "hec_events": []
+  },
+  "2f9a6b5d493d__near_miss__near_miss_userdel": {
+   "slot": 1797540300,
+   "slot_end": 1797540420,
+   "events": [
+    "type=PROCTITLE msg=audit(1797540305.101:7000001): proctitle=7573657264656c20626f62"
+   ],
+   "hec_events": []
+  },
+  "2f9a6b5d493d__missing_input__missing_proctitle": {
+   "slot": 1797541200,
+   "slot_end": 1797541320,
+   "events": [
+    "type=SYSCALL msg=audit(1797541205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"useradd\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "323a6fe906f8__positive__comm_split": {
+   "slot": 1797542100,
+   "slot_end": 1797542220,
+   "events": [
+    "type=SYSCALL msg=audit(1797542105.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"split\" exe=\"/usr/bin/split\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "323a6fe906f8__positive__exe_split": {
+   "slot": 1797543000,
+   "slot_end": 1797543120,
+   "events": [
+    "type=SYSCALL msg=audit(1797543005.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"other\" exe=\"/usr/bin/split\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "323a6fe906f8__near_miss__near_miss": {
+   "slot": 1797543900,
+   "slot_end": 1797544020,
+   "events": [
+    "type=SYSCALL msg=audit(1797543905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"other\" exe=\"/usr/bin/other\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "323a6fe906f8__missing_input__missing_comm_exe": {
+   "slot": 1797544800,
+   "slot_end": 1797544920,
+   "events": [
+    "type=SYSCALL msg=audit(1797544805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "356e0996f09a__positive__dd_zero": {
+   "slot": 1797545700,
+   "slot_end": 1797545820,
+   "events": [
+    "type=PROCTITLE msg=audit(1797545705.101:7000001): proctitle=64642069663d2f6465762f7a65726f206f663d2f746d702f6469736b2e696d67"
+   ],
+   "hec_events": []
+  },
+  "356e0996f09a__near_miss__near_miss_urandom": {
+   "slot": 1797546600,
+   "slot_end": 1797546720,
+   "events": [
+    "type=PROCTITLE msg=audit(1797546605.101:7000001): proctitle=64642069663d2f6465762f7572616e646f6d206f663d2f746d702f6469736b2e696d67"
+   ],
+   "hec_events": []
+  },
+  "356e0996f09a__missing_input__missing_proctitle": {
+   "slot": 1797547500,
+   "slot_end": 1797547620,
+   "events": [
+    "type=SYSCALL msg=audit(1797547505.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "35adfe29c90d__positive__base64_decode": {
+   "slot": 1797548400,
+   "slot_end": 1797548520,
+   "events": [
+    "type=EXECVE msg=audit(1797548405.101:7000001): argc=3 a0=\"base64\" a1=\"-d\" a2=\"/tmp/input.b64\""
+   ],
+   "hec_events": []
+  },
+  "35adfe29c90d__near_miss__near_miss_no_decode": {
+   "slot": 1797549300,
+   "slot_end": 1797549420,
+   "events": [
+    "type=EXECVE msg=audit(1797549305.101:7000001): argc=2 a0=\"base64\" a1=\"/tmp/file\""
+   ],
+   "hec_events": []
+  },
+  "35adfe29c90d__missing_input__missing_argc": {
+   "slot": 1797550200,
+   "slot_end": 1797550320,
+   "events": [
+    "type=EXECVE msg=audit(1797550205.101:7000001): a0=\"base64\" a1=\"-d\" a2=\"/tmp/input.b64\""
+   ],
+   "hec_events": []
+  },
+  "433ba270645d__positive__osquery_stop": {
+   "slot": 1797551100,
+   "slot_end": 1797551220,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797551105.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=osqueryd"
+   ],
+   "hec_events": []
+  },
+  "433ba270645d__near_miss__near_miss": {
+   "slot": 1797552000,
+   "slot_end": 1797552120,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797552005.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=sshd"
+   ],
+   "hec_events": []
+  },
+  "433ba270645d__missing_input__missing_unit": {
+   "slot": 1797552900,
+   "slot_end": 1797553020,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797552905.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success"
+   ],
+   "hec_events": []
+  },
+  "43699d7c1c12__positive__two_crashes_two_restarts": {
+   "slot": 1797553800,
+   "slot_end": 1797553920,
+   "events": [
+    "type=ANOM_ABEND msg=audit(1797553805.101:7000001): pid=500 auid=1000 uid=0 ses=9 sig=11 comm=\"app\" exe=\"/usr/bin/app\" res=1",
+    "type=SYSCALL msg=audit(1797553806.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=501 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"app\" exe=\"/usr/bin/app\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=ANOM_ABEND msg=audit(1797553807.103:7000003): pid=502 auid=1000 uid=0 ses=9 sig=11 comm=\"app\" exe=\"/usr/bin/app\" res=1",
+    "type=SYSCALL msg=audit(1797553808.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=503 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"app\" exe=\"/usr/bin/app\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "43699d7c1c12__boundary__boundary_one_crash": {
+   "slot": 1797554700,
+   "slot_end": 1797554820,
+   "events": [
+    "type=ANOM_ABEND msg=audit(1797554705.101:7000001): pid=500 auid=1000 uid=0 ses=9 sig=11 comm=\"app\" exe=\"/usr/bin/app\" res=1",
+    "type=SYSCALL msg=audit(1797554706.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"app\" exe=\"/usr/bin/app\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "43699d7c1c12__missing_input__missing_sig": {
+   "slot": 1797555600,
+   "slot_end": 1797555720,
+   "events": [
+    "type=ANOM_ABEND msg=audit(1797555605.101:7000001): pid=500 auid=1000 uid=0 ses=9 comm=\"app\" exe=\"/usr/bin/app\" res=1",
+    "type=SYSCALL msg=audit(1797555606.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"app\" exe=\"/usr/bin/app\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=ANOM_ABEND msg=audit(1797555607.103:7000003): pid=502 auid=1000 uid=0 ses=9 comm=\"app\" exe=\"/usr/bin/app\" res=1",
+    "type=SYSCALL msg=audit(1797555608.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"app\" exe=\"/usr/bin/app\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "43699d7c1c12__near_miss__near_miss_signal_not_in_set": {
+   "slot": 1797556500,
+   "slot_end": 1797556620,
+   "events": [
+    "type=ANOM_ABEND msg=audit(1797556505.101:7000001): pid=500 auid=1000 uid=0 ses=9 sig=15 comm=\"app\" exe=\"/usr/bin/app\" res=1",
+    "type=SYSCALL msg=audit(1797556506.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=501 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"app\" exe=\"/usr/bin/app\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=ANOM_ABEND msg=audit(1797556507.103:7000003): pid=502 auid=1000 uid=0 ses=9 sig=15 comm=\"app\" exe=\"/usr/bin/app\" res=1",
+    "type=SYSCALL msg=audit(1797556508.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=503 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"app\" exe=\"/usr/bin/app\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "471a633efe6f__positive__swapoff_a": {
+   "slot": 1797557400,
+   "slot_end": 1797557520,
+   "events": [
+    "type=PROCTITLE msg=audit(1797557405.101:7000001): proctitle=737761706f6666202d61"
+   ],
+   "hec_events": []
+  },
+  "471a633efe6f__near_miss__near_miss_no_a": {
+   "slot": 1797558300,
+   "slot_end": 1797558420,
+   "events": [
+    "type=PROCTITLE msg=audit(1797558305.101:7000001): proctitle=737761706f6666202f7377617066696c65"
+   ],
+   "hec_events": []
+  },
+  "471a633efe6f__missing_input__missing_proctitle": {
+   "slot": 1797559200,
+   "slot_end": 1797559320,
+   "events": [
+    "type=SYSCALL msg=audit(1797559205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "4e021ae45ced__positive__chown_root": {
+   "slot": 1797560100,
+   "slot_end": 1797560220,
+   "events": [
+    "type=PROCTITLE msg=audit(1797560105.101:7000001): proctitle=63686f776e20726f6f74202f746d702f66696c65"
+   ],
+   "hec_events": []
+  },
+  "4e021ae45ced__near_miss__near_miss_other_owner": {
+   "slot": 1797561000,
+   "slot_end": 1797561120,
+   "events": [
+    "type=PROCTITLE msg=audit(1797561005.101:7000001): proctitle=63686f776e20626f62202f746d702f66696c65"
+   ],
+   "hec_events": []
+  },
+  "4e021ae45ced__missing_input__missing_proctitle": {
+   "slot": 1797561900,
+   "slot_end": 1797562020,
+   "events": [
+    "type=SYSCALL msg=audit(1797561905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "5214474377b7__positive__audit_conf_write": {
+   "slot": 1797562800,
+   "slot_end": 1797562920,
+   "events": [
+    "type=CWD msg=audit(1797562805.101:7000001): cwd=\"/etc/audit\"",
+    "type=PATH msg=audit(1797562805.101:7000001): item=0 name=\"audit.rules\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0",
+    "type=SYSCALL msg=audit(1797562805.101:7000001): arch=c000003e syscall=82 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"vi\" exe=\"/usr/bin/vi\" key=\"test\" SYSCALL=rename ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "5214474377b7__near_miss__near_miss_other_path": {
+   "slot": 1797563700,
+   "slot_end": 1797563820,
+   "events": [
+    "type=CWD msg=audit(1797563705.101:7000001): cwd=\"/tmp\"",
+    "type=PATH msg=audit(1797563705.101:7000001): item=0 name=\"notes.txt\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0",
+    "type=SYSCALL msg=audit(1797563705.101:7000001): arch=c000003e syscall=82 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"vi\" exe=\"/usr/bin/vi\" key=\"test\" SYSCALL=rename ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "5214474377b7__missing_input__missing_syscall": {
+   "slot": 1797564600,
+   "slot_end": 1797564720,
+   "events": [
+    "type=CWD msg=audit(1797564605.101:7000001): cwd=\"/etc/audit\"",
+    "type=PATH msg=audit(1797564605.101:7000001): item=0 name=\"audit.rules\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "5214474377b7__positive__libaudit_conf_write": {
+   "slot": 1797565500,
+   "slot_end": 1797565620,
+   "events": [
+    "type=CWD msg=audit(1797565505.101:7000001): cwd=\"/etc\"",
+    "type=PATH msg=audit(1797565505.101:7000001): item=0 name=\"/etc/libaudit.conf\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0",
+    "type=SYSCALL msg=audit(1797565505.101:7000001): arch=c000003e syscall=82 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"vi\" exe=\"/usr/bin/vi\" key=\"test\" SYSCALL=rename ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "5c6bf1be9faa__positive__doas_syscall": {
+   "slot": 1797566400,
+   "slot_end": 1797566520,
+   "events": [
+    "type=SYSCALL msg=audit(1797566405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"doas\" exe=\"/usr/bin/doas\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "5c6bf1be9faa__near_miss__near_miss": {
+   "slot": 1797567300,
+   "slot_end": 1797567420,
+   "events": [
+    "type=SYSCALL msg=audit(1797567305.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"sudo\" exe=\"/usr/bin/sudo\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "5c6bf1be9faa__missing_input__missing_comm": {
+   "slot": 1797568200,
+   "slot_end": 1797568320,
+   "events": [
+    "type=SYSCALL msg=audit(1797568205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "5e98d51dbdb8__positive__sysrq_trigger": {
+   "slot": 1797569100,
+   "slot_end": 1797569220,
+   "events": [
+    "type=PATH msg=audit(1797569105.101:7000001): item=0 name=\"/proc/sysrq-trigger\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "5e98d51dbdb8__near_miss__near_miss_path": {
+   "slot": 1797570000,
+   "slot_end": 1797570120,
+   "events": [
+    "type=PATH msg=audit(1797570005.101:7000001): item=0 name=\"/tmp/sysrq-trigger\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "5e98d51dbdb8__missing_input__missing_name": {
+   "slot": 1797570900,
+   "slot_end": 1797571020,
+   "events": [
+    "type=PATH msg=audit(1797570905.101:7000001): item=0 inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "5fa42824189f__positive__shred_u": {
+   "slot": 1797571800,
+   "slot_end": 1797571920,
+   "events": [
+    "type=PROCTITLE msg=audit(1797571805.101:7000001): proctitle=7368726564202d75202f746d702f736563726574"
+   ],
+   "hec_events": []
+  },
+  "5fa42824189f__near_miss__near_miss_no_flag": {
+   "slot": 1797572700,
+   "slot_end": 1797572820,
+   "events": [
+    "type=PROCTITLE msg=audit(1797572705.101:7000001): proctitle=7368726564202f746d702f736563726574"
+   ],
+   "hec_events": []
+  },
+  "5fa42824189f__missing_input__missing_proctitle": {
+   "slot": 1797573600,
+   "slot_end": 1797573720,
+   "events": [
+    "type=SYSCALL msg=audit(1797573605.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "6b1c20cf12a0__positive__find_vmdk": {
+   "slot": 1797574500,
+   "slot_end": 1797574620,
+   "events": [
+    "type=EXECVE msg=audit(1797574505.101:7000001): argc=4 a0=\"find\" a1=\"/vm\" a2=\"-name\" a3=\"disk.vmdk\""
+   ],
+   "hec_events": []
+  },
+  "6b1c20cf12a0__near_miss__near_miss_ext": {
+   "slot": 1797575400,
+   "slot_end": 1797575520,
+   "events": [
+    "type=EXECVE msg=audit(1797575405.101:7000001): argc=4 a0=\"find\" a1=\"/vm\" a2=\"-name\" a3=\"disk.txt\""
+   ],
+   "hec_events": []
+  },
+  "6b1c20cf12a0__missing_input__missing_argc": {
+   "slot": 1797576300,
+   "slot_end": 1797576420,
+   "events": [
+    "type=EXECVE msg=audit(1797576305.101:7000001): a0=\"find\" a1=\"/vm\" a2=\"-name\" a3=\"disk.vmdk\""
+   ],
+   "hec_events": []
+  },
+  "6bbcb2ec498b__positive__sudo": {
+   "slot": 1797577200,
+   "slot_end": 1797577320,
+   "events": [
+    "type=PROCTITLE msg=audit(1797577205.101:7000001): proctitle=7375646f202d69"
+   ],
+   "hec_events": []
+  },
+  "6bbcb2ec498b__positive__su": {
+   "slot": 1797578100,
+   "slot_end": 1797578220,
+   "events": [
+    "type=PROCTITLE msg=audit(1797578105.101:7000001): proctitle=7375202d20726f6f74"
+   ],
+   "hec_events": []
+  },
+  "6bbcb2ec498b__near_miss__near_miss_echo": {
+   "slot": 1797579000,
+   "slot_end": 1797579120,
+   "events": [
+    "type=PROCTITLE msg=audit(1797579005.101:7000001): proctitle=6563686f2068656c6c6f"
+   ],
+   "hec_events": []
+  },
+  "6bbcb2ec498b__missing_input__missing_proctitle": {
+   "slot": 1797579900,
+   "slot_end": 1797580020,
+   "events": [
+    "type=SYSCALL msg=audit(1797579905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "6c92f61b1dd4__positive__chmod_u_plus_s": {
+   "slot": 1797580800,
+   "slot_end": 1797580920,
+   "events": [
+    "type=PROCTITLE msg=audit(1797580805.101:7000001): proctitle=63686d6f6420752b73202f746d702f78"
+   ],
+   "hec_events": []
+  },
+  "6c92f61b1dd4__positive__chmod_4777": {
+   "slot": 1797581700,
+   "slot_end": 1797581820,
+   "events": [
+    "type=PROCTITLE msg=audit(1797581705.101:7000001): proctitle=63686d6f642034373737202f746d702f78"
+   ],
+   "hec_events": []
+  },
+  "6c92f61b1dd4__near_miss__near_miss": {
+   "slot": 1797582600,
+   "slot_end": 1797582720,
+   "events": [
+    "type=PROCTITLE msg=audit(1797582605.101:7000001): proctitle=63686d6f6420363434202f746d702f78"
+   ],
+   "hec_events": []
+  },
+  "6c92f61b1dd4__missing_input__missing_proctitle": {
+   "slot": 1797583500,
+   "slot_end": 1797583620,
+   "events": [
+    "type=SYSCALL msg=audit(1797583505.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "6d26901c82fe__positive__comm_at": {
+   "slot": 1797584400,
+   "slot_end": 1797584520,
+   "events": [
+    "type=SYSCALL msg=audit(1797584405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"at\" exe=\"/usr/bin/at\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "6d26901c82fe__positive__exe_at_uid_not_daemon": {
+   "slot": 1797585300,
+   "slot_end": 1797585420,
+   "events": [
+    "type=SYSCALL msg=audit(1797585305.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"runner\" exe=\"/usr/bin/at\" key=\"test\" UID=splunk ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "6d26901c82fe__near_miss__near_miss_exe_daemon": {
+   "slot": 1797586200,
+   "slot_end": 1797586320,
+   "events": [
+    "type=SYSCALL msg=audit(1797586205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=daemon gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"runner\" exe=\"/usr/bin/at\" key=\"test\" UID=daemon ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"daemon\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "6d26901c82fe__missing_input__missing_comm_exe": {
+   "slot": 1797587100,
+   "slot_end": 1797587220,
+   "events": [
+    "type=SYSCALL msg=audit(1797587105.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "75a7cf800d37__positive__suspicious_exec_no_auth": {
+   "slot": 1797588000,
+   "slot_end": 1797588120,
+   "events": [
+    "type=SYSCALL msg=audit(1797588005.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=0 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" uid_name=splunk ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "75a7cf800d37__near_miss__near_miss_successful_auth": {
+   "slot": 1797588900,
+   "slot_end": 1797589020,
+   "events": [
+    "type=SYSCALL msg=audit(1797588905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=0 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=USER_AUTH msg=audit(1797588905.101:7000001): pid=100 auid=1000 uid=0 ses=9 acct=\"bob\" exe=\"/usr/bin/su\" hostname=? addr=? terminal=pts0 res=success"
+   ],
+   "hec_events": []
+  },
+  "75a7cf800d37__near_miss__near_miss_uid0": {
+   "slot": 1797589800,
+   "slot_end": 1797589920,
+   "events": [
+    "type=SYSCALL msg=audit(1797589805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=0 gid=1001 euid=0 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" uid_name=root ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "75a7cf800d37__missing_input__missing_euid": {
+   "slot": 1797590700,
+   "slot_end": 1797590820,
+   "events": [
+    "type=SYSCALL msg=audit(1797590705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "76a171cd04b3__positive__bpf_prog_load": {
+   "slot": 1797591600,
+   "slot_end": 1797591720,
+   "events": [
+    "type=SYSCALL msg=audit(1797591605.101:7000001): arch=c000003e syscall=321 success=yes exit=0 a0=5 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"loader\" exe=\"/tmp/loader\" key=\"test\" SYSCALL=bpf ARCH=x86_64 SYSCALL=bpf AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "76a171cd04b3__near_miss__near_miss_exe": {
+   "slot": 1797592500,
+   "slot_end": 1797592620,
+   "events": [
+    "type=SYSCALL msg=audit(1797592505.101:7000001): arch=c000003e syscall=321 success=yes exit=0 a0=5 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"loader\" exe=\"/usr/bin/loader\" key=\"test\" SYSCALL=bpf ARCH=x86_64 SYSCALL=bpf AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "76a171cd04b3__missing_input__missing_SYSCALL": {
+   "slot": 1797593400,
+   "slot_end": 1797593520,
+   "events": [
+    "type=SYSCALL msg=audit(1797593405.101:7000001): arch=c000003e syscall=321 success=yes exit=0 a0=5 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"loader\" exe=\"/tmp/loader\" key=\"test\" ARCH=x86_64 AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "78a244d3021f__positive__three_signals": {
+   "slot": 1797594300,
+   "slot_end": 1797594420,
+   "events": [
+    "type=SYSCALL msg=audit(1797594305.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"a\" exe=\"/usr/bin/true\" key=\"af_alg\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797594306.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"b\" exe=\"/usr/bin/true\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797594307.103:7000003): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"sudo\" exe=\"/usr/bin/sudo\" key=\"process_creation\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "78a244d3021f__near_miss__near_miss_two_signals": {
+   "slot": 1797595200,
+   "slot_end": 1797595320,
+   "events": [
+    "type=SYSCALL msg=audit(1797595205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"a\" exe=\"/usr/bin/true\" key=\"af_alg\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797595206.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"b\" exe=\"/usr/bin/true\" key=\"splice_user\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "78a244d3021f__missing_input__missing_key_exe": {
+   "slot": 1797596100,
+   "slot_end": 1797596220,
+   "events": [
+    "type=SYSCALL msg=audit(1797596105.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "7af65cf037a3__positive__sock_raw_eafnosupport": {
+   "slot": 1797597000,
+   "slot_end": 1797597120,
+   "events": [
+    "type=SYSCALL msg=audit(1797597005.101:7000001): arch=c000003e syscall=59 success=no exit=-97 a0=0 a1=3 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"payload\" exe=\"/tmp/payload\" key=\"sock_raw_eafnosupport\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "7af65cf037a3__near_miss__near_miss_exe_path": {
+   "slot": 1797597900,
+   "slot_end": 1797598020,
+   "events": [
+    "type=SYSCALL msg=audit(1797597905.101:7000001): arch=c000003e syscall=59 success=no exit=-97 a0=0 a1=3 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"payload\" exe=\"/usr/bin/payload\" key=\"sock_raw_eafnosupport\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "7af65cf037a3__missing_input__missing_key": {
+   "slot": 1797598800,
+   "slot_end": 1797598920,
+   "events": [
+    "type=SYSCALL msg=audit(1797598805.101:7000001): arch=c000003e syscall=59 success=no exit=-97 a0=0 a1=3 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"payload\" exe=\"/tmp/payload\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "7d874d923e9f__positive__insmod": {
+   "slot": 1797599700,
+   "slot_end": 1797599820,
+   "events": [
+    "type=SYSCALL msg=audit(1797599705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"insmod\" exe=\"/usr/sbin/insmod\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "7d874d923e9f__near_miss__near_miss": {
+   "slot": 1797600600,
+   "slot_end": 1797600720,
+   "events": [
+    "type=SYSCALL msg=audit(1797600605.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"modprobe\" exe=\"/usr/sbin/modprobe\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "7d874d923e9f__missing_input__missing_comm": {
+   "slot": 1797601500,
+   "slot_end": 1797601620,
+   "events": [
+    "type=SYSCALL msg=audit(1797601505.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "7fe8d8dbb77e__positive__chattr_minus_i": {
+   "slot": 1797602400,
+   "slot_end": 1797602520,
+   "events": [
+    "type=PROCTITLE msg=audit(1797602405.101:7000001): proctitle=636861747472202d69202f746d702f66696c65"
+   ],
+   "hec_events": []
+  },
+  "7fe8d8dbb77e__near_miss__near_miss_plus_i": {
+   "slot": 1797603300,
+   "slot_end": 1797603420,
+   "events": [
+    "type=PROCTITLE msg=audit(1797603305.101:7000001): proctitle=636861747472202b69202f746d702f66696c65"
+   ],
+   "hec_events": []
+  },
+  "7fe8d8dbb77e__missing_input__missing_proctitle": {
+   "slot": 1797604200,
+   "slot_end": 1797604320,
+   "events": [
+    "type=SYSCALL msg=audit(1797604205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "80daf3d77631__positive__nopasswd_proctitle": {
+   "slot": 1797605100,
+   "slot_end": 1797605220,
+   "events": [
+    "type=PROCTITLE msg=audit(1797605105.101:7000001): proctitle=6563686f20626f62204e4f5041535357443a414c4c203e3e202f6574632f7375646f657273"
+   ],
+   "hec_events": []
+  },
+  "80daf3d77631__near_miss__near_miss": {
+   "slot": 1797606000,
+   "slot_end": 1797606120,
+   "events": [
+    "type=PROCTITLE msg=audit(1797606005.101:7000001): proctitle=6563686f20626f6220414c4c203e3e202f6574632f7375646f657273"
+   ],
+   "hec_events": []
+  },
+  "80daf3d77631__missing_input__missing_proctitle": {
+   "slot": 1797606900,
+   "slot_end": 1797607020,
+   "events": [
+    "type=SYSCALL msg=audit(1797606905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "86a696064cdb__positive__xclip_output": {
+   "slot": 1797607800,
+   "slot_end": 1797607920,
+   "events": [
+    "type=EXECVE msg=audit(1797607805.101:7000001): argc=4 a0=\"xclip\" a1=\"-o\" a2=\"-selection\" a3=\"clipboard\""
+   ],
+   "hec_events": []
+  },
+  "86a696064cdb__near_miss__near_miss_no_read_flag": {
+   "slot": 1797608700,
+   "slot_end": 1797608820,
+   "events": [
+    "type=EXECVE msg=audit(1797608705.101:7000001): argc=2 a0=\"xclip\" a1=\"/tmp/file\""
+   ],
+   "hec_events": []
+  },
+  "86a696064cdb__missing_input__missing_argc": {
+   "slot": 1797609600,
+   "slot_end": 1797609720,
+   "events": [
+    "type=EXECVE msg=audit(1797609605.101:7000001): a0=\"xclip\" a1=\"-o\""
+   ],
+   "hec_events": []
+  },
+  "8835bc77b118__positive__pam_write": {
+   "slot": 1797610500,
+   "slot_end": 1797610620,
+   "events": [
+    "type=CWD msg=audit(1797610505.101:7000001): cwd=\"/etc/pam.d\"",
+    "type=PATH msg=audit(1797610505.101:7000001): item=0 name=\"/etc/pam.d/sshd\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0",
+    "type=SYSCALL msg=audit(1797610505.101:7000001): arch=c000003e syscall=82 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"vi\" exe=\"/usr/bin/vi\" key=\"test\" SYSCALL=rename ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "8835bc77b118__near_miss__near_miss_excluded_opasswd": {
+   "slot": 1797611400,
+   "slot_end": 1797611520,
+   "events": [
+    "type=CWD msg=audit(1797611405.101:7000001): cwd=\"/etc/security\"",
+    "type=PATH msg=audit(1797611405.101:7000001): item=0 name=\"/etc/security/opasswd\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0",
+    "type=SYSCALL msg=audit(1797611405.101:7000001): arch=c000003e syscall=82 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"vi\" exe=\"/usr/bin/vi\" key=\"test\" SYSCALL=rename ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "8835bc77b118__missing_input__missing_syscall": {
+   "slot": 1797612300,
+   "slot_end": 1797612420,
+   "events": [
+    "type=PATH msg=audit(1797612305.101:7000001): item=0 name=\"/etc/pam.d/sshd\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "894b7ba35d66__positive__split_b": {
+   "slot": 1797613200,
+   "slot_end": 1797613320,
+   "events": [
+    "type=EXECVE msg=audit(1797613205.101:7000001): argc=4 a0=\"split\" a1=\"-b\" a2=\"1M\" a3=\"/tmp/big\""
+   ],
+   "hec_events": []
+  },
+  "894b7ba35d66__near_miss__near_miss_no_b": {
+   "slot": 1797614100,
+   "slot_end": 1797614220,
+   "events": [
+    "type=EXECVE msg=audit(1797614105.101:7000001): argc=2 a0=\"split\" a1=\"/tmp/big\""
+   ],
+   "hec_events": []
+  },
+  "894b7ba35d66__missing_input__missing_argc": {
+   "slot": 1797615000,
+   "slot_end": 1797615120,
+   "events": [
+    "type=EXECVE msg=audit(1797615005.101:7000001): a0=\"split\" a1=\"-b\" a2=\"1M\""
+   ],
+   "hec_events": []
+  },
+  "91e6d0d3ef47__positive__rm_rf_no_preserve": {
+   "slot": 1797615900,
+   "slot_end": 1797616020,
+   "events": [
+    "type=PROCTITLE msg=audit(1797615905.101:7000001): proctitle=726d202d7266202f202d2d6e6f2d70726573657276652d726f6f74"
+   ],
+   "hec_events": []
+  },
+  "91e6d0d3ef47__near_miss__near_miss_no_flag": {
+   "slot": 1797616800,
+   "slot_end": 1797616920,
+   "events": [
+    "type=PROCTITLE msg=audit(1797616805.101:7000001): proctitle=726d202d7266202f746d702f78"
+   ],
+   "hec_events": []
+  },
+  "91e6d0d3ef47__missing_input__missing_proctitle": {
+   "slot": 1797617700,
+   "slot_end": 1797617820,
+   "events": [
+    "type=SYSCALL msg=audit(1797617705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "92a9f8c0f1f2__positive__rmmod": {
+   "slot": 1797618600,
+   "slot_end": 1797618720,
+   "events": [
+    "type=SYSCALL msg=audit(1797618605.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"rmmod\" exe=\"/usr/sbin/rmmod\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "92a9f8c0f1f2__near_miss__near_miss": {
+   "slot": 1797619500,
+   "slot_end": 1797619620,
+   "events": [
+    "type=SYSCALL msg=audit(1797619505.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"lsmod\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "92a9f8c0f1f2__missing_input__missing_comm": {
+   "slot": 1797620400,
+   "slot_end": 1797620520,
+   "events": [
+    "type=SYSCALL msg=audit(1797620405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "9403ec6e1812__positive__touch_hidden": {
+   "slot": 1797621300,
+   "slot_end": 1797621420,
+   "events": [
+    "type=EXECVE msg=audit(1797621305.101:7000001): argc=2 a0=\"touch\" a1=\".hidden\""
+   ],
+   "hec_events": []
+  },
+  "9403ec6e1812__near_miss__near_miss_visible": {
+   "slot": 1797622200,
+   "slot_end": 1797622320,
+   "events": [
+    "type=EXECVE msg=audit(1797622205.101:7000001): argc=2 a0=\"touch\" a1=\"visible.txt\""
+   ],
+   "hec_events": []
+  },
+  "9403ec6e1812__missing_input__missing_argc": {
+   "slot": 1797623100,
+   "slot_end": 1797623220,
+   "events": [
+    "type=EXECVE msg=audit(1797623105.101:7000001): a0=\"touch\" a1=\".hidden\""
+   ],
+   "hec_events": []
+  },
+  "963787394eeb__positive__bash_c_from_webroot": {
+   "slot": 1797624000,
+   "slot_end": 1797624120,
+   "events": [
+    "type=SYSCALL msg=audit(1797624005.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1999 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"process_creation\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=EXECVE msg=audit(1797624005.101:7000001): argc=3 a0=\"/bin/bash\" a1=\"-c\" a2=\"id\"",
+    "type=CWD msg=audit(1797624005.101:7000001): cwd=\"/var/www/html\""
+   ],
+   "hec_events": []
+  },
+  "963787394eeb__near_miss__near_miss_cwd_tmp": {
+   "slot": 1797624900,
+   "slot_end": 1797625020,
+   "events": [
+    "type=SYSCALL msg=audit(1797624905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"process_creation\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=EXECVE msg=audit(1797624905.101:7000001): argc=3 a0=\"/bin/bash\" a1=\"-c\" a2=\"id\"",
+    "type=CWD msg=audit(1797624905.101:7000001): cwd=\"/tmp\""
+   ],
+   "hec_events": []
+  },
+  "963787394eeb__missing_input__missing_shell_c_option": {
+   "slot": 1797625800,
+   "slot_end": 1797625920,
+   "events": [
+    "type=SYSCALL msg=audit(1797625805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"process_creation\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=EXECVE msg=audit(1797625805.101:7000001): argc=2 a0=\"/bin/bash\" a1=\"script.sh\"",
+    "type=CWD msg=audit(1797625805.101:7000001): cwd=\"/var/www/html\""
+   ],
+   "hec_events": []
+  },
+  "963787394eeb__near_miss__near_miss_nessus_exception": {
+   "slot": 1797626700,
+   "slot_end": 1797626820,
+   "events": [
+    "type=SYSCALL msg=audit(1797626705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"sh\" exe=\"/bin/sh\" key=\"process_creation\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=EXECVE msg=audit(1797626705.101:7000001): argc=3 a0=\"/bin/sh\" a1=\"-c\" a2=\"id\"",
+    "type=CWD msg=audit(1797626705.101:7000001): cwd=\"/opt/nessus_agent/var/nessus\""
+   ],
+   "hec_events": []
+  },
+  "991cd20fc3c1__positive__add_user": {
+   "slot": 1797627600,
+   "slot_end": 1797627720,
+   "events": [
+    "type=ADD_USER msg=audit(1797627605.101:7000001): pid=4321 uid=0 auid=1000 ses=9 msg='op=add-user id=1002 exe=\"/usr/sbin/useradd\" hostname=? addr=? terminal=? res=success'"
+   ],
+   "hec_events": []
+  },
+  "991cd20fc3c1__near_miss__near_miss_type": {
+   "slot": 1797628500,
+   "slot_end": 1797628620,
+   "events": [
+    "type=USER_MGMT msg=audit(1797628505.101:7000001): pid=4321 uid=0 auid=1000 ses=9 op=add-user id=1002 exe=\"/usr/sbin/useradd\" res=success"
+   ],
+   "hec_events": []
+  },
+  "991cd20fc3c1__missing_input__missing_type": {
+   "slot": 1797629400,
+   "slot_end": 1797629520,
+   "events": [
+    "msg=audit(1797629405.101:7000001): pid=4321 uid=0 exe=\"/usr/sbin/useradd\" res=success"
+   ],
+   "hec_events": []
+  },
+  "9b468f504e1d__positive__unshare_flags": {
+   "slot": 1797630300,
+   "slot_end": 1797630420,
+   "events": [
+    "type=SYSCALL msg=audit(1797630305.101:7000001): arch=c000003e syscall=272 success=yes exit=0 a0=10000000 a1=0 a2=0 a3=0 items=0 ppid=4000 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"unshare\" exe=\"/usr/bin/unshare\" key=\"test\" SYSCALL=unshare ARCH=x86_64 SYSCALL=unshare AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": [
+    {
+     "time": 1797630309,
+     "host": "ixeqa-fixture",
+     "sourcetype": "sysmon:linux",
+     "event": "EventID=1 User=root Image=\"/bin/bash\" CommandLine=\"bash -c id\" ProcessId=1234 ParentProcessId=4000"
+    }
+   ]
+  },
+  "9b468f504e1d__near_miss__near_miss_uid0": {
+   "slot": 1797631200,
+   "slot_end": 1797631320,
+   "events": [
+    "type=SYSCALL msg=audit(1797631205.101:7000001): arch=c000003e syscall=272 success=yes exit=0 a0=10000000 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=0 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"unshare\" exe=\"/usr/bin/unshare\" key=\"test\" SYSCALL=unshare ARCH=x86_64 SYSCALL=unshare AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "9b468f504e1d__missing_input__missing_a0": {
+   "slot": 1797632100,
+   "slot_end": 1797632220,
+   "events": [
+    "type=SYSCALL msg=audit(1797632105.101:7000001): arch=c000003e syscall=272 success=yes exit=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"unshare\" exe=\"/usr/bin/unshare\" key=\"test\" SYSCALL=unshare ARCH=x86_64 SYSCALL=unshare AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "a0bdc52e7bc0__positive__ld_preload_cmd": {
+   "slot": 1797633000,
+   "slot_end": 1797633120,
+   "events": [
+    "type=EXECVE msg=audit(1797633005.101:7000001): argc=3 a0=\"env\" a1=\"LD_PRELOAD=/tmp/hook.so\" a2=\"/bin/ls\""
+   ],
+   "hec_events": []
+  },
+  "a0bdc52e7bc0__near_miss__near_miss_no_preload": {
+   "slot": 1797633900,
+   "slot_end": 1797634020,
+   "events": [
+    "type=EXECVE msg=audit(1797633905.101:7000001): argc=3 a0=\"env\" a1=\"FOO=bar\" a2=\"/bin/ls\""
+   ],
+   "hec_events": []
+  },
+  "a0bdc52e7bc0__missing_input__missing_argc": {
+   "slot": 1797634800,
+   "slot_end": 1797634920,
+   "events": [
+    "type=EXECVE msg=audit(1797634805.101:7000001): a0=\"env\" a1=\"LD_PRELOAD=/tmp/hook.so\" a2=\"/bin/ls\""
+   ],
+   "hec_events": []
+  },
+  "a470b95a0f06__positive__comm_whoami": {
+   "slot": 1797635700,
+   "slot_end": 1797635820,
+   "events": [
+    "type=SYSCALL msg=audit(1797635705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"whoami\" exe=\"/usr/bin/whoami\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "a470b95a0f06__positive__exe_whoami": {
+   "slot": 1797636600,
+   "slot_end": 1797636720,
+   "events": [
+    "type=SYSCALL msg=audit(1797636605.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"other\" exe=\"/usr/bin/whoami\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "a470b95a0f06__near_miss__near_miss": {
+   "slot": 1797637500,
+   "slot_end": 1797637620,
+   "events": [
+    "type=SYSCALL msg=audit(1797637505.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"ls\" exe=\"/usr/bin/ls\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "a470b95a0f06__missing_input__missing_comm_exe": {
+   "slot": 1797638400,
+   "slot_end": 1797638520,
+   "events": [
+    "type=SYSCALL msg=audit(1797638405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "aae1b6ca5b83__positive__find_kdbx": {
+   "slot": 1797639300,
+   "slot_end": 1797639420,
+   "events": [
+    "type=EXECVE msg=audit(1797639305.101:7000001): argc=4 a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"vault.kdbx\""
+   ],
+   "hec_events": []
+  },
+  "aae1b6ca5b83__near_miss__near_miss_ext": {
+   "slot": 1797640200,
+   "slot_end": 1797640320,
+   "events": [
+    "type=EXECVE msg=audit(1797640205.101:7000001): argc=4 a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"notes.txt\""
+   ],
+   "hec_events": []
+  },
+  "aae1b6ca5b83__missing_input__missing_argc": {
+   "slot": 1797641100,
+   "slot_end": 1797641220,
+   "events": [
+    "type=EXECVE msg=audit(1797641105.101:7000001): a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"vault.kdbx\""
+   ],
+   "hec_events": []
+  },
+  "b4b06892822f__positive__php_r": {
+   "slot": 1797642000,
+   "slot_end": 1797642120,
+   "events": [
+    "type=EXECVE msg=audit(1797642005.101:7000001): argc=3 a0=\"/usr/bin/php\" a1=\"-r\" a2=\"system('id');\""
+   ],
+   "hec_events": []
+  },
+  "b4b06892822f__near_miss__near_miss_script": {
+   "slot": 1797642900,
+   "slot_end": 1797643020,
+   "events": [
+    "type=EXECVE msg=audit(1797642905.101:7000001): argc=2 a0=\"/usr/bin/php\" a1=\"script.php\""
+   ],
+   "hec_events": []
+  },
+  "b4b06892822f__missing_input__missing_a0": {
+   "slot": 1797643800,
+   "slot_end": 1797643920,
+   "events": [
+    "type=EXECVE msg=audit(1797643805.101:7000001): a1=\"-r\" a2=\"x\""
+   ],
+   "hec_events": []
+  },
+  "b50b6088d682__positive__systemctl_start": {
+   "slot": 1797644700,
+   "slot_end": 1797644820,
+   "events": [
+    "type=PROCTITLE msg=audit(1797644705.101:7000001): proctitle=73797374656d63746c207374617274206e67696e78"
+   ],
+   "hec_events": []
+  },
+  "b50b6088d682__positive__service_enable": {
+   "slot": 1797645600,
+   "slot_end": 1797645720,
+   "events": [
+    "type=PROCTITLE msg=audit(1797645605.101:7000001): proctitle=73657276696365206e67696e7820656e61626c65"
+   ],
+   "hec_events": []
+  },
+  "b50b6088d682__near_miss__near_miss_status": {
+   "slot": 1797646500,
+   "slot_end": 1797646620,
+   "events": [
+    "type=PROCTITLE msg=audit(1797646505.101:7000001): proctitle=73797374656d63746c20737461747573206e67696e78"
+   ],
+   "hec_events": []
+  },
+  "b50b6088d682__missing_input__missing_proctitle": {
+   "slot": 1797647400,
+   "slot_end": 1797647520,
+   "events": [
+    "type=SYSCALL msg=audit(1797647405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "b82ddb7f67d6__positive__gemini_yolo": {
+   "slot": 1797648300,
+   "slot_end": 1797648420,
+   "events": [
+    "type=PROCTITLE msg=audit(1797648305.101:7000001): proctitle=67656d696e69202d2d796f6c6f20706c65617365"
+   ],
+   "hec_events": []
+  },
+  "b82ddb7f67d6__positive__gemini_y_short": {
+   "slot": 1797649200,
+   "slot_end": 1797649320,
+   "events": [
+    "type=PROCTITLE msg=audit(1797649205.101:7000001): proctitle=67656d696e69202d792072756e"
+   ],
+   "hec_events": []
+  },
+  "b82ddb7f67d6__positive__claude_skip_permissions": {
+   "slot": 1797650100,
+   "slot_end": 1797650220,
+   "events": [
+    "type=PROCTITLE msg=audit(1797650105.101:7000001): proctitle=636c61756465202d2d64616e6765726f75736c792d736b69702d7065726d697373696f6e73"
+   ],
+   "hec_events": []
+  },
+  "b82ddb7f67d6__near_miss__near_miss_no_flag": {
+   "slot": 1797651000,
+   "slot_end": 1797651120,
+   "events": [
+    "type=PROCTITLE msg=audit(1797651005.101:7000001): proctitle=67656d696e6920636861742068656c6c6f"
+   ],
+   "hec_events": []
+  },
+  "b82ddb7f67d6__missing_input__missing_proctitle": {
+   "slot": 1797651900,
+   "slot_end": 1797652020,
+   "events": [
+    "type=SYSCALL msg=audit(1797651905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"gemini\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "ba2d02d94ed2__positive__setcap_cap_setuid": {
+   "slot": 1797652800,
+   "slot_end": 1797652920,
+   "events": [
+    "type=EXECVE msg=audit(1797652805.101:7000001): argc=3 a0=\"setcap\" a1=\"cap_setuid+ep\" a2=\"/tmp/bin\""
+   ],
+   "hec_events": []
+  },
+  "ba2d02d94ed2__near_miss__near_miss_unlisted_cap": {
+   "slot": 1797653700,
+   "slot_end": 1797653820,
+   "events": [
+    "type=EXECVE msg=audit(1797653705.101:7000001): argc=3 a0=\"setcap\" a1=\"cap_net_admin+ep\" a2=\"/tmp/bin\""
+   ],
+   "hec_events": []
+  },
+  "ba2d02d94ed2__missing_input__missing_argc": {
+   "slot": 1797654600,
+   "slot_end": 1797654720,
+   "events": [
+    "type=EXECVE msg=audit(1797654605.101:7000001): a0=\"setcap\" a1=\"cap_setuid+ep\" a2=\"/tmp/bin\""
+   ],
+   "hec_events": []
+  },
+  "bb00d6e97b6b__positive__sshd_config": {
+   "slot": 1797655500,
+   "slot_end": 1797655620,
+   "events": [
+    "type=PATH msg=audit(1797655505.101:7000001): item=0 name=\"/etc/ssh/ssh_config\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "bb00d6e97b6b__near_miss__near_miss_path": {
+   "slot": 1797656400,
+   "slot_end": 1797656520,
+   "events": [
+    "type=PATH msg=audit(1797656405.101:7000001): item=0 name=\"/tmp/ssh_config\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "bb00d6e97b6b__missing_input__missing_name": {
+   "slot": 1797657300,
+   "slot_end": 1797657420,
+   "events": [
+    "type=PATH msg=audit(1797657305.101:7000001): item=0 inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "c2da614fc66e__positive__chmod_777": {
+   "slot": 1797658200,
+   "slot_end": 1797658320,
+   "events": [
+    "type=PROCTITLE msg=audit(1797658205.101:7000001): proctitle=63686d6f6420373737202f746d702f736372697074"
+   ],
+   "hec_events": []
+  },
+  "c2da614fc66e__positive__chmod_plus_x": {
+   "slot": 1797659100,
+   "slot_end": 1797659220,
+   "events": [
+    "type=PROCTITLE msg=audit(1797659105.101:7000001): proctitle=63686d6f64202b78202f746d702f736372697074"
+   ],
+   "hec_events": []
+  },
+  "c2da614fc66e__near_miss__near_miss_644": {
+   "slot": 1797660000,
+   "slot_end": 1797660120,
+   "events": [
+    "type=PROCTITLE msg=audit(1797660005.101:7000001): proctitle=63686d6f6420363434202f746d702f736372697074"
+   ],
+   "hec_events": []
+  },
+  "c2da614fc66e__missing_input__missing_proctitle": {
+   "slot": 1797660900,
+   "slot_end": 1797661020,
+   "events": [
+    "type=SYSCALL msg=audit(1797660905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "c2f40d3ff78a__positive__four_commands": {
+   "slot": 1797661800,
+   "slot_end": 1797661920,
+   "events": [
+    "type=SYSCALL msg=audit(1797661805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"arp\" exe=\"/usr/sbin/arp\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797661806.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"ifconfig\" exe=\"/usr/sbin/ifconfig\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797661807.103:7000003): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"ip\" exe=\"/usr/sbin/ip\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797661808.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"netstat\" exe=\"/usr/sbin/netstat\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "c2f40d3ff78a__boundary__boundary_three_commands": {
+   "slot": 1797662700,
+   "slot_end": 1797662820,
+   "events": [
+    "type=SYSCALL msg=audit(1797662705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"arp\" exe=\"/usr/sbin/arp\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797662706.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"ifconfig\" exe=\"/usr/sbin/ifconfig\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797662707.103:7000003): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"ip\" exe=\"/usr/sbin/ip\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "c2f40d3ff78a__missing_input__missing_comm": {
+   "slot": 1797663600,
+   "slot_end": 1797663720,
+   "events": [
+    "type=SYSCALL msg=audit(1797663605.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797663606.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797663607.103:7000003): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797663608.104:7000004): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "c8b3567fd965__positive__cat_shadow": {
+   "slot": 1797664500,
+   "slot_end": 1797664620,
+   "events": [
+    "type=PROCTITLE msg=audit(1797664505.101:7000001): proctitle=636174202f6574632f736861646f77"
+   ],
+   "hec_events": []
+  },
+  "c8b3567fd965__near_miss__near_miss_hosts": {
+   "slot": 1797665400,
+   "slot_end": 1797665520,
+   "events": [
+    "type=PROCTITLE msg=audit(1797665405.101:7000001): proctitle=636174202f6574632f686f737473"
+   ],
+   "hec_events": []
+  },
+  "c8b3567fd965__missing_input__missing_proctitle": {
+   "slot": 1797666300,
+   "slot_end": 1797666420,
+   "events": [
+    "type=SYSCALL msg=audit(1797666305.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "d0beec693f4c__positive__ptrace_attach": {
+   "slot": 1797667200,
+   "slot_end": 1797667320,
+   "events": [
+    "type=SYSCALL msg=audit(1797667205.101:7000001): arch=c000003e syscall=101 success=yes exit=0 a0=10 a1=2a a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"gdb\" exe=\"/usr/bin/gdb\" key=\"ptrace\" SYSCALL=ptrace ARCH=x86_64 SYSCALL=ptrace AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "d0beec693f4c__near_miss__near_miss_request": {
+   "slot": 1797668100,
+   "slot_end": 1797668220,
+   "events": [
+    "type=SYSCALL msg=audit(1797668105.101:7000001): arch=c000003e syscall=101 success=yes exit=0 a0=1 a1=2a a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"gdb\" exe=\"/usr/bin/gdb\" key=\"ptrace\" SYSCALL=ptrace ARCH=x86_64 SYSCALL=ptrace AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "d0beec693f4c__missing_input__missing_uppercase_syscall": {
+   "slot": 1797669000,
+   "slot_end": 1797669120,
+   "events": [
+    "type=SYSCALL msg=audit(1797669005.101:7000001): arch=c000003e syscall=101 success=yes exit=0 a0=10 a1=2a a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"gdb\" exe=\"/usr/bin/gdb\" key=\"ptrace\" ARCH=x86_64 AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "d17b3175cb9e__positive__nginx_spawns_bash": {
+   "slot": 1797669900,
+   "slot_end": 1797670020,
+   "events": [
+    "type=SYSCALL msg=audit(1797669905.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=3000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"nginx\" exe=\"/usr/sbin/nginx\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797669906.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=3000 pid=3001 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "d17b3175cb9e__near_miss__near_miss_unrelated_pid": {
+   "slot": 1797670800,
+   "slot_end": 1797670920,
+   "events": [
+    "type=SYSCALL msg=audit(1797670805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=3000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"nginx\" exe=\"/usr/sbin/nginx\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797670806.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=4000 pid=3001 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"bash\" exe=\"/bin/bash\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "d17b3175cb9e__missing_input__missing_shell_event": {
+   "slot": 1797671700,
+   "slot_end": 1797671820,
+   "events": [
+    "type=SYSCALL msg=audit(1797671705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=3000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"nginx\" exe=\"/usr/sbin/nginx\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "d2eca5184e81__positive__stop_service": {
+   "slot": 1797672600,
+   "slot_end": 1797672720,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797672605.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=sshd"
+   ],
+   "hec_events": []
+  },
+  "d2eca5184e81__near_miss__near_miss_start": {
+   "slot": 1797673500,
+   "slot_end": 1797673620,
+   "events": [
+    "type=SERVICE_START msg=audit(1797673505.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=sshd"
+   ],
+   "hec_events": []
+  },
+  "d2eca5184e81__missing_input__missing_type": {
+   "slot": 1797674400,
+   "slot_end": 1797674520,
+   "events": [
+    "msg=audit(1797674405.101:7000001): pid=1 unit=sshd res=success"
+   ],
+   "hec_events": []
+  },
+  "d7738180628e__positive__find_id_rsa": {
+   "slot": 1797675300,
+   "slot_end": 1797675420,
+   "events": [
+    "type=EXECVE msg=audit(1797675305.101:7000001): argc=4 a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"id_rsa\""
+   ],
+   "hec_events": []
+  },
+  "d7738180628e__near_miss__near_miss_notes": {
+   "slot": 1797676200,
+   "slot_end": 1797676320,
+   "events": [
+    "type=EXECVE msg=audit(1797676205.101:7000001): argc=4 a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"notes.txt\""
+   ],
+   "hec_events": []
+  },
+  "d7738180628e__missing_input__missing_argc": {
+   "slot": 1797677100,
+   "slot_end": 1797677220,
+   "events": [
+    "type=EXECVE msg=audit(1797677105.101:7000001): a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"id_rsa\""
+   ],
+   "hec_events": []
+  },
+  "d99f67d65e34__positive__modprobe_r": {
+   "slot": 1797678000,
+   "slot_end": 1797678120,
+   "events": [
+    "type=EXECVE msg=audit(1797678005.101:7000001): argc=3 a0=\"modprobe\" a1=\"-r\" a2=\"wireguard\""
+   ],
+   "hec_events": []
+  },
+  "d99f67d65e34__near_miss__near_miss_no_r": {
+   "slot": 1797678900,
+   "slot_end": 1797679020,
+   "events": [
+    "type=EXECVE msg=audit(1797678905.101:7000001): argc=2 a0=\"modprobe\" a1=\"wireguard\""
+   ],
+   "hec_events": []
+  },
+  "d99f67d65e34__missing_input__missing_argc": {
+   "slot": 1797679800,
+   "slot_end": 1797679920,
+   "events": [
+    "type=EXECVE msg=audit(1797679805.101:7000001): a0=\"modprobe\" a1=\"-r\" a2=\"wireguard\""
+   ],
+   "hec_events": []
+  },
+  "dad7fb201886__positive__sysmon_stop": {
+   "slot": 1797680700,
+   "slot_end": 1797680820,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797680705.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=sysmon"
+   ],
+   "hec_events": []
+  },
+  "dad7fb201886__near_miss__near_miss": {
+   "slot": 1797681600,
+   "slot_end": 1797681720,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797681605.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=sshd"
+   ],
+   "hec_events": []
+  },
+  "dad7fb201886__missing_input__missing_unit": {
+   "slot": 1797682500,
+   "slot_end": 1797682620,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797682505.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success"
+   ],
+   "hec_events": []
+  },
+  "daf1de255ee8__positive__lsmod": {
+   "slot": 1797683400,
+   "slot_end": 1797683520,
+   "events": [
+    "type=SYSCALL msg=audit(1797683405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"lsmod\" exe=\"/usr/sbin/lsmod\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "daf1de255ee8__near_miss__near_miss": {
+   "slot": 1797684300,
+   "slot_end": 1797684420,
+   "events": [
+    "type=SYSCALL msg=audit(1797684305.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"rmmod\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "daf1de255ee8__missing_input__missing_comm": {
+   "slot": 1797685200,
+   "slot_end": 1797685320,
+   "events": [
+    "type=SYSCALL msg=audit(1797685205.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "de93c5429c1a__positive__find_jpg": {
+   "slot": 1797686100,
+   "slot_end": 1797686220,
+   "events": [
+    "type=EXECVE msg=audit(1797686105.101:7000001): argc=4 a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"photo.jpg\""
+   ],
+   "hec_events": []
+  },
+  "de93c5429c1a__near_miss__near_miss_txt": {
+   "slot": 1797687000,
+   "slot_end": 1797687120,
+   "events": [
+    "type=EXECVE msg=audit(1797687005.101:7000001): argc=4 a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"notes.txt\""
+   ],
+   "hec_events": []
+  },
+  "de93c5429c1a__missing_input__missing_argc": {
+   "slot": 1797687900,
+   "slot_end": 1797688020,
+   "events": [
+    "type=EXECVE msg=audit(1797687905.101:7000001): a0=\"find\" a1=\"/home\" a2=\"-name\" a3=\"photo.jpg\""
+   ],
+   "hec_events": []
+  },
+  "df3d639b4d74__positive__type_DAEMON_START": {
+   "slot": 1797688800,
+   "slot_end": 1797688920,
+   "events": [
+    "type=DAEMON_START msg=audit(1797688805.101:7000001): op=start res=success auid=1000 pid=60899"
+   ],
+   "hec_events": []
+  },
+  "df3d639b4d74__near_miss__near_miss_other_daemon_type": {
+   "slot": 1797689700,
+   "slot_end": 1797689820,
+   "events": [
+    "type=DAEMON_CONFIG msg=audit(1797689705.101:7000001): op=reconfigure res=success auid=1000 pid=60899"
+   ],
+   "hec_events": []
+  },
+  "df3d639b4d74__missing_input__missing_type": {
+   "slot": 1797690600,
+   "slot_end": 1797690720,
+   "events": [
+    "msg=audit(1797690605.101:7000001): op=start res=success"
+   ],
+   "hec_events": []
+  },
+  "e1c10a5ec4c6__positive__ten_recon_commands": {
+   "slot": 1797691500,
+   "slot_end": 1797691620,
+   "events": [
+    "type=EXECVE msg=audit(1797691505.101:7000001): argc=2 a0=\"/usr/bin/df\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691506.102:7000002): argc=2 a0=\"/usr/bin/ps\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691507.103:7000003): argc=2 a0=\"/usr/bin/who\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691508.104:7000004): argc=2 a0=\"/usr/bin/whoami\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691509.105:7000005): argc=2 a0=\"/usr/bin/id\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691510.106:7000006): argc=2 a0=\"/usr/bin/uname\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691511.107:7000007): argc=2 a0=\"/usr/bin/hostname\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691512.108:7000008): argc=2 a0=\"/usr/bin/ip\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691513.109:7000009): argc=2 a0=\"/usr/bin/ss\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797691514.110:7000010): argc=2 a0=\"/usr/bin/uptime\" a1=\"--x\""
+   ],
+   "hec_events": []
+  },
+  "e1c10a5ec4c6__boundary__boundary_nine_commands": {
+   "slot": 1797692400,
+   "slot_end": 1797692520,
+   "events": [
+    "type=EXECVE msg=audit(1797692405.101:7000001): argc=2 a0=\"/usr/bin/df\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692406.102:7000002): argc=2 a0=\"/usr/bin/ps\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692407.103:7000003): argc=2 a0=\"/usr/bin/who\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692408.104:7000004): argc=2 a0=\"/usr/bin/whoami\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692409.105:7000005): argc=2 a0=\"/usr/bin/id\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692410.106:7000006): argc=2 a0=\"/usr/bin/uname\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692411.107:7000007): argc=2 a0=\"/usr/bin/hostname\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692412.108:7000008): argc=2 a0=\"/usr/bin/ip\" a1=\"--x\"",
+    "type=EXECVE msg=audit(1797692413.109:7000009): argc=2 a0=\"/usr/bin/ss\" a1=\"--x\""
+   ],
+   "hec_events": []
+  },
+  "e1c10a5ec4c6__missing_input__missing_a0": {
+   "slot": 1797693300,
+   "slot_end": 1797693420,
+   "events": [
+    "type=EXECVE msg=audit(1797693305.101:7000001): argc=1",
+    "type=EXECVE msg=audit(1797693306.102:7000002): argc=1",
+    "type=EXECVE msg=audit(1797693307.103:7000003): argc=1",
+    "type=EXECVE msg=audit(1797693308.104:7000004): argc=1",
+    "type=EXECVE msg=audit(1797693309.105:7000005): argc=1",
+    "type=EXECVE msg=audit(1797693310.106:7000006): argc=1",
+    "type=EXECVE msg=audit(1797693311.107:7000007): argc=1",
+    "type=EXECVE msg=audit(1797693312.108:7000008): argc=1",
+    "type=EXECVE msg=audit(1797693313.109:7000009): argc=1",
+    "type=EXECVE msg=audit(1797693314.110:7000010): argc=1"
+   ],
+   "hec_events": []
+  },
+  "f14452be4a00__positive__crontab_rename": {
+   "slot": 1797694200,
+   "slot_end": 1797694320,
+   "events": [
+    "type=SYSCALL msg=audit(1797694205.101:7000001): arch=c000003e syscall=rename success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"crontab\" exe=\"/usr/bin/crontab\" key=\"test\" UID=splunk ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f14452be4a00__near_miss__near_miss_daemon_exception": {
+   "slot": 1797695100,
+   "slot_end": 1797695220,
+   "events": [
+    "type=SYSCALL msg=audit(1797695105.101:7000001): arch=c000003e syscall=rename success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"crontab\" exe=\"/usr/bin/crontab\" key=\"test\" UID=daemon ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"daemon\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f14452be4a00__near_miss__near_miss_success_no": {
+   "slot": 1797696000,
+   "slot_end": 1797696120,
+   "events": [
+    "type=SYSCALL msg=audit(1797696005.101:7000001): arch=c000003e syscall=rename success=no exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"crontab\" exe=\"/usr/bin/crontab\" key=\"test\" ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f14452be4a00__missing_input__missing_success": {
+   "slot": 1797696900,
+   "slot_end": 1797697020,
+   "events": [
+    "type=SYSCALL msg=audit(1797696905.101:7000001): arch=c000003e syscall=rename exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"crontab\" exe=\"/usr/bin/crontab\" key=\"test\" ARCH=x86_64 SYSCALL=rename AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f153dcf680ea__positive__exec_image_change": {
+   "slot": 1797697800,
+   "slot_end": 1797697920,
+   "events": [
+    "type=SYSCALL msg=audit(1797697805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"old\" exe=\"/usr/bin/old\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797697808.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"new\" exe=\"/usr/bin/new\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f153dcf680ea__near_miss__near_miss_different_ppid": {
+   "slot": 1797698700,
+   "slot_end": 1797698820,
+   "events": [
+    "type=SYSCALL msg=audit(1797698705.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"old\" exe=\"/usr/bin/old\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797698708.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1001 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"new\" exe=\"/usr/bin/new\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f153dcf680ea__boundary__boundary_too_slow": {
+   "slot": 1797699600,
+   "slot_end": 1797699720,
+   "events": [
+    "type=SYSCALL msg=audit(1797699605.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"old\" exe=\"/usr/bin/old\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797699666.102:7000002): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"new\" exe=\"/usr/bin/new\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f153dcf680ea__missing_input__missing_second_event": {
+   "slot": 1797700500,
+   "slot_end": 1797700620,
+   "events": [
+    "type=SYSCALL msg=audit(1797700505.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"old\" exe=\"/usr/bin/old\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f153dcf680ea__boundary__boundary_zero_seconds": {
+   "slot": 1797701400,
+   "slot_end": 1797701520,
+   "events": [
+    "type=SYSCALL msg=audit(1797701405.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"old\" exe=\"/usr/bin/old\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\"",
+    "type=SYSCALL msg=audit(1797701405.101:7000501): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1000 pid=1234 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"new\" exe=\"/usr/bin/new\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  },
+  "f4ae957c1297__positive__ld_so_preload": {
+   "slot": 1797702300,
+   "slot_end": 1797702420,
+   "events": [
+    "type=PATH msg=audit(1797702305.101:7000001): item=0 name=\"/etc/ld.so.preload\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "f4ae957c1297__near_miss__near_miss_path": {
+   "slot": 1797703200,
+   "slot_end": 1797703320,
+   "events": [
+    "type=PATH msg=audit(1797703205.101:7000001): item=0 name=\"/tmp/ld.so.preload\" inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "f4ae957c1297__missing_input__missing_name": {
+   "slot": 1797704100,
+   "slot_end": 1797704220,
+   "events": [
+    "type=PATH msg=audit(1797704105.101:7000001): item=0 inode=100 dev=fd:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0"
+   ],
+   "hec_events": []
+  },
+  "f68cc1dc57e2__positive__stop_auditd": {
+   "slot": 1797705000,
+   "slot_end": 1797705120,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797705005.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=auditd"
+   ],
+   "hec_events": []
+  },
+  "f68cc1dc57e2__near_miss__near_miss_unit": {
+   "slot": 1797705900,
+   "slot_end": 1797706020,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797705905.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success unit=sshd"
+   ],
+   "hec_events": []
+  },
+  "f68cc1dc57e2__missing_input__missing_unit": {
+   "slot": 1797706800,
+   "slot_end": 1797706920,
+   "events": [
+    "type=SERVICE_STOP msg=audit(1797706805.101:7000001): pid=1 uid=0 auid=4294967295 ses=4294967295 comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" res=success"
+   ],
+   "hec_events": []
+  },
+  "f81b83d74fb7__positive__remove_rule": {
+   "slot": 1797707700,
+   "slot_end": 1797707820,
+   "events": [
+    "type=CONFIG_CHANGE msg=audit(1797707705.101:7000001): auid=1000 ses=9 op=remove_rule key=\"audit-rule\" list=4 res=yes"
+   ],
+   "hec_events": []
+  },
+  "f81b83d74fb7__near_miss__near_miss_add_rule": {
+   "slot": 1797708600,
+   "slot_end": 1797708720,
+   "events": [
+    "type=CONFIG_CHANGE msg=audit(1797708605.101:7000001): auid=1000 ses=9 op=add_rule key=\"audit-rule\" list=4 res=yes"
+   ],
+   "hec_events": []
+  },
+  "f81b83d74fb7__missing_input__missing_res": {
+   "slot": 1797709500,
+   "slot_end": 1797709620,
+   "events": [
+    "type=CONFIG_CHANGE msg=audit(1797709505.101:7000001): auid=1000 ses=9 op=remove_rule key=\"audit-rule\" list=4"
+   ],
+   "hec_events": []
+  },
+  "f983e05fa7af__positive__type_DAEMON_ABORT": {
+   "slot": 1797710400,
+   "slot_end": 1797710520,
+   "events": [
+    "type=DAEMON_ABORT msg=audit(1797710405.101:7000001): op=abort res=failed uid=0 auid=1000 pid=60899"
+   ],
+   "hec_events": []
+  },
+  "f983e05fa7af__near_miss__near_miss_other_daemon_type": {
+   "slot": 1797711300,
+   "slot_end": 1797711420,
+   "events": [
+    "type=DAEMON_CONFIG msg=audit(1797711305.101:7000001): op=reconfigure res=success auid=1000 pid=60899"
+   ],
+   "hec_events": []
+  },
+  "f983e05fa7af__missing_input__missing_type": {
+   "slot": 1797712200,
+   "slot_end": 1797712320,
+   "events": [
+    "msg=audit(1797712205.101:7000001): op=start res=success"
+   ],
+   "hec_events": []
+  },
+  "fe0e10b31b73__positive__systemctl_restart": {
+   "slot": 1797713100,
+   "slot_end": 1797713220,
+   "events": [
+    "type=PROCTITLE msg=audit(1797713105.101:7000001): proctitle=73797374656d63746c2072657374617274206e67696e78"
+   ],
+   "hec_events": []
+  },
+  "fe0e10b31b73__positive__service_reload": {
+   "slot": 1797714000,
+   "slot_end": 1797714120,
+   "events": [
+    "type=PROCTITLE msg=audit(1797714005.101:7000001): proctitle=73657276696365206e67696e782072656c6f6164"
+   ],
+   "hec_events": []
+  },
+  "fe0e10b31b73__near_miss__near_miss_status": {
+   "slot": 1797714900,
+   "slot_end": 1797715020,
+   "events": [
+    "type=PROCTITLE msg=audit(1797714905.101:7000001): proctitle=73797374656d63746c20737461747573206e67696e78"
+   ],
+   "hec_events": []
+  },
+  "fe0e10b31b73__missing_input__missing_proctitle": {
+   "slot": 1797715800,
+   "slot_end": 1797715920,
+   "events": [
+    "type=SYSCALL msg=audit(1797715805.101:7000001): arch=c000003e syscall=59 success=yes exit=0 a0=0 a1=0 a2=0 a3=0 items=0 ppid=1 pid=2000 auid=1000 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=(none) ses=9 comm=\"true\" exe=\"/usr/bin/true\" key=\"test\" ARCH=x86_64 SYSCALL=execve AUID=\"reza\" UID=\"splunk\" EUID=\"splunk\" SUID=\"splunk\" FSUID=\"splunk\" EGID=\"splunk\" SGID=\"splunk\" FSGID=\"splunk\""
+   ],
+   "hec_events": []
+  }
+ }
+}

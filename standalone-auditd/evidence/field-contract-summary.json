@@ -1,0 +1,21 @@
+{
+  "model_fields": 130,
+  "model_fields_referenced_by_rules": 49,
+  "missing_required_columns_after_v2": [],
+  "resolved_missing_columns_v2": [
+    "msg",
+    "SYSCALL",
+    "UID",
+    "AUID",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+  ],
+  "raw_union_fields": 167,
+  "raw_unmodeled_fields": 76,
+  "raw_unmodeled_referenced_by_rules": [],
+  "parity_measured_fields": 47,
+  "parity_mismatches": []
+}

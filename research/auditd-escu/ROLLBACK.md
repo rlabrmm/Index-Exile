@@ -1,42 +1,68 @@
-# Rollback and lab restoration record
+# Rollback and recovery guide (2.0.1 / v4)
 
-## Package rollback (tested in isolated lab)
+No production deployment was performed. Rollback uses the journaled transaction created by the exact
+run being reversed; old blanket commands (`rm -rf`, wildcards, recursive chown/chmod, whole shared-config
+replacement, unconditional `auditctl -e 0`) are forbidden and have been removed.
 
-Tested with final archives in `pkgtest-final-20261228T191000Z` and independent `restore-final-20261228T193000Z`:
+## Plan first (read-only, existing run ID required)
 
-1. Disable/remove staged `TA_ixe_compat` and restore pre-change TA archive (baseline layout had TA
-   props/transforms/metadata without `app.conf`).
-2. Restore pre-change `DA-ESS-ContentUpdate/local/macros.conf` (baseline `[linux_auditd]` override).
-3. Restore pre-change `search/local/data/models/` (baseline `Linux_Auditd_Compat.json` 125 REST fields
-   = 121 declared + 4 built-ins, plus Study) and remove QA/test model.
-4. Restore `datamodels.conf` and `savedsearches.conf` baseline contents.
-5. Restore model ACL baseline (`read=[admin]`, `write=[admin]`), remove legacy temporary app and QA index
-   `ixeqa_audit`, reload models/apps/macros/saved searches.
-6. Verify `btool check` candidate error lines 0, baseline props/transforms hashes, baseline macro, model
-   fields 125, baseline model search 3851 over `[1798394630,1798394640)`, `auditctl` enabled 0/lost 0/
-   backlog 0, universal forwarder running, temp files removed.
+```sh
+python3 standalone-auditd/restore_lab.py --run-id <existing-run-id>
+```
 
-## Lab changes made and restoration status
+The plan validates the snapshot manifest against the target host/boot id and run ID, validates every
+backup hash and allowlisted path, checks expected post-change state and reports drift or unexpected
+unrelated targets; it performs **no** writes. Fresh restoration IDs and implicit "latest snapshot"
+selection are refused.
 
-- **Kernel auditing**: initially `enabled 0` (daemon pid 60899, 207 rules). Temporarily enabled with
-  `auditctl -e 1` only for bounded live/load windows and accompanied by `auditctl -e 0` in `finally`
-  blocks; no rules added/removed/flushed, no immutable changes. No audit rule deltas were proposed.
-  After a lab VM reboot, boot default auditing came up `enabled 1`; reset to `enabled 0` and verified.
-  Final verified: `enabled 0`, `lost 0`, `backlog 0`; rules count/hash unchanged from baseline.
-- **Model/TA/macro/package**: candidate v2 installed temporarily for live/load/package tests; baseline
-  restored from private pre-change snapshot at end of final package test and again by independent restore
-  run. QA model `Linux_Auditd_QA` and test index `ixeqa_audit` removed. Baseline model 125 fields,
-  admin-only ACL, TA hashes, macro, datamodels and savedsearches baseline hashes verified.
-- **Pre-existing unrelated lab test alert** (`[this is a test]` in `search/local/savedsearches.conf`,
-  webhook action every minute) generated severe alert-error flooding and host contention during early
-  attempts. It was temporarily disabled for stable measurement and its original baseline file was restored
-  during final baseline restoration (matching baseline hash). It was not created or used by this track.
-- **Forwarder**: restarted after VM reboot; recovery test stopped/restarted it within bounded stage;
-  final process running and caught up.
-- **Temporary files**: `/tmp/ixeqa_*`, `/tmp/ixe_*`, uploaded package/restore files, HEC test token, temp
-  fixture index/model and activity directories removed/cleaned.
+## Apply rollback (explicit lab opt-in only)
+
+```sh
+python3 standalone-auditd/restore_lab.py --run-id <existing-run-id> \
+  --apply --lab-opt-in --verify-live
+```
+
+`safe_lab.py` restores only exact run-owned resources:
+
+- files restored from validated backups via temp+fsync+rename with original mode/owner and verified
+  content hash; run-created files removed only if they still match expected post-state;
+- shared configs edited per owned stanza only (`[linux_auditd]`, `[Linux_Auditd_Compat]`); unrelated
+  stanzas and concurrent unrelated edits preserved; owned-stanza drift rejects restore;
+- created directories removed only when empty; temp paths cleaned exact; no recursive permission changes;
+- journaled REST objects (model ACL copy, created test user/index/HEC token) restored/deleted only when
+  created by the run;
+- repeat apply after `rolled_back` is idempotent and re-verifies; failure mid-restore leaves
+  `rollback_incomplete` and the same command resumes safely.
+
+`--verify-live` reloads Splunk knowledge read-only and checks effective `btool`, model fields/ACL,
+baseline search counts over `[1798394630,1798394640)`, sentinel hashes, forwarder/auditd processes and
+audit state against the journaled initial state; immutable mode is verified unchanged.
+
+## What was tested in the lab
+
+- Package lab rollback (`pkgtest-2.0.1-candidate3`): exact 2.0.1 archives installed, reinstall and
+  legacy migration tested, then journaled rollback restored baseline model 125 fields/ACL, TA file
+  hashes/no app.conf, owned macro/datamodel stanzas, watched savedsearches/Study sentinels content+perms,
+  deleted legacy app/created files, removed temp user and restored ACL; all 46 package checks and
+  restore-verification checks passed.
+- Candidate install session (`qual-install-2.0.1-r2`) used for live/load/fixtures: restored with
+  `--apply --lab-opt-in --verify-live`; all 29 live baseline checks passed.
+- Real interrupted recovery: `pkgtest-2.0.1-candidate2` failed mid-apply and mid-rollback (large write
+  transport limit); fixed large-payload transport then resumed rollback through journal validation;
+  baseline verified before clean candidate3 qualification.
+- Offline regression: wrong host/run, corrupt/missing backup, symlink/path escape, interrupted change,
+  failure mid-restore, repeat restore, unrelated sentinel preservation, concurrent unrelated edit,
+  owned drift rejection (see `RECOVERY.md` and `workspace/tests/test_v4_safe_recovery.py`).
+
+## Final lab state
+
+`standalone-auditd/reports/final-state-2.0.1.json`: baseline restored, audit `enabled 0`, `pid 673`,
+`lost 0`, `backlog 0`, 207 rules/rules hash unchanged, `loginuid_immutable 0 unlocked`, QA model/index/
+legacy app absent, forwarder/auditd running. **Restored disabled host is NOT OPERATIONAL for audit
+collection**; package READY is separate from host readiness. Run `PREFLIGHT.md` before production use.
 
 ## Failure handling
 
-All scripts restore `auditctl -e 0` in `finally` blocks even on exception. If package/gate failure occurs,
-restore the private snapshot as above and confirm baseline model search and audit state before re-testing.
+If a run/rollback crashes, keep the private journal untouched and rerun the plan then apply with the
+same explicit run ID. Never delete `private transaction storage/<run_id>` backups before a verified
+`rolled_back` state and successful `--verify-live`.

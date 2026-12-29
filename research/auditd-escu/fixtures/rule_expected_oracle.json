@@ -1,0 +1,2844 @@
+{
+ "cases": {
+  "030a84f165d5__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "030a84f165d5",
+   "scope": "direct_linux_auditd"
+  },
+  "030a84f165d5__near_miss__near_miss_ext": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "find *.txt",
+   "rule_id": "030a84f165d5",
+   "scope": "direct_linux_auditd"
+  },
+  "030a84f165d5__positive__find_pem": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "find /etc -name *.pem"
+   },
+   "rationale": "find *.pem",
+   "rule_id": "030a84f165d5",
+   "scope": "direct_linux_auditd"
+  },
+  "07a5abfeb325__missing_input__missing_type": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no type field",
+   "rule_id": "07a5abfeb325",
+   "scope": "direct_linux_auditd"
+  },
+  "07a5abfeb325__near_miss__near_miss_other_daemon_type": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "other DAEMON type",
+   "rule_id": "07a5abfeb325",
+   "scope": "direct_linux_auditd"
+  },
+  "07a5abfeb325__positive__type_DAEMON_END": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "op": "terminate",
+    "pid": "60899",
+    "res": "success",
+    "type": "DAEMON_END"
+   },
+   "rationale": "type=DAEMON_END",
+   "rule_id": "07a5abfeb325",
+   "scope": "direct_linux_auditd"
+  },
+  "0a9b421f5a02__boundary__boundary_49_spray": {
+   "branch_type": "boundary",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "49 splice events below threshold 50",
+   "rule_id": "0a9b421f5a02",
+   "scope": "direct_linux_auditd"
+  },
+  "0a9b421f5a02__missing_input__missing_privesc_inner": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "50 spray events but no correlated privesc event",
+   "rule_id": "0a9b421f5a02",
+   "scope": "direct_linux_auditd"
+  },
+  "0a9b421f5a02__positive__fifty_spray_plus_privesc": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "splice_count": "50",
+    "window_secs": "14.151"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "privesc_binary": "/usr/bin/sudo",
+    "ses": "9",
+    "splice_count": "50",
+    "user": "1001",
+    "window_secs": "14.151"
+   },
+   "rationale": "50 splice events in bin + privesc within 300s",
+   "rule_id": "0a9b421f5a02",
+   "scope": "direct_linux_auditd"
+  },
+  "122ea2de522d__missing_input__missing_name": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH missing name",
+   "rule_id": "122ea2de522d",
+   "scope": "direct_linux_auditd"
+  },
+  "122ea2de522d__near_miss__near_miss_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH /tmp/profile",
+   "rule_id": "122ea2de522d",
+   "scope": "direct_linux_auditd"
+  },
+  "122ea2de522d__positive__etc_profile": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "dest": "ixeqa-fixture",
+    "nametype": "NORMAL",
+    "reconstructed_path": "/etc/profile"
+   },
+   "rationale": "PATH /etc/profile",
+   "rule_id": "122ea2de522d",
+   "scope": "direct_linux_auditd"
+  },
+  "13dbb972a1b3__missing_input__missing_tty": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record missing tty",
+   "rule_id": "13dbb972a1b3",
+   "scope": "direct_linux_auditd"
+  },
+  "13dbb972a1b3__near_miss__near_miss_user_uid": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "uid=1000/reza not in non-user condition",
+   "rule_id": "13dbb972a1b3",
+   "scope": "direct_linux_auditd"
+  },
+  "13dbb972a1b3__positive__audit_user_list_branch_uid1000": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "euid": "1001",
+    "executable": "/bin/bash",
+    "shell": "bash",
+    "tty": "pts0",
+    "uid": "1000",
+    "user": "daemon"
+   },
+   "rationale": "uid=1000 but enriched UID=daemon matches non-user account list branch",
+   "rule_id": "13dbb972a1b3",
+   "scope": "direct_linux_auditd"
+  },
+  "13dbb972a1b3__positive__shell_low_uid": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "euid": "1001",
+    "executable": "/bin/bash",
+    "shell": "bash",
+    "tty": "pts0",
+    "uid": "48",
+    "user": "apache"
+   },
+   "rationale": "shell success with tty and uid in 1..999",
+   "rule_id": "13dbb972a1b3",
+   "scope": "direct_linux_auditd"
+  },
+  "148031327b41__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "148031327b41",
+   "scope": "direct_linux_auditd"
+  },
+  "148031327b41__near_miss__near_miss_user": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "grep username",
+   "rule_id": "148031327b41",
+   "scope": "direct_linux_auditd"
+  },
+  "148031327b41__positive__grep_password": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "grep -r password /etc"
+   },
+   "rationale": "grep password",
+   "rule_id": "148031327b41",
+   "scope": "direct_linux_auditd"
+  },
+  "16848f37ec2e__missing_input__missing_name": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH missing name",
+   "rule_id": "16848f37ec2e",
+   "scope": "direct_linux_auditd"
+  },
+  "16848f37ec2e__near_miss__near_miss_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH /tmp/cron.txt",
+   "rule_id": "16848f37ec2e",
+   "scope": "direct_linux_auditd"
+  },
+  "16848f37ec2e__positive__cron_path": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "dest": "ixeqa-fixture",
+    "nametype": "NORMAL",
+    "reconstructed_path": "/etc/crontab"
+   },
+   "rationale": "PATH /etc/crontab",
+   "rule_id": "16848f37ec2e",
+   "scope": "direct_linux_auditd"
+  },
+  "1a5212ea4fd7__missing_input__missing_name": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH missing name",
+   "rule_id": "1a5212ea4fd7",
+   "scope": "direct_linux_auditd"
+  },
+  "1a5212ea4fd7__near_miss__near_miss_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH /tmp/sudoers",
+   "rule_id": "1a5212ea4fd7",
+   "scope": "direct_linux_auditd"
+  },
+  "1a5212ea4fd7__positive__sudoers_path": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "dest": "ixeqa-fixture",
+    "nametype": "NORMAL",
+    "reconstructed_path": "/etc/sudoers.d/test"
+   },
+   "rationale": "PATH /etc/sudoers.d/test",
+   "rule_id": "1a5212ea4fd7",
+   "scope": "direct_linux_auditd"
+  },
+  "201aab11582a__missing_input__missing_nametype": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH missing nametype CREATE",
+   "rule_id": "201aab11582a",
+   "scope": "direct_linux_auditd"
+  },
+  "201aab11582a__near_miss__near_miss_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH CREATE other path",
+   "rule_id": "201aab11582a",
+   "scope": "direct_linux_auditd"
+  },
+  "201aab11582a__positive__doas_create": {
+   "branch_type": "positive",
+   "expected_aggregates": {},
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "current_working_directory": "/tmp",
+    "dest": "ixeqa-fixture",
+    "nametype": "CREATE",
+    "reconstructed_path": "/etc/doas.conf"
+   },
+   "rationale": "PATH CREATE /etc/doas.conf with CWD",
+   "rule_id": "201aab11582a",
+   "scope": "direct_linux_auditd"
+  },
+  "2289feea7ba2__missing_input__missing_comm": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no comm",
+   "rule_id": "2289feea7ba2",
+   "scope": "direct_linux_auditd"
+  },
+  "2289feea7ba2__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "comm=insmod",
+   "rule_id": "2289feea7ba2",
+   "scope": "direct_linux_auditd"
+  },
+  "2289feea7ba2__positive__modprobe": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "modprobe",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/sbin/modprobe",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL comm=modprobe",
+   "rule_id": "2289feea7ba2",
+   "scope": "direct_linux_auditd"
+  },
+  "22cff635b9d6__missing_input__missing_unit": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no unit",
+   "rule_id": "22cff635b9d6",
+   "scope": "direct_linux_auditd"
+  },
+  "22cff635b9d6__near_miss__near_miss_unit": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SERVICE_STOP unit=sshd",
+   "rule_id": "22cff635b9d6",
+   "scope": "direct_linux_auditd"
+  },
+  "22cff635b9d6__positive__stop_firewalld": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "systemd",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/lib/systemd/systemd",
+    "pid": "1",
+    "type": "SERVICE_STOP",
+    "unit": "firewalld"
+   },
+   "rationale": "SERVICE_STOP unit=firewalld",
+   "rule_id": "22cff635b9d6",
+   "scope": "direct_linux_auditd"
+  },
+  "22cff635b9d6__positive__stop_ufw": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "systemd",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/lib/systemd/systemd",
+    "pid": "1",
+    "type": "SERVICE_STOP",
+    "unit": "ufw"
+   },
+   "rationale": "SERVICE_STOP unit=ufw",
+   "rule_id": "22cff635b9d6",
+   "scope": "direct_linux_auditd"
+  },
+  "29df7fdce943__missing_input__missing_syscall": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record lacks memfd syscall fields",
+   "rule_id": "29df7fdce943",
+   "scope": "direct_linux_auditd"
+  },
+  "29df7fdce943__near_miss__near_miss_success_no": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "memfd_create with success=no",
+   "rule_id": "29df7fdce943",
+   "scope": "direct_linux_auditd"
+  },
+  "29df7fdce943__positive__lower_syscall_memfd": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "key": "test",
+    "pid": "2000",
+    "ppid": "1",
+    "process": "/usr/bin/bash",
+    "process_name": "bash",
+    "ses": "9",
+    "uid": "1001"
+   },
+   "rationale": "lowercase syscall=memfd_create branch",
+   "rule_id": "29df7fdce943",
+   "scope": "direct_linux_auditd"
+  },
+  "29df7fdce943__positive__uppercase_syscall_memfd": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "key": "test",
+    "pid": "2000",
+    "ppid": "1",
+    "process": "/tmp/payload",
+    "process_name": "payload",
+    "ses": "9",
+    "uid": "1001"
+   },
+   "rationale": "uppercase SYSCALL=memfd_create branch",
+   "rule_id": "29df7fdce943",
+   "scope": "direct_linux_auditd"
+  },
+  "2d15b4f3ff92__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "2d15b4f3ff92",
+   "scope": "direct_linux_auditd"
+  },
+  "2d15b4f3ff92__near_miss__near_miss_ext": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "find non-database extension",
+   "rule_id": "2d15b4f3ff92",
+   "scope": "direct_linux_auditd"
+  },
+  "2d15b4f3ff92__positive__find_db": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "find /var -name data.db"
+   },
+   "rationale": "find db file",
+   "rule_id": "2d15b4f3ff92",
+   "scope": "direct_linux_auditd"
+  },
+  "2f9a6b5d493d__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle field",
+   "rule_id": "2f9a6b5d493d",
+   "scope": "direct_linux_auditd"
+  },
+  "2f9a6b5d493d__near_miss__near_miss_userdel": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "userdel does not contain useradd/adduser",
+   "rule_id": "2f9a6b5d493d",
+   "scope": "direct_linux_auditd"
+  },
+  "2f9a6b5d493d__positive__adduser": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "adduser bob"
+   },
+   "rationale": "proctitle contains adduser",
+   "rule_id": "2f9a6b5d493d",
+   "scope": "direct_linux_auditd"
+  },
+  "2f9a6b5d493d__positive__useradd": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "useradd -m bob"
+   },
+   "rationale": "proctitle contains useradd",
+   "rule_id": "2f9a6b5d493d",
+   "scope": "direct_linux_auditd"
+  },
+  "323a6fe906f8__missing_input__missing_comm_exe": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record lacks comm and exe",
+   "rule_id": "323a6fe906f8",
+   "scope": "direct_linux_auditd"
+  },
+  "323a6fe906f8__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "neither comm=split nor exe=*/split",
+   "rule_id": "323a6fe906f8",
+   "scope": "direct_linux_auditd"
+  },
+  "323a6fe906f8__positive__comm_split": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "split",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/split",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "type=SYSCALL comm=split",
+   "rule_id": "323a6fe906f8",
+   "scope": "direct_linux_auditd"
+  },
+  "323a6fe906f8__positive__exe_split": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "other",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/split",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "type=SYSCALL exe=*/split alternate branch",
+   "rule_id": "323a6fe906f8",
+   "scope": "direct_linux_auditd"
+  },
+  "356e0996f09a__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "356e0996f09a",
+   "scope": "direct_linux_auditd"
+  },
+  "356e0996f09a__near_miss__near_miss_urandom": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "dd from urandom not /dev/zero",
+   "rule_id": "356e0996f09a",
+   "scope": "direct_linux_auditd"
+  },
+  "356e0996f09a__positive__dd_zero": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "dd if=/dev/zero of=/tmp/disk.img"
+   },
+   "rationale": "dd if=/dev/zero of=file",
+   "rule_id": "356e0996f09a",
+   "scope": "direct_linux_auditd"
+  },
+  "35adfe29c90d__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "EXECVE without argc => execve_command null",
+   "rule_id": "35adfe29c90d",
+   "scope": "direct_linux_auditd"
+  },
+  "35adfe29c90d__near_miss__near_miss_no_decode": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "base64 encode only",
+   "rule_id": "35adfe29c90d",
+   "scope": "direct_linux_auditd"
+  },
+  "35adfe29c90d__positive__base64_decode": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "3",
+    "dest": "ixeqa-fixture",
+    "execve_command": "base64 -d /tmp/input.b64"
+   },
+   "rationale": "base64 -d command",
+   "rule_id": "35adfe29c90d",
+   "scope": "direct_linux_auditd"
+  },
+  "433ba270645d__missing_input__missing_unit": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no unit",
+   "rule_id": "433ba270645d",
+   "scope": "direct_linux_auditd"
+  },
+  "433ba270645d__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SERVICE_STOP unit=sshd",
+   "rule_id": "433ba270645d",
+   "scope": "direct_linux_auditd"
+  },
+  "433ba270645d__positive__osquery_stop": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "systemd",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/lib/systemd/systemd",
+    "pid": "1",
+    "type": "SERVICE_STOP",
+    "unit": "osqueryd"
+   },
+   "rationale": "SERVICE_STOP unit=osqueryd",
+   "rule_id": "433ba270645d",
+   "scope": "direct_linux_auditd"
+  },
+  "43699d7c1c12__boundary__boundary_one_crash": {
+   "branch_type": "boundary",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "one crash below required crash_count>=2",
+   "rule_id": "43699d7c1c12",
+   "scope": "direct_linux_auditd"
+  },
+  "43699d7c1c12__missing_input__missing_sig": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "ANOM_ABEND without sig or exclusions fail",
+   "rule_id": "43699d7c1c12",
+   "scope": "direct_linux_auditd"
+  },
+  "43699d7c1c12__near_miss__near_miss_signal_not_in_set": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "ANOM_ABEND sig=15 excluded; insufficient crash count",
+   "rule_id": "43699d7c1c12",
+   "scope": "direct_linux_auditd"
+  },
+  "43699d7c1c12__positive__two_crashes_two_restarts": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "crash_count": "2",
+    "restart_count": "2"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "crash_count": "2",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/app",
+    "process_name": "app",
+    "restart_count": "2",
+    "uid": "1001"
+   },
+   "rationale": "two crashes and two restarts within 10s",
+   "rule_id": "43699d7c1c12",
+   "scope": "direct_linux_auditd"
+  },
+  "471a633efe6f__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "471a633efe6f",
+   "scope": "direct_linux_auditd"
+  },
+  "471a633efe6f__near_miss__near_miss_no_a": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "swapoff single device",
+   "rule_id": "471a633efe6f",
+   "scope": "direct_linux_auditd"
+  },
+  "471a633efe6f__positive__swapoff_a": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "swapoff -a"
+   },
+   "rationale": "swapoff -a",
+   "rule_id": "471a633efe6f",
+   "scope": "direct_linux_auditd"
+  },
+  "4e021ae45ced__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "4e021ae45ced",
+   "scope": "direct_linux_auditd"
+  },
+  "4e021ae45ced__near_miss__near_miss_other_owner": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "chown to non-root",
+   "rule_id": "4e021ae45ced",
+   "scope": "direct_linux_auditd"
+  },
+  "4e021ae45ced__positive__chown_root": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "chown root /tmp/file"
+   },
+   "rationale": "chown root target",
+   "rule_id": "4e021ae45ced",
+   "scope": "direct_linux_auditd"
+  },
+  "5214474377b7__missing_input__missing_syscall": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH/CWD only, no write SYSCALL",
+   "rule_id": "5214474377b7",
+   "scope": "direct_linux_auditd"
+  },
+  "5214474377b7__near_miss__near_miss_other_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SYSCALL write but PATH is not under /etc/audit",
+   "rule_id": "5214474377b7",
+   "scope": "direct_linux_auditd"
+  },
+  "5214474377b7__positive__audit_conf_write": {
+   "branch_type": "positive",
+   "expected_aggregates": {},
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "1797562805.101:7000001",
+    "auid": "1000",
+    "cwd": "/etc/audit",
+    "dest": "ixeqa-fixture",
+    "path": "/etc/audit/audit.rules",
+    "process_name": "vi",
+    "uid": "1001",
+    "write_operation": "1"
+   },
+   "rationale": "SYSCALL write to /etc/audit/audit.rules via CWD+PATH",
+   "rule_id": "5214474377b7",
+   "scope": "direct_linux_auditd"
+  },
+  "5214474377b7__positive__libaudit_conf_write": {
+   "branch_type": "positive",
+   "expected_aggregates": {},
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "1797565505.101:7000001",
+    "auid": "1000",
+    "cwd": "/etc",
+    "dest": "ixeqa-fixture",
+    "path": "/etc/libaudit.conf",
+    "process_name": "vi",
+    "uid": "1001",
+    "write_operation": "1"
+   },
+   "rationale": "alternate path branch /etc/libaudit.conf write",
+   "rule_id": "5214474377b7",
+   "scope": "direct_linux_auditd"
+  },
+  "5c6bf1be9faa__missing_input__missing_comm": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no comm",
+   "rule_id": "5c6bf1be9faa",
+   "scope": "direct_linux_auditd"
+  },
+  "5c6bf1be9faa__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "comm=sudo",
+   "rule_id": "5c6bf1be9faa",
+   "scope": "direct_linux_auditd"
+  },
+  "5c6bf1be9faa__positive__doas_syscall": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "doas",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/doas",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL comm=doas",
+   "rule_id": "5c6bf1be9faa",
+   "scope": "direct_linux_auditd"
+  },
+  "5e98d51dbdb8__missing_input__missing_name": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH missing name",
+   "rule_id": "5e98d51dbdb8",
+   "scope": "direct_linux_auditd"
+  },
+  "5e98d51dbdb8__near_miss__near_miss_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH /tmp/sysrq-trigger",
+   "rule_id": "5e98d51dbdb8",
+   "scope": "direct_linux_auditd"
+  },
+  "5e98d51dbdb8__positive__sysrq_trigger": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "dest": "ixeqa-fixture",
+    "nametype": "NORMAL",
+    "reconstructed_path": "/proc/sysrq-trigger"
+   },
+   "rationale": "PATH /proc/sysrq-trigger",
+   "rule_id": "5e98d51dbdb8",
+   "scope": "direct_linux_auditd"
+  },
+  "5fa42824189f__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "5fa42824189f",
+   "scope": "direct_linux_auditd"
+  },
+  "5fa42824189f__near_miss__near_miss_no_flag": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "shred without -n/-z/-u/-s",
+   "rule_id": "5fa42824189f",
+   "scope": "direct_linux_auditd"
+  },
+  "5fa42824189f__positive__shred_u": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "shred -u /tmp/secret"
+   },
+   "rationale": "shred -u",
+   "rule_id": "5fa42824189f",
+   "scope": "direct_linux_auditd"
+  },
+  "6b1c20cf12a0__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "6b1c20cf12a0",
+   "scope": "direct_linux_auditd"
+  },
+  "6b1c20cf12a0__near_miss__near_miss_ext": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "find .txt",
+   "rule_id": "6b1c20cf12a0",
+   "scope": "direct_linux_auditd"
+  },
+  "6b1c20cf12a0__positive__find_vmdk": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "find /vm -name disk.vmdk"
+   },
+   "rationale": "find .vmdk",
+   "rule_id": "6b1c20cf12a0",
+   "scope": "direct_linux_auditd"
+  },
+  "6bbcb2ec498b__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "6bbcb2ec498b",
+   "scope": "direct_linux_auditd"
+  },
+  "6bbcb2ec498b__near_miss__near_miss_echo": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "echo does not contain sudo/su",
+   "rule_id": "6bbcb2ec498b",
+   "scope": "direct_linux_auditd"
+  },
+  "6bbcb2ec498b__positive__su": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "su - root"
+   },
+   "rationale": "proctitle contains su",
+   "rule_id": "6bbcb2ec498b",
+   "scope": "direct_linux_auditd"
+  },
+  "6bbcb2ec498b__positive__sudo": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "sudo -i"
+   },
+   "rationale": "proctitle contains sudo",
+   "rule_id": "6bbcb2ec498b",
+   "scope": "direct_linux_auditd"
+  },
+  "6c92f61b1dd4__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "6c92f61b1dd4",
+   "scope": "direct_linux_auditd"
+  },
+  "6c92f61b1dd4__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "chmod 644",
+   "rule_id": "6c92f61b1dd4",
+   "scope": "direct_linux_auditd"
+  },
+  "6c92f61b1dd4__positive__chmod_4777": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "chmod 4777 /tmp/x"
+   },
+   "rationale": "chmod 4777",
+   "rule_id": "6c92f61b1dd4",
+   "scope": "direct_linux_auditd"
+  },
+  "6c92f61b1dd4__positive__chmod_u_plus_s": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "chmod u+s /tmp/x"
+   },
+   "rationale": "chmod u+s",
+   "rule_id": "6c92f61b1dd4",
+   "scope": "direct_linux_auditd"
+  },
+  "6d26901c82fe__missing_input__missing_comm_exe": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SYSCALL record lacking comm and exe",
+   "rule_id": "6d26901c82fe",
+   "scope": "direct_linux_auditd"
+  },
+  "6d26901c82fe__near_miss__near_miss_exe_daemon": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "exe=/usr/bin/at but uid=daemon excluded",
+   "rule_id": "6d26901c82fe",
+   "scope": "direct_linux_auditd"
+  },
+  "6d26901c82fe__positive__comm_at": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "at",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/at",
+    "pid": "2000",
+    "ppid": "1",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "type=SYSCALL comm=at",
+   "rule_id": "6d26901c82fe",
+   "scope": "direct_linux_auditd"
+  },
+  "6d26901c82fe__positive__exe_at_uid_not_daemon": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "runner",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/at",
+    "pid": "2000",
+    "ppid": "1",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "exe=/usr/bin/at with uid not daemon",
+   "rule_id": "6d26901c82fe",
+   "scope": "direct_linux_auditd"
+  },
+  "75a7cf800d37__missing_input__missing_euid": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record missing euid",
+   "rule_id": "75a7cf800d37",
+   "scope": "direct_linux_auditd"
+  },
+  "75a7cf800d37__near_miss__near_miss_successful_auth": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "successful USER_AUTH same host+ses suppresses alert",
+   "rule_id": "75a7cf800d37",
+   "scope": "direct_linux_auditd"
+  },
+  "75a7cf800d37__near_miss__near_miss_uid0": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "syscall 59 uid=0 does not satisfy executable branch",
+   "rule_id": "75a7cf800d37",
+   "scope": "direct_linux_auditd"
+  },
+  "75a7cf800d37__positive__suspicious_exec_no_auth": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "exec_count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "euid": "0",
+    "exec_count": "1",
+    "pid": "2000",
+    "ppid": "1",
+    "process_name": "true",
+    "session_id": "9",
+    "uid": "1001"
+   },
+   "rationale": "syscall 59 uid!=0 euid=0 without successful auth",
+   "rule_id": "75a7cf800d37",
+   "scope": "direct_linux_auditd"
+  },
+  "76a171cd04b3__missing_input__missing_SYSCALL": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "enriched SYSCALL field omitted",
+   "rule_id": "76a171cd04b3",
+   "scope": "direct_linux_auditd"
+  },
+  "76a171cd04b3__near_miss__near_miss_exe": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "exe outside home/temp paths",
+   "rule_id": "76a171cd04b3",
+   "scope": "direct_linux_auditd"
+  },
+  "76a171cd04b3__positive__bpf_prog_load": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "comm": "loader",
+    "dest": "ixeqa-fixture",
+    "exe": "/tmp/loader",
+    "key": "test",
+    "pid": "2000",
+    "ppid": "1",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL=bpf success=yes a0=5 exe=/tmp",
+   "rule_id": "76a171cd04b3",
+   "scope": "direct_linux_auditd"
+  },
+  "78a244d3021f__missing_input__missing_key_exe": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SYSCALL events without key/exe/name produce no indicator",
+   "rule_id": "78a244d3021f",
+   "scope": "direct_linux_auditd"
+  },
+  "78a244d3021f__near_miss__near_miss_two_signals": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "only two distinct indicators below threshold 3",
+   "rule_id": "78a244d3021f",
+   "scope": "direct_linux_auditd"
+  },
+  "78a244d3021f__positive__three_signals": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "unique_signals": "3"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "pid": "2000",
+    "ppid": "1",
+    "uid": "1001",
+    "unique_signals": "3"
+   },
+   "rationale": "three distinct indicators same auid",
+   "rule_id": "78a244d3021f",
+   "scope": "direct_linux_auditd"
+  },
+  "7af65cf037a3__missing_input__missing_key": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SYSCALL missing key",
+   "rule_id": "7af65cf037a3",
+   "scope": "direct_linux_auditd"
+  },
+  "7af65cf037a3__near_miss__near_miss_exe_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "exe outside user-writable paths",
+   "rule_id": "7af65cf037a3",
+   "scope": "direct_linux_auditd"
+  },
+  "7af65cf037a3__positive__sock_raw_eafnosupport": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "pid": "2000",
+    "ppid": "1",
+    "ses": "9",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL key=sock_raw_eafnosupport success=no exit=-97 a1=3 exe=/tmp",
+   "rule_id": "7af65cf037a3",
+   "scope": "direct_linux_auditd"
+  },
+  "7d874d923e9f__missing_input__missing_comm": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no comm",
+   "rule_id": "7d874d923e9f",
+   "scope": "direct_linux_auditd"
+  },
+  "7d874d923e9f__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "comm=modprobe",
+   "rule_id": "7d874d923e9f",
+   "scope": "direct_linux_auditd"
+  },
+  "7d874d923e9f__positive__insmod": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "insmod",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/sbin/insmod",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL comm=insmod",
+   "rule_id": "7d874d923e9f",
+   "scope": "direct_linux_auditd"
+  },
+  "7fe8d8dbb77e__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "7fe8d8dbb77e",
+   "scope": "direct_linux_auditd"
+  },
+  "7fe8d8dbb77e__near_miss__near_miss_plus_i": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "chattr +i not matching",
+   "rule_id": "7fe8d8dbb77e",
+   "scope": "direct_linux_auditd"
+  },
+  "7fe8d8dbb77e__positive__chattr_minus_i": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "chattr -i /tmp/file"
+   },
+   "rationale": "chattr -i",
+   "rule_id": "7fe8d8dbb77e",
+   "scope": "direct_linux_auditd"
+  },
+  "80daf3d77631__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "80daf3d77631",
+   "scope": "direct_linux_auditd"
+  },
+  "80daf3d77631__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "proctitle without NOPASSWD",
+   "rule_id": "80daf3d77631",
+   "scope": "direct_linux_auditd"
+  },
+  "80daf3d77631__positive__nopasswd_proctitle": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "echo bob NOPASSWD:ALL >> /etc/sudoers"
+   },
+   "rationale": "proctitle contains NOPASSWD",
+   "rule_id": "80daf3d77631",
+   "scope": "direct_linux_auditd"
+  },
+  "86a696064cdb__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "86a696064cdb",
+   "scope": "direct_linux_auditd"
+  },
+  "86a696064cdb__near_miss__near_miss_no_read_flag": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "xclip without read option",
+   "rule_id": "86a696064cdb",
+   "scope": "direct_linux_auditd"
+  },
+  "86a696064cdb__positive__xclip_output": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "xclip -o -selection clipboard"
+   },
+   "rationale": "xclip -o clipboard read",
+   "rule_id": "86a696064cdb",
+   "scope": "direct_linux_auditd"
+  },
+  "8835bc77b118__missing_input__missing_syscall": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH/CWD only no write syscall",
+   "rule_id": "8835bc77b118",
+   "scope": "direct_linux_auditd"
+  },
+  "8835bc77b118__near_miss__near_miss_excluded_opasswd": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "explicit exclusion /etc/security/opasswd",
+   "rule_id": "8835bc77b118",
+   "scope": "direct_linux_auditd"
+  },
+  "8835bc77b118__positive__pam_write": {
+   "branch_type": "positive",
+   "expected_aggregates": {},
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "1797610505.101:7000001",
+    "auid": "1000",
+    "cwd": "/etc/pam.d",
+    "dest": "ixeqa-fixture",
+    "path": "/etc/pam.d/sshd",
+    "process_name": "vi",
+    "uid": "1001",
+    "write_operation": "1"
+   },
+   "rationale": "write op to /etc/pam.d/sshd",
+   "rule_id": "8835bc77b118",
+   "scope": "direct_linux_auditd"
+  },
+  "894b7ba35d66__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "894b7ba35d66",
+   "scope": "direct_linux_auditd"
+  },
+  "894b7ba35d66__near_miss__near_miss_no_b": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "split without -b",
+   "rule_id": "894b7ba35d66",
+   "scope": "direct_linux_auditd"
+  },
+  "894b7ba35d66__positive__split_b": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "split -b 1M /tmp/big"
+   },
+   "rationale": "split -b",
+   "rule_id": "894b7ba35d66",
+   "scope": "direct_linux_auditd"
+  },
+  "91e6d0d3ef47__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "91e6d0d3ef47",
+   "scope": "direct_linux_auditd"
+  },
+  "91e6d0d3ef47__near_miss__near_miss_no_flag": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "rm -rf without --no-preserve-root",
+   "rule_id": "91e6d0d3ef47",
+   "scope": "direct_linux_auditd"
+  },
+  "91e6d0d3ef47__positive__rm_rf_no_preserve": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "rm -rf / --no-preserve-root"
+   },
+   "rationale": "rm -rf --no-preserve-root",
+   "rule_id": "91e6d0d3ef47",
+   "scope": "direct_linux_auditd"
+  },
+  "92a9f8c0f1f2__missing_input__missing_comm": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no comm",
+   "rule_id": "92a9f8c0f1f2",
+   "scope": "direct_linux_auditd"
+  },
+  "92a9f8c0f1f2__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "comm=lsmod",
+   "rule_id": "92a9f8c0f1f2",
+   "scope": "direct_linux_auditd"
+  },
+  "92a9f8c0f1f2__positive__rmmod": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "rmmod",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/sbin/rmmod",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL comm=rmmod",
+   "rule_id": "92a9f8c0f1f2",
+   "scope": "direct_linux_auditd"
+  },
+  "9403ec6e1812__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "9403ec6e1812",
+   "scope": "direct_linux_auditd"
+  },
+  "9403ec6e1812__near_miss__near_miss_visible": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "touch visible.txt",
+   "rule_id": "9403ec6e1812",
+   "scope": "direct_linux_auditd"
+  },
+  "9403ec6e1812__positive__touch_hidden": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "2",
+    "dest": "ixeqa-fixture",
+    "execve_command": "touch .hidden"
+   },
+   "rationale": "touch .hidden",
+   "rule_id": "9403ec6e1812",
+   "scope": "direct_linux_auditd"
+  },
+  "963787394eeb__missing_input__missing_shell_c_option": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "EXECVE shell without -c command option",
+   "rule_id": "963787394eeb",
+   "scope": "direct_linux_auditd"
+  },
+  "963787394eeb__near_miss__near_miss_cwd_tmp": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "CWD /tmp not in web/application directories",
+   "rule_id": "963787394eeb",
+   "scope": "direct_linux_auditd"
+  },
+  "963787394eeb__near_miss__near_miss_nessus_exception": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "explicit exception /opt/nessus_agent with /bin/sh excluded by rule",
+   "rule_id": "963787394eeb",
+   "scope": "direct_linux_auditd"
+  },
+  "963787394eeb__positive__bash_c_from_webroot": {
+   "branch_type": "positive",
+   "expected_aggregates": {},
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_event_id": "1797624005.101:7000001",
+    "dest": "ixeqa-fixture",
+    "pid": "2000",
+    "ppid": "1999",
+    "shell_path": "/bin/bash",
+    "working_directory": "/var/www/html"
+   },
+   "rationale": "SYSCALL bash + EXECVE bash -c + CWD /var/www/html same audit id",
+   "rule_id": "963787394eeb",
+   "scope": "direct_linux_auditd"
+  },
+  "991cd20fc3c1__missing_input__missing_type": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record without type field",
+   "rule_id": "991cd20fc3c1",
+   "scope": "direct_linux_auditd"
+  },
+  "991cd20fc3c1__near_miss__near_miss_type": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "type=USER_MGMT is not ADD_USER",
+   "rule_id": "991cd20fc3c1",
+   "scope": "direct_linux_auditd"
+  },
+  "991cd20fc3c1__positive__add_user": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "pid": "4321",
+    "type": "ADD_USER"
+   },
+   "rationale": "type=ADD_USER",
+   "rule_id": "991cd20fc3c1",
+   "scope": "direct_linux_auditd"
+  },
+  "9b468f504e1d__missing_input__missing_a0": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "a0 flag missing",
+   "rule_id": "9b468f504e1d",
+   "scope": "shared_linux_auditd_branch"
+  },
+  "9b468f504e1d__near_miss__near_miss_uid0": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "uid=0 excluded by where",
+   "rule_id": "9b468f504e1d",
+   "scope": "shared_linux_auditd_branch"
+  },
+  "9b468f504e1d__positive__unshare_flags": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "unshare",
+    "dest": "ixeqa-fixture",
+    "ns_flags": "10000000",
+    "syscall": "272",
+    "trigger_auid": "1000",
+    "trigger_uid": "1001"
+   },
+   "rationale": "SYSCALL=unshare uid not root flags in list",
+   "rule_id": "9b468f504e1d",
+   "scope": "shared_linux_auditd_branch"
+  },
+  "a0bdc52e7bc0__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "a0bdc52e7bc0",
+   "scope": "direct_linux_auditd"
+  },
+  "a0bdc52e7bc0__near_miss__near_miss_no_preload": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "env without LD_PRELOAD",
+   "rule_id": "a0bdc52e7bc0",
+   "scope": "direct_linux_auditd"
+  },
+  "a0bdc52e7bc0__positive__ld_preload_cmd": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "3",
+    "dest": "ixeqa-fixture",
+    "execve_command": "env LD_PRELOAD=/tmp/hook.so /bin/ls"
+   },
+   "rationale": "execve contains LD_PRELOAD",
+   "rule_id": "a0bdc52e7bc0",
+   "scope": "direct_linux_auditd"
+  },
+  "a470b95a0f06__missing_input__missing_comm_exe": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no comm/exe",
+   "rule_id": "a470b95a0f06",
+   "scope": "direct_linux_auditd"
+  },
+  "a470b95a0f06__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "comm/exe unrelated",
+   "rule_id": "a470b95a0f06",
+   "scope": "direct_linux_auditd"
+  },
+  "a470b95a0f06__positive__comm_whoami": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "whoami",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/whoami",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL comm=whoami",
+   "rule_id": "a470b95a0f06",
+   "scope": "direct_linux_auditd"
+  },
+  "a470b95a0f06__positive__exe_whoami": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "other",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/whoami",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL exe=*/whoami branch",
+   "rule_id": "a470b95a0f06",
+   "scope": "direct_linux_auditd"
+  },
+  "aae1b6ca5b83__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "aae1b6ca5b83",
+   "scope": "direct_linux_auditd"
+  },
+  "aae1b6ca5b83__near_miss__near_miss_ext": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "find other extension",
+   "rule_id": "aae1b6ca5b83",
+   "scope": "direct_linux_auditd"
+  },
+  "aae1b6ca5b83__positive__find_kdbx": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "find /home -name vault.kdbx"
+   },
+   "rationale": "find keepass .kdbx",
+   "rule_id": "aae1b6ca5b83",
+   "scope": "direct_linux_auditd"
+  },
+  "b4b06892822f__missing_input__missing_a0": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "EXECVE missing a0 and incomplete args",
+   "rule_id": "b4b06892822f",
+   "scope": "direct_linux_auditd"
+  },
+  "b4b06892822f__near_miss__near_miss_script": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "php script without code option",
+   "rule_id": "b4b06892822f",
+   "scope": "direct_linux_auditd"
+  },
+  "b4b06892822f__positive__php_r": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "dest": "ixeqa-fixture",
+    "execve_command": "/usr/bin/php -r system('id');",
+    "process": "/usr/bin/php -r system('id');",
+    "process_name": "php"
+   },
+   "rationale": "php -r inline code",
+   "rule_id": "b4b06892822f",
+   "scope": "direct_linux_auditd"
+  },
+  "b50b6088d682__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "b50b6088d682",
+   "scope": "direct_linux_auditd"
+  },
+  "b50b6088d682__near_miss__near_miss_status": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "systemctl status",
+   "rule_id": "b50b6088d682",
+   "scope": "direct_linux_auditd"
+  },
+  "b50b6088d682__positive__service_enable": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "service nginx enable"
+   },
+   "rationale": "service enable",
+   "rule_id": "b50b6088d682",
+   "scope": "direct_linux_auditd"
+  },
+  "b50b6088d682__positive__systemctl_start": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "systemctl start nginx"
+   },
+   "rationale": "systemctl start",
+   "rule_id": "b50b6088d682",
+   "scope": "direct_linux_auditd"
+  },
+  "b82ddb7f67d6__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record has no proctitle field",
+   "rule_id": "b82ddb7f67d6",
+   "scope": "direct_linux_auditd"
+  },
+  "b82ddb7f67d6__near_miss__near_miss_no_flag": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "gemini without matching permission flag",
+   "rule_id": "b82ddb7f67d6",
+   "scope": "direct_linux_auditd"
+  },
+  "b82ddb7f67d6__positive__claude_skip_permissions": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "claude --dangerously-skip-permissions"
+   },
+   "rationale": "proctitle matches claude AND --dangerously-skip-permissions",
+   "rule_id": "b82ddb7f67d6",
+   "scope": "direct_linux_auditd"
+  },
+  "b82ddb7f67d6__positive__gemini_y_short": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "gemini -y run"
+   },
+   "rationale": "proctitle matches gemini AND -y flag",
+   "rule_id": "b82ddb7f67d6",
+   "scope": "direct_linux_auditd"
+  },
+  "b82ddb7f67d6__positive__gemini_yolo": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "gemini --yolo please"
+   },
+   "rationale": "proctitle matches gemini AND --yolo",
+   "rule_id": "b82ddb7f67d6",
+   "scope": "direct_linux_auditd"
+  },
+  "ba2d02d94ed2__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "ba2d02d94ed2",
+   "scope": "direct_linux_auditd"
+  },
+  "ba2d02d94ed2__near_miss__near_miss_unlisted_cap": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "setcap capability not in list",
+   "rule_id": "ba2d02d94ed2",
+   "scope": "direct_linux_auditd"
+  },
+  "ba2d02d94ed2__positive__setcap_cap_setuid": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "3",
+    "dest": "ixeqa-fixture",
+    "execve_command": "setcap cap_setuid+ep /tmp/bin"
+   },
+   "rationale": "setcap cap_setuid+ep",
+   "rule_id": "ba2d02d94ed2",
+   "scope": "direct_linux_auditd"
+  },
+  "bb00d6e97b6b__missing_input__missing_name": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH record missing name",
+   "rule_id": "bb00d6e97b6b",
+   "scope": "direct_linux_auditd"
+  },
+  "bb00d6e97b6b__near_miss__near_miss_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH outside /etc/ssh/ssh_config",
+   "rule_id": "bb00d6e97b6b",
+   "scope": "direct_linux_auditd"
+  },
+  "bb00d6e97b6b__positive__sshd_config": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "dest": "ixeqa-fixture",
+    "nametype": "NORMAL",
+    "reconstructed_path": "/etc/ssh/ssh_config"
+   },
+   "rationale": "PATH /etc/ssh/ssh_config",
+   "rule_id": "bb00d6e97b6b",
+   "scope": "direct_linux_auditd"
+  },
+  "c2da614fc66e__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "c2da614fc66e",
+   "scope": "direct_linux_auditd"
+  },
+  "c2da614fc66e__near_miss__near_miss_644": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "chmod 644 not in pattern list",
+   "rule_id": "c2da614fc66e",
+   "scope": "direct_linux_auditd"
+  },
+  "c2da614fc66e__positive__chmod_777": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "chmod 777 /tmp/script"
+   },
+   "rationale": "chmod 777",
+   "rule_id": "c2da614fc66e",
+   "scope": "direct_linux_auditd"
+  },
+  "c2da614fc66e__positive__chmod_plus_x": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "chmod +x /tmp/script"
+   },
+   "rationale": "chmod +x pattern",
+   "rule_id": "c2da614fc66e",
+   "scope": "direct_linux_auditd"
+  },
+  "c2f40d3ff78a__boundary__boundary_three_commands": {
+   "branch_type": "boundary",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "3 distinct commands below threshold 4",
+   "rule_id": "c2f40d3ff78a",
+   "scope": "direct_linux_auditd"
+  },
+  "c2f40d3ff78a__missing_input__missing_comm": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "4 events without comm",
+   "rule_id": "c2f40d3ff78a",
+   "scope": "direct_linux_auditd"
+  },
+  "c2f40d3ff78a__positive__four_commands": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "4",
+    "unique_commands": "4"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001",
+    "unique_commands": "4"
+   },
+   "rationale": "4 distinct network commands in same 15m bucket",
+   "rule_id": "c2f40d3ff78a",
+   "scope": "direct_linux_auditd"
+  },
+  "c8b3567fd965__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "c8b3567fd965",
+   "scope": "direct_linux_auditd"
+  },
+  "c8b3567fd965__near_miss__near_miss_hosts": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "cat /etc/hosts",
+   "rule_id": "c8b3567fd965",
+   "scope": "direct_linux_auditd"
+  },
+  "c8b3567fd965__positive__cat_shadow": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "cat /etc/shadow"
+   },
+   "rationale": "cat /etc/shadow",
+   "rule_id": "c8b3567fd965",
+   "scope": "direct_linux_auditd"
+  },
+  "d0beec693f4c__missing_input__missing_uppercase_syscall": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record lacks enriched SYSCALL field required by first stage",
+   "rule_id": "d0beec693f4c",
+   "scope": "direct_linux_auditd"
+  },
+  "d0beec693f4c__near_miss__near_miss_request": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "ptrace request a0=1 not in list",
+   "rule_id": "d0beec693f4c",
+   "scope": "direct_linux_auditd"
+  },
+  "d0beec693f4c__positive__ptrace_attach": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "comm": "gdb",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/gdb",
+    "key": "ptrace",
+    "pid": "2000",
+    "ppid": "1",
+    "request": "PTRACE_ATTACH",
+    "target_pid": "42",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL=ptrace success=yes a0=10 attach",
+   "rule_id": "d0beec693f4c",
+   "scope": "direct_linux_auditd"
+  },
+  "d17b3175cb9e__missing_input__missing_shell_event": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "only web process event",
+   "rule_id": "d17b3175cb9e",
+   "scope": "direct_linux_auditd"
+  },
+  "d17b3175cb9e__near_miss__near_miss_unrelated_pid": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "web process and shell have unrelated parent IDs",
+   "rule_id": "d17b3175cb9e",
+   "scope": "direct_linux_auditd"
+  },
+  "d17b3175cb9e__positive__nginx_spawns_bash": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "2"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "parent_pid": "3000",
+    "parent_process_name": "nginx",
+    "pid": "3001",
+    "process_name": "bash"
+   },
+   "rationale": "nginx pid 3000 parent of bash ppid 3000",
+   "rule_id": "d17b3175cb9e",
+   "scope": "direct_linux_auditd"
+  },
+  "d2eca5184e81__missing_input__missing_type": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "record without type",
+   "rule_id": "d2eca5184e81",
+   "scope": "direct_linux_auditd"
+  },
+  "d2eca5184e81__near_miss__near_miss_start": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SERVICE_START not SERVICE_STOP",
+   "rule_id": "d2eca5184e81",
+   "scope": "direct_linux_auditd"
+  },
+  "d2eca5184e81__positive__stop_service": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "systemd",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/lib/systemd/systemd",
+    "pid": "1",
+    "type": "SERVICE_STOP"
+   },
+   "rationale": "any SERVICE_STOP",
+   "rule_id": "d2eca5184e81",
+   "scope": "direct_linux_auditd"
+  },
+  "d7738180628e__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "d7738180628e",
+   "scope": "direct_linux_auditd"
+  },
+  "d7738180628e__near_miss__near_miss_notes": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "find notes.txt",
+   "rule_id": "d7738180628e",
+   "scope": "direct_linux_auditd"
+  },
+  "d7738180628e__positive__find_id_rsa": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "find /home -name id_rsa"
+   },
+   "rationale": "find id_rsa",
+   "rule_id": "d7738180628e",
+   "scope": "direct_linux_auditd"
+  },
+  "d99f67d65e34__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "d99f67d65e34",
+   "scope": "direct_linux_auditd"
+  },
+  "d99f67d65e34__near_miss__near_miss_no_r": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "modprobe without -r",
+   "rule_id": "d99f67d65e34",
+   "scope": "direct_linux_auditd"
+  },
+  "d99f67d65e34__positive__modprobe_r": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "3",
+    "dest": "ixeqa-fixture",
+    "execve_command": "modprobe -r wireguard"
+   },
+   "rationale": "modprobe -r",
+   "rule_id": "d99f67d65e34",
+   "scope": "direct_linux_auditd"
+  },
+  "dad7fb201886__missing_input__missing_unit": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no unit",
+   "rule_id": "dad7fb201886",
+   "scope": "direct_linux_auditd"
+  },
+  "dad7fb201886__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SERVICE_STOP unit=sshd",
+   "rule_id": "dad7fb201886",
+   "scope": "direct_linux_auditd"
+  },
+  "dad7fb201886__positive__sysmon_stop": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "systemd",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/lib/systemd/systemd",
+    "pid": "1",
+    "type": "SERVICE_STOP",
+    "unit": "sysmon"
+   },
+   "rationale": "SERVICE_STOP unit=sysmon",
+   "rule_id": "dad7fb201886",
+   "scope": "direct_linux_auditd"
+  },
+  "daf1de255ee8__missing_input__missing_comm": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no comm",
+   "rule_id": "daf1de255ee8",
+   "scope": "direct_linux_auditd"
+  },
+  "daf1de255ee8__near_miss__near_miss": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "comm=rmmod",
+   "rule_id": "daf1de255ee8",
+   "scope": "direct_linux_auditd"
+  },
+  "daf1de255ee8__positive__lsmod": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "lsmod",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/sbin/lsmod",
+    "pid": "2000",
+    "ppid": "1",
+    "success": "yes",
+    "syscall": "59",
+    "uid": "1001"
+   },
+   "rationale": "SYSCALL comm=lsmod",
+   "rule_id": "daf1de255ee8",
+   "scope": "direct_linux_auditd"
+  },
+  "de93c5429c1a__missing_input__missing_argc": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no argc",
+   "rule_id": "de93c5429c1a",
+   "scope": "direct_linux_auditd"
+  },
+  "de93c5429c1a__near_miss__near_miss_txt": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "find non-media extension",
+   "rule_id": "de93c5429c1a",
+   "scope": "direct_linux_auditd"
+  },
+  "de93c5429c1a__positive__find_jpg": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "argc": "4",
+    "dest": "ixeqa-fixture",
+    "execve_command": "find /home -name photo.jpg"
+   },
+   "rationale": "find image extension",
+   "rule_id": "de93c5429c1a",
+   "scope": "direct_linux_auditd"
+  },
+  "df3d639b4d74__missing_input__missing_type": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no type field",
+   "rule_id": "df3d639b4d74",
+   "scope": "direct_linux_auditd"
+  },
+  "df3d639b4d74__near_miss__near_miss_other_daemon_type": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "other DAEMON type",
+   "rule_id": "df3d639b4d74",
+   "scope": "direct_linux_auditd"
+  },
+  "df3d639b4d74__positive__type_DAEMON_START": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "op": "start",
+    "pid": "60899",
+    "res": "success",
+    "type": "DAEMON_START"
+   },
+   "rationale": "type=DAEMON_START",
+   "rule_id": "df3d639b4d74",
+   "scope": "direct_linux_auditd"
+  },
+  "e1c10a5ec4c6__boundary__boundary_nine_commands": {
+   "branch_type": "boundary",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "9 distinct commands below threshold 10",
+   "rule_id": "e1c10a5ec4c6",
+   "scope": "direct_linux_auditd"
+  },
+  "e1c10a5ec4c6__missing_input__missing_a0": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "EXECVE events missing a0 cannot form recon command",
+   "rule_id": "e1c10a5ec4c6",
+   "scope": "direct_linux_auditd"
+  },
+  "e1c10a5ec4c6__positive__ten_recon_commands": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "distinct_recon_commands": "10",
+    "exec_count": "10"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "distinct_recon_commands": "10",
+    "exec_count": "10"
+   },
+   "rationale": "10 distinct recon commands in same 2m bin",
+   "rule_id": "e1c10a5ec4c6",
+   "scope": "direct_linux_auditd"
+  },
+  "f14452be4a00__missing_input__missing_success": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "success field absent",
+   "rule_id": "f14452be4a00",
+   "scope": "direct_linux_auditd"
+  },
+  "f14452be4a00__near_miss__near_miss_daemon_exception": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "exception: enriched UID=daemon excluded",
+   "rule_id": "f14452be4a00",
+   "scope": "direct_linux_auditd"
+  },
+  "f14452be4a00__near_miss__near_miss_success_no": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "success=no fails required success=yes",
+   "rule_id": "f14452be4a00",
+   "scope": "direct_linux_auditd"
+  },
+  "f14452be4a00__positive__crontab_rename": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "crontab",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/bin/crontab",
+    "pid": "2000",
+    "ppid": "1",
+    "syscall": "rename",
+    "uid": "1001"
+   },
+   "rationale": "type=SYSCALL syscall=rename comm=crontab success=yes UID not daemon",
+   "rule_id": "f14452be4a00",
+   "scope": "direct_linux_auditd"
+  },
+  "f153dcf680ea__boundary__boundary_too_slow": {
+   "branch_type": "boundary",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "exe change 61s apart exceeds <=60 window",
+   "rule_id": "f153dcf680ea",
+   "scope": "direct_linux_auditd"
+  },
+  "f153dcf680ea__boundary__boundary_zero_seconds": {
+   "branch_type": "boundary",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "same timestamp exe transition is below >=1 second lower boundary",
+   "rule_id": "f153dcf680ea",
+   "scope": "direct_linux_auditd"
+  },
+  "f153dcf680ea__missing_input__missing_second_event": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "only one SYSCALL event",
+   "rule_id": "f153dcf680ea",
+   "scope": "direct_linux_auditd"
+  },
+  "f153dcf680ea__near_miss__near_miss_different_ppid": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "same PID but different PPID fails correlation",
+   "rule_id": "f153dcf680ea",
+   "scope": "direct_linux_auditd"
+  },
+  "f153dcf680ea__positive__exec_image_change": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "transition_count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "current_exe": "/usr/bin/new",
+    "dest": "ixeqa-fixture",
+    "pid": "1234",
+    "ppid": "1000",
+    "previous_exe": "/usr/bin/old",
+    "process_name": "new",
+    "uid": "1001"
+   },
+   "rationale": "same PID/PPID exe changes 2s apart",
+   "rule_id": "f153dcf680ea",
+   "scope": "direct_linux_auditd"
+  },
+  "f4ae957c1297__missing_input__missing_name": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH missing name",
+   "rule_id": "f4ae957c1297",
+   "scope": "direct_linux_auditd"
+  },
+  "f4ae957c1297__near_miss__near_miss_path": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "PATH /tmp/ld.so.preload",
+   "rule_id": "f4ae957c1297",
+   "scope": "direct_linux_auditd"
+  },
+  "f4ae957c1297__positive__ld_so_preload": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "audit_id": "7000001",
+    "dest": "ixeqa-fixture",
+    "nametype": "NORMAL",
+    "reconstructed_path": "/etc/ld.so.preload"
+   },
+   "rationale": "PATH /etc/ld.so.preload",
+   "rule_id": "f4ae957c1297",
+   "scope": "direct_linux_auditd"
+  },
+  "f68cc1dc57e2__missing_input__missing_unit": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SERVICE_STOP without unit",
+   "rule_id": "f68cc1dc57e2",
+   "scope": "direct_linux_auditd"
+  },
+  "f68cc1dc57e2__near_miss__near_miss_unit": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "SERVICE_STOP unit=sshd",
+   "rule_id": "f68cc1dc57e2",
+   "scope": "direct_linux_auditd"
+  },
+  "f68cc1dc57e2__positive__stop_auditd": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "comm": "systemd",
+    "dest": "ixeqa-fixture",
+    "exe": "/usr/lib/systemd/systemd",
+    "pid": "1",
+    "type": "SERVICE_STOP",
+    "unit": "auditd"
+   },
+   "rationale": "SERVICE_STOP unit=auditd",
+   "rule_id": "f68cc1dc57e2",
+   "scope": "direct_linux_auditd"
+  },
+  "f81b83d74fb7__missing_input__missing_res": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "CONFIG_CHANGE missing res",
+   "rule_id": "f81b83d74fb7",
+   "scope": "direct_linux_auditd"
+  },
+  "f81b83d74fb7__near_miss__near_miss_add_rule": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "CONFIG_CHANGE op=add_rule gives rules_removed=0",
+   "rule_id": "f81b83d74fb7",
+   "scope": "direct_linux_auditd"
+  },
+  "f81b83d74fb7__positive__remove_rule": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "rules_added": "0",
+    "rules_removed": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "auid": "1000",
+    "dest": "ixeqa-fixture",
+    "rules_added": "0",
+    "rules_removed": "1",
+    "ses": "9"
+   },
+   "rationale": "CONFIG_CHANGE op=remove_rule res=yes",
+   "rule_id": "f81b83d74fb7",
+   "scope": "direct_linux_auditd"
+  },
+  "f983e05fa7af__missing_input__missing_type": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no type field",
+   "rule_id": "f983e05fa7af",
+   "scope": "direct_linux_auditd"
+  },
+  "f983e05fa7af__near_miss__near_miss_other_daemon_type": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "other DAEMON type",
+   "rule_id": "f983e05fa7af",
+   "scope": "direct_linux_auditd"
+  },
+  "f983e05fa7af__positive__type_DAEMON_ABORT": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "op": "abort",
+    "pid": "60899",
+    "res": "failed",
+    "type": "DAEMON_ABORT",
+    "uid": "0"
+   },
+   "rationale": "type=DAEMON_ABORT",
+   "rule_id": "f983e05fa7af",
+   "scope": "direct_linux_auditd"
+  },
+  "fe0e10b31b73__missing_input__missing_proctitle": {
+   "branch_type": "missing_input",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "no proctitle",
+   "rule_id": "fe0e10b31b73",
+   "scope": "direct_linux_auditd"
+  },
+  "fe0e10b31b73__near_miss__near_miss_status": {
+   "branch_type": "near_miss",
+   "expected_aggregates": {},
+   "expected_rows": 0,
+   "expected_values": {},
+   "rationale": "systemctl status not restart/reload",
+   "rule_id": "fe0e10b31b73",
+   "scope": "direct_linux_auditd"
+  },
+  "fe0e10b31b73__positive__service_reload": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "service nginx reload"
+   },
+   "rationale": "service reload",
+   "rule_id": "fe0e10b31b73",
+   "scope": "direct_linux_auditd"
+  },
+  "fe0e10b31b73__positive__systemctl_restart": {
+   "branch_type": "positive",
+   "expected_aggregates": {
+    "count": "1"
+   },
+   "expected_rows": 1,
+   "expected_values": {
+    "dest": "ixeqa-fixture",
+    "proctitle": "systemctl restart nginx"
+   },
+   "rationale": "systemctl restart",
+   "rule_id": "fe0e10b31b73",
+   "scope": "direct_linux_auditd"
+  }
+ },
+ "description": "Frozen machine-checkable oracle derived from fixture inputs and rule definitions before running searches.",
+ "fixture_count": 240
+}

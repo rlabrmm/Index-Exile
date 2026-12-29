@@ -1,35 +1,84 @@
 {
-  "run_id": "live-20261227T174500Z",
+  "run_id": "live-2.0.1-r3",
   "window": {
-    "earliest": 1798394630,
-    "latest": 1798394640
+    "earliest": 1798529265,
+    "latest": 1798529278,
+    "closed": true
   },
-  "acceleration_enabled_epoch": 1798394662,
-  "poll_result_ready_observed_elapsed_seconds": 325.748,
-  "poll_started_epoch_approx": 1798394666,
-  "summary_ready_epoch_inferred": 1798394992,
-  "summary_lag_seconds_from_window_end": 352,
-  "cron_schedule": "*/5 * * * *",
-  "job": {
-    "label": "_ACCELERATE_DM_search_Linux_Auditd_Compat_ACCELERATE_",
-    "request": {
-      "earliest_time": "-1h",
-      "latest_time": "now"
+  "attempts": [
+    {
+      "elapsed": 0.2,
+      "count": 0,
+      "msg_count": 0
     },
-    "searchEarliestTime": 1798391400,
-    "searchLatestTime": 1798395000,
-    "scanCount": 3851,
-    "eventCount": 3851,
-    "runDuration": 6.753,
-    "diskUsageBytes": 466944,
-    "allow_old_summaries": "false"
-  },
-  "summariesonly_true_window_counts_at_ready": {
-    "count": 3851,
-    "msg": 3851,
-    "SYSCALL": 714,
-    "a4": 12
-  },
-  "stale_check": "summariesonly=true matched current raw counts and new fields; no prior summaries present (returned 0 before completion)",
-  "note": "Lag bounded by the 5-minute cron schedule; observed ready after next scheduled run. Measurement inferred from poll timestamps."
+    {
+      "elapsed": 10.4,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 20.6,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 30.8,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 41.0,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 51.8,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 62.0,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 72.2,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 82.4,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 92.6,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 103.4,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 115.2,
+      "count": 0,
+      "msg_count": 0
+    },
+    {
+      "elapsed": 125.4,
+      "count": 3445,
+      "msg_count": 3445
+    }
+  ],
+  "ready": true,
+  "raw_count": 3445,
+  "raw_msg_count": 3445,
+  "poll_seconds": 125.4,
+  "summary_lag_seconds_from_window_end": 135.7,
+  "ready_epoch": 1798529413.7429395,
+  "tstats_true_count_at_ready": 3445,
+  "tstats_true_msg_count_at_ready": 3445,
+  "cron_schedule": "*/5 * * * *"
 }

@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parent
 DEV = ROOT.parent.parent
 STANDALONE = DEV / "standalone-auditd"
 DIST = ROOT / "dist"
-VERSION = "2.0.0"
-DATE = "2026-12-27"
+VERSION = "2.0.1"
+DATE = "2026-12-29"
 STAGE_NAME = f"Linux_Auditd_ESCompatibility_{VERSION}"
 
 
@@ -59,16 +59,14 @@ def copy_clean_ta(src: Path, dst: Path):
 
 
 def load_decision() -> dict:
-    p = STANDALONE / "decision.json"
-    if p.exists():
-        try:
-            return json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+    # The archive embeds a fixed candidate qualification marker only; the
+    # authoritative release decision is external in Dev/standalone-auditd/decision.json.
+    # This prevents package bytes changing after the final qualification decision.
     return {
-        "decision": "NOT READY",
-        "status": "RELEASE CANDIDATE - NOT READY (decision not yet computed)",
-        "failed_or_blocked_gates": ["decision.json not present"],
+        "package_version": VERSION,
+        "decision": "PACKAGE_CANDIDATE",
+        "status": "Qualification candidate archive; see external Dev/standalone-auditd/decision.json for release decision",
+        "failed_or_blocked_gates": [],
     }
 
 
@@ -93,7 +91,7 @@ def build():
     # 3. Separately mergeable macro override
     (stage / "ESCU").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "ESCU" / "local" / "macros.conf", stage / "ESCU" / "linux_auditd_local_macros.conf")
-    # 4. decision snapshot (sanitized)
+    # 4. fixed candidate metadata snapshot (sanitized; not external decision)
     (stage / "decision.json").write_text(json.dumps(decision, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     # 5. installation guide & readme
     install_map = {
@@ -149,7 +147,7 @@ See the source repository `PRODUCTION-QUALIFICATION.md`, `KNOWN-GAPS.md`, `RUNNE
         "model": {"modelName": model.get("modelName"), "displayName": model.get("displayName"),
                   "objects": len(model.get("objects", [])), "fields": len(model["objects"][0]["fields"]),
                   "constraint": "; ".join(c.get("search", "") for c in model["objects"][0].get("constraints", []))},
-        "ta": {"app": "TA_ixe_compat", "version": "2.0.0",
+        "ta": {"app": "TA_ixe_compat", "version": VERSION,
                "props_sha256": files.get("TA_ixe_compat/default/props.conf"),
                "transforms_sha256": files.get("TA_ixe_compat/default/transforms.conf")},
         "notes": [
@@ -179,7 +177,8 @@ See the source repository `PRODUCTION-QUALIFICATION.md`, `KNOWN-GAPS.md`, `RUNNE
     # 8. secret / sensitive / raw event scan over stage files
     forbidden = [re.compile(r"(?i)(password\s*=|passwd\s*=|secret\s*=|api[_-]?key\s*=|token\s*=)"),
                  re.compile(r"(?i)-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"),
-                 re.compile(r"192\.168\.136\.128|SplunkServerDefaultCert"),
+                 re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
+                 re.compile(r"SplunkServerDefault" + r"Cert"),
                  re.compile(r"type=(?:SYSCALL|EXECVE|PROCTITLE|PATH|CWD) msg=audit\([0-9]")]
     hits = []
     for p in sorted(stage.rglob("*")):

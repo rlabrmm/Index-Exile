@@ -1,0 +1,206 @@
+{
+  "bundle_version": 2,
+  "run_id": "qual-2.0.1-final",
+  "decision": "READY",
+  "blockers": [],
+  "evidence": {
+    "scope": {
+      "type": "inventory",
+      "run_id": "scope-2.0.1-final",
+      "ok": true,
+      "files": [
+        {
+          "path": "standalone-auditd/scope.csv",
+          "sha256": "79eb442bf9f3edb8e5029a4bd77974d6ef6e35b73df398166ddcb84383130ec8"
+        },
+        {
+          "path": "standalone-auditd/exclusions.csv",
+          "sha256": "717e9267527d4921e16d295cb87053d6a900470d83c958b06afbcde1db09d874"
+        },
+        {
+          "path": "standalone-auditd/migration.csv",
+          "sha256": "5978c7646af06399b0b4c4c93108bf5118bfe110c95fcc9dce158799b43ea77f"
+        },
+        {
+          "path": "standalone-auditd/field-contract.csv",
+          "sha256": "813f47e5aa15b2ac1b56dc541eaad21d7d4fd2fe30d045c50513740adce6e7ca"
+        }
+      ]
+    },
+    "fixtures": {
+      "type": "synthetic_isolated",
+      "run_id": "fixtures-2.0.1-r4",
+      "rules": 73,
+      "cases": 240,
+      "passed": 240,
+      "failed": 0,
+      "ok": true,
+      "files": [
+        {
+          "path": "standalone-auditd/cases.csv",
+          "sha256": "412e53b3f36075bb4626ac858691dd16235d3783cfe36ce42cba629cb2b0cc38"
+        },
+        {
+          "path": "standalone-auditd/fixtures/rule_fixture_events.json",
+          "sha256": "375ab8ec0013ebbdb936c681a8baafbeecb2d6789bf0d333dbeab7348068f5c9"
+        },
+        {
+          "path": "standalone-auditd/fixtures/rule_expected_oracle.json",
+          "sha256": "db9359d06b2fc51aab7bd64120014ad17fcbc85984e300a0a1b922fb59d0251f"
+        },
+        {
+          "path": "standalone-auditd/reports/fixtures-2.0.1-r4/fixtures-results.json",
+          "sha256": "ee0f0eaf5d018085566aca6bafa6bf77c3bb837870a21833059b5e4af648846a"
+        }
+      ]
+    },
+    "live_capture": {
+      "type": "live",
+      "run_id": "live-2.0.1-r3",
+      "window": {
+        "earliest": 1798529265,
+        "latest": 1798529278,
+        "closed": true
+      },
+      "records": 3445,
+      "marker_records": 15,
+      "host_operational_after_restore": false,
+      "ok": true,
+      "files": [
+        {
+          "path": "standalone-auditd/reports/live-2.0.1-r3/live-capture.json",
+          "sha256": "b37c92cd7a3e7f1ef4e1f6042b3e5d48691e3e55b3c2366c247096c46807988b"
+        }
+      ]
+    },
+    "live_parity": {
+      "type": "live",
+      "run_id": "live-2.0.1-r3",
+      "window": {
+        "earliest": 1798529265,
+        "latest": 1798529278,
+        "closed": true
+      },
+      "host_total": 3445,
+      "identity_digest": "60168bf84cbd5eb6b6b059f22ef16be6531a3a24e011218a109185a47f14b098",
+      "modes": [
+        "host_log",
+        "raw",
+        "model",
+        "tstats_false",
+        "tstats_true"
+      ],
+      "field_presence_mismatches": 0,
+      "field_distribution_mismatches": 0,
+      "ok": true,
+      "files": [
+        {
+          "path": "standalone-auditd/reports/live-2.0.1-r3/parity.json",
+          "sha256": "b8d71f9f70a8be323f897a58bfcaab084cf1798a3e67a02fe900c9a44f58a7af"
+        },
+        {
+          "path": "standalone-auditd/reports/live-2.0.1-r3/summary-observation.json",
+          "sha256": "1d19fe60f2abaf574fce37f6d422f17959c1b5447671719c6ceff69480afd6dc"
+        }
+      ]
+    },
+    "load": {
+      "type": "live",
+      "run_id": "load-2.0.1-r4",
+      "budgets_sha256": "799c9cbf012c828013ff8d068b136ff7947e6bb497b796535d8d23034bd7032e",
+      "stages_required": 5,
+      "stages_run": 5,
+      "ok": true,
+      "failures": [],
+      "host_operational_after_restore": false,
+      "files": [
+        {
+          "path": "standalone-auditd/reports/load-2.0.1-r4/load-results.json",
+          "sha256": "f4ab39736980c6bf9203af487cc9a6899b7a41164e6a93824af2cab73f6e77d0"
+        },
+        {
+          "path": "standalone-auditd/load_budgets.json",
+          "sha256": "799c9cbf012c828013ff8d068b136ff7947e6bb497b796535d8d23034bd7032e"
+        }
+      ]
+    },
+    "package_build": {
+      "type": "build",
+      "run_id": "build-2.0.1-final",
+      "reproducible": true,
+      "sha256": "901632f7f9de1f63afb68860a5c23841b874d8bf5f1a1de904a5266b987e4710",
+      "rebuild_sha256": "901632f7f9de1f63afb68860a5c23841b874d8bf5f1a1de904a5266b987e4710",
+      "package_path": "research/auditd-escu/dist/Linux_Auditd_ESCompatibility_2.0.1.tar.gz",
+      "ta_sha256": "b5ab9e0fb23b17da8b5e12a81953e47b60fd04a4300aa10fc32be9f589a1e10c",
+      "ok": true,
+      "files": [
+        {
+          "path": "standalone-auditd/reports/build-reproducibility/builds.json",
+          "sha256": "6bb068b661f8f9e752d0d94807ea5071b5a82e073563e5ab92397ea5602f411c"
+        },
+        {
+          "path": "research/auditd-escu/dist/TA_ixe_compat-2.0.1.tgz",
+          "sha256": "b5ab9e0fb23b17da8b5e12a81953e47b60fd04a4300aa10fc32be9f589a1e10c"
+        },
+        {
+          "path": "research/auditd-escu/dist/Linux_Auditd_ESCompatibility_2.0.1.tar.gz",
+          "sha256": "901632f7f9de1f63afb68860a5c23841b874d8bf5f1a1de904a5266b987e4710"
+        },
+        {
+          "path": "research/auditd-escu/dist/SHA256SUMS",
+          "sha256": "5c536b86cb5c174dd3b3c4b23abd1daac7e869cabeb35592fa0614014901c459"
+        },
+        {
+          "path": "research/auditd-escu/dist/Linux_Auditd_ESCompatibility_2.0.1/MANIFEST.json",
+          "sha256": "4aa75d75df37142421a31cfdec985363c65e33a14fea18ab4887df3ad3bbc1a6"
+        },
+        {
+          "path": "research/auditd-escu/dist/Linux_Auditd_ESCompatibility_2.0.1/SHA256SUMS",
+          "sha256": "ccbe5958fc333a063b90463d33e0b6ee471c334fd51f0dee1cc96e05ffa959d5"
+        }
+      ]
+    },
+    "package_lab": {
+      "type": "live",
+      "run_id": "pkgtest-2.0.1-candidate3",
+      "fresh_install": true,
+      "acl": true,
+      "btool": true,
+      "search_visibility": true,
+      "least_privilege": true,
+      "migration_simulated": true,
+      "reinstall": true,
+      "rollback": true,
+      "baseline_restored": true,
+      "host_operational_after_restore": false,
+      "ok": true,
+      "files": [
+        {
+          "path": "standalone-auditd/reports/pkgtest-2.0.1-candidate3/package-test.json",
+          "sha256": "ad913310fc9f16903afcf6574d761b1209efc6563eea563c62e7ffca772495c7"
+        },
+        {
+          "path": "standalone-auditd/reports/pkgtest-2.0.1-candidate3/restore-verification.json",
+          "sha256": "87cfef1cd4af253686d77d0360e795552324df3901a7a018603237d11aecf05d"
+        }
+      ]
+    },
+    "negative_verifier": {
+      "type": "selftest",
+      "run_id": "selftest-2.0.1-final",
+      "cases_required": 22,
+      "passed": 22,
+      "ok": true,
+      "files": [
+        {
+          "path": "standalone-auditd/evidence/negative-verifier-selftest.json",
+          "sha256": "b2b71368e6fdc976ae3a6bf59d9014c3563f98bdebc9b4fe59dc2297a92562da"
+        }
+      ]
+    }
+  },
+  "host_status": {
+    "qualification_note": "Package qualification passed on restored baseline; current lab host audit restored disabled (enabled=0) is NOT OPERATIONAL; see live/load reports.",
+    "host_operational_after_restore": false
+  }
+}

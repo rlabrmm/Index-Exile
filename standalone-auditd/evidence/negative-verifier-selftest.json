@@ -1,0 +1,287 @@
+{
+  "ok": true,
+  "cases_required": 22,
+  "passed": 22,
+  "cases": [
+    {
+      "case": "valid_control_accepts",
+      "expected_fail": false,
+      "actual_ok": true,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [],
+      "computed_decision": "READY"
+    },
+    {
+      "case": "deleted_evidence",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "live_capture: unexpected evidence file standalone-auditd/evidence/nonexistent.json (not in fixed role inventory)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "wrong_hash",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "live_parity: hash mismatch parity (standalone-auditd/reports/control-live/parity.json)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "mixed_runs",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "live_parity: missing required artifact role parity (standalone-auditd/reports/live-other-run/parity.json)",
+        "live_parity: missing required artifact role summary_observation (standalone-auditd/reports/live-other-run/summary-observation.json)",
+        "live_parity: unexpected evidence file standalone-auditd/reports/control-live/parity.json (not in fixed role inventory)",
+        "live_parity: unexpected evidence file standalone-auditd/reports/control-live/summary-observation.json (not in fixed role inventory)",
+        "live_parity: mixed runs between live_capture and live_parity"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "mock_as_live",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "live_capture: live_capture must be type live (mock-as-live rejected)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "duplicate_fixture_ids",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "fixtures: duplicate fixture IDs in fixture results",
+        "fixtures: fixture results IDs do not match cases.csv",
+        "fixtures: fixture result d00000000000__positive__p0 rule/branch mismatch with cases",
+        "fixtures: fixture d00000000000__positive__p0 row count does not match expected 1",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "empty_scope",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "scope: hash mismatch scope_csv (standalone-auditd/scope.csv)",
+        "scope: scope is empty",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "missing_branches",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "fixtures: cases count 238 != 240",
+        "fixtures: rule d00000000000 missing near-miss/boundary fixture",
+        "fixtures: oracle fixture IDs do not match cases.csv",
+        "fixtures: fixture events IDs do not match cases.csv",
+        "fixtures: fixture results count 240 != cases 238"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "contradictory_results",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "fixtures: fixture result failed: d00000000000__positive__p0",
+        "fixtures: fixture summary contradicts result rows",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "empty_files_package_lab",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "package_lab: missing required artifact role package_test (standalone-auditd/reports/control-pkg/package-test.json)",
+        "package_lab: missing required artifact role restore_verification (standalone-auditd/reports/control-pkg/restore-verification.json)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "empty_files_negative_verifier",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "negative_verifier: missing required artifact role selftest_report (standalone-auditd/evidence/negative-verifier-selftest.json)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "missing_section_package_lab",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "package_lab: missing evidence section package_lab",
+        "package_lab: not an object",
+        "package_lab: validation exception: AttributeError: 'NoneType' object has no attribute 'get'",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "missing_section_negative_verifier",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "negative_verifier: missing evidence section negative_verifier",
+        "negative_verifier: not an object",
+        "negative_verifier: validation exception: AttributeError: 'NoneType' object has no attribute 'get'",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "missing_file_package_lab",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "package_lab: missing required artifact role package_test (standalone-auditd/reports/control-pkg/package-test.json)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "missing_file_negative_verifier",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "negative_verifier: missing required artifact role selftest_report (standalone-auditd/evidence/negative-verifier-selftest.json)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "malformed_file_package_lab",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "package_lab: malformed JSON in package_test (standalone-auditd/reports/control-pkg/package-test.json): Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "malformed_file_negative_verifier",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "negative_verifier: malformed JSON in selftest_report (standalone-auditd/evidence/negative-verifier-selftest.json): Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "failed_inner_check_passing_outer_flag",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "package_lab: package-test inner check failed/missing: fresh_model_loaded_130_fields",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "mismatched_package_hash_refreshed",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "package_lab: mismatched package hash between package lab test and built archives",
+        "package_lab: mismatched package hash between package-test and restore-verification",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "stale_decision_ready",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "fixtures: fixture d00000000000__positive__p0 independent oracle comparison failed",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY",
+      "report_decision": "NOT READY"
+    },
+    {
+      "case": "duplicate_evidence_file",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "package_lab: duplicate evidence file path standalone-auditd/reports/control-pkg/package-test.json",
+        "decision: decision claims READY but required gates fail"
+      ],
+      "computed_decision": "NOT READY"
+    },
+    {
+      "case": "blocked_bundle_reported",
+      "expected_fail": true,
+      "actual_ok": false,
+      "passed": true,
+      "reason_matched": true,
+      "errors": [
+        "live_capture: live_capture status not PASS/blocked: BLOCKED audit disabled without authorization"
+      ],
+      "computed_decision": "NOT READY",
+      "report_decision": "NOT READY"
+    }
+  ],
+  "control_bundle_sha256": "d29ee20190c1ac4523b8d15cb68fbfe492233aee62e133f0ba29a50cf3db3520"
+}

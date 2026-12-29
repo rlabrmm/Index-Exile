@@ -1,6 +1,6 @@
 {
  "summary": {
-  "run_id": "fixtures-20261228T190000Z",
+  "run_id": "fixtures-2.0.1-r4",
   "rules": 73,
   "cases": 240,
   "passed": 240,
@@ -8,9 +8,48 @@
   "rules_all_passed": 73,
   "positive_cases": 88,
   "positive_passed": 88,
+  "original_oracle_passed": 240,
+  "model_oracle_passed": 240,
+  "original_model_equal_count": 240,
   "events": 463,
+  "hec_events": 1,
   "index": "ixeqa_audit",
-  "failed_cases": []
+  "oracle_file": "fixtures/rule_expected_oracle.json",
+  "oracle_sha256": "db9359d06b2fc51aab7bd64120014ad17fcbc85984e300a0a1b922fb59d0251f",
+  "failed_cases": [],
+  "cleanup": {
+   "rest": {
+    "ok": true,
+    "errors": [],
+    "actions": [
+     {
+      "kind": "index_created",
+      "name": "ixeqa_audit",
+      "present": true,
+      "delete": true
+     },
+     {
+      "kind": "hec_token_created",
+      "name": "ixeqa_hec_res_2.0.1_r4",
+      "present": true,
+      "delete": true
+     }
+    ]
+   },
+   "journal": {
+    "ok": true,
+    "errors": [],
+    "watchers": {},
+    "resources": 2,
+    "state": "rolled_back"
+   },
+   "checks": {
+    "qa_model_file_absent": true,
+    "qa_index_absent": true,
+    "temp_file_absent": true
+   },
+   "ok": true
+  }
  },
  "by_rule": {
   "030a84f165d5": {
@@ -459,11 +498,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -473,11 +525,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_ext",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -487,11 +552,24 @@
    "branch_type": "positive",
    "branch": "find_pem",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "a2d464e5f9ad5110ec43dfc95e9e10b0863f2454532b6daafe465549a8e87347",
    "model_digest": "a2d464e5f9ad5110ec43dfc95e9e10b0863f2454532b6daafe465549a8e87347",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -501,11 +579,24 @@
    "branch_type": "missing_input",
    "branch": "missing_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -515,11 +606,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_other_daemon_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -529,11 +633,24 @@
    "branch_type": "positive",
    "branch": "type_DAEMON_END",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "0f8fa813fae9b599dc58fd5f0ebf7d457b565cbe714670f5aabf369085e17937",
    "model_digest": "0f8fa813fae9b599dc58fd5f0ebf7d457b565cbe714670f5aabf369085e17937",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -543,11 +660,24 @@
    "branch_type": "boundary",
    "branch": "boundary_49_spray",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -557,11 +687,24 @@
    "branch_type": "missing_input",
    "branch": "missing_privesc_inner",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -571,11 +714,24 @@
    "branch_type": "positive",
    "branch": "fifty_spray_plus_privesc",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "3cb894347c6971f91d8aec0418f625eccc858efeb2ab97dae76834c22bdb52be",
    "model_digest": "3cb894347c6971f91d8aec0418f625eccc858efeb2ab97dae76834c22bdb52be",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 2
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 2
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -585,11 +741,24 @@
    "branch_type": "missing_input",
    "branch": "missing_name",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -599,11 +768,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -613,11 +795,24 @@
    "branch_type": "positive",
    "branch": "etc_profile",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "6091dab8ea4f9897bd929f8db44eb7a6345475b12e5b3ff4a86b1735075a00e5",
    "model_digest": "6091dab8ea4f9897bd929f8db44eb7a6345475b12e5b3ff4a86b1735075a00e5",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -627,11 +822,24 @@
    "branch_type": "missing_input",
    "branch": "missing_tty",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -641,11 +849,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_user_uid",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -655,11 +876,24 @@
    "branch_type": "positive",
    "branch": "audit_user_list_branch_uid1000",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "eddcf95adbfbf32c3eeabebac81079c68bfaf3a81bd1ac1ea84a8de39b91c25c",
    "model_digest": "eddcf95adbfbf32c3eeabebac81079c68bfaf3a81bd1ac1ea84a8de39b91c25c",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -669,11 +903,24 @@
    "branch_type": "positive",
    "branch": "shell_low_uid",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "e27ff835f39343f2f127543c9027d0516348b707a96c22a1470c57a8cc43ec3e",
    "model_digest": "e27ff835f39343f2f127543c9027d0516348b707a96c22a1470c57a8cc43ec3e",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -683,11 +930,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -697,11 +957,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_user",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -711,11 +984,24 @@
    "branch_type": "positive",
    "branch": "grep_password",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "0bb0c8af4f6bad3e1e010451be2f99c3eb1f88db9d1b5dca098bfcb0bd18b4e7",
    "model_digest": "0bb0c8af4f6bad3e1e010451be2f99c3eb1f88db9d1b5dca098bfcb0bd18b4e7",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -725,11 +1011,24 @@
    "branch_type": "missing_input",
    "branch": "missing_name",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -739,11 +1038,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -753,11 +1065,24 @@
    "branch_type": "positive",
    "branch": "cron_path",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "e90e360647ec6d7a19adaa5884caee6ad420afdda04f1f6f9c83a8be7f0e1c6c",
    "model_digest": "e90e360647ec6d7a19adaa5884caee6ad420afdda04f1f6f9c83a8be7f0e1c6c",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -767,11 +1092,24 @@
    "branch_type": "missing_input",
    "branch": "missing_name",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -781,11 +1119,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -795,11 +1146,24 @@
    "branch_type": "positive",
    "branch": "sudoers_path",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "3a9e36837f8b504f666f6244f5aad3ae1186a97b8536719ccacd38802bd65b01",
    "model_digest": "3a9e36837f8b504f666f6244f5aad3ae1186a97b8536719ccacd38802bd65b01",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -809,11 +1173,24 @@
    "branch_type": "missing_input",
    "branch": "missing_nametype",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -823,11 +1200,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -837,11 +1227,24 @@
    "branch_type": "positive",
    "branch": "doas_create",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "4b6dc894729e0d1d5d2bb3fa19ff05969f88ef47bf3332978fd7b4a7f69ed713",
    "model_digest": "4b6dc894729e0d1d5d2bb3fa19ff05969f88ef47bf3332978fd7b4a7f69ed713",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 5,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 5,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -851,11 +1254,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -865,11 +1281,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -879,11 +1308,24 @@
    "branch_type": "positive",
    "branch": "modprobe",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "160c5466ee2e25915acd641566a927b45116e3543641d5516ebdb4080442832a",
    "model_digest": "160c5466ee2e25915acd641566a927b45116e3543641d5516ebdb4080442832a",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -893,11 +1335,24 @@
    "branch_type": "missing_input",
    "branch": "missing_unit",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -907,11 +1362,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_unit",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -921,11 +1389,24 @@
    "branch_type": "positive",
    "branch": "stop_firewalld",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "4bb1efdfa2c855875f1a2579d0f1e25f6f2bc3ee0f1e91fd40f8c27e0ea7496f",
    "model_digest": "4bb1efdfa2c855875f1a2579d0f1e25f6f2bc3ee0f1e91fd40f8c27e0ea7496f",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -935,11 +1416,24 @@
    "branch_type": "positive",
    "branch": "stop_ufw",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "b0ef90835e155279607eaf53f249f127f6e8b1fdc1d79f55bc102c0399241a82",
    "model_digest": "b0ef90835e155279607eaf53f249f127f6e8b1fdc1d79f55bc102c0399241a82",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -949,11 +1443,24 @@
    "branch_type": "missing_input",
    "branch": "missing_syscall",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -963,11 +1470,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_success_no",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -977,11 +1497,24 @@
    "branch_type": "positive",
    "branch": "lower_syscall_memfd",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "51cbaca0755c1cb4d715414cb676bd55c07b11da1468026f21820dc00032f216",
    "model_digest": "51cbaca0755c1cb4d715414cb676bd55c07b11da1468026f21820dc00032f216",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 9,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 9,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -991,11 +1524,24 @@
    "branch_type": "positive",
    "branch": "uppercase_syscall_memfd",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "c3015fde337e12c9fec52fdc2428a175f03c6597bc6420a178182e318d9da7fe",
    "model_digest": "c3015fde337e12c9fec52fdc2428a175f03c6597bc6420a178182e318d9da7fe",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 9,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 9,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1005,11 +1551,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1019,11 +1578,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_ext",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1033,11 +1605,24 @@
    "branch_type": "positive",
    "branch": "find_db",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "547325093094c172c54fab2f2ebdfa18cf0d56383fac2f0f830d19894cecd328",
    "model_digest": "547325093094c172c54fab2f2ebdfa18cf0d56383fac2f0f830d19894cecd328",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1047,11 +1632,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1061,11 +1659,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_userdel",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1075,11 +1686,24 @@
    "branch_type": "positive",
    "branch": "adduser",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "dd60f4a1c36b6f8043be50ec996e068fe7f433f118ee658cf5bd04195132f202",
    "model_digest": "dd60f4a1c36b6f8043be50ec996e068fe7f433f118ee658cf5bd04195132f202",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1089,11 +1713,24 @@
    "branch_type": "positive",
    "branch": "useradd",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "42910cc871baf2bfe684e41fe631e2d789bd0639e20a016719631f508bd354ba",
    "model_digest": "42910cc871baf2bfe684e41fe631e2d789bd0639e20a016719631f508bd354ba",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1103,11 +1740,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm_exe",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1117,11 +1767,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1131,11 +1794,24 @@
    "branch_type": "positive",
    "branch": "comm_split",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "7c6bf8cd9e3e274add6e5b7d48dc047a9f13e3abbea8be7602d3809dfd2e5a57",
    "model_digest": "7c6bf8cd9e3e274add6e5b7d48dc047a9f13e3abbea8be7602d3809dfd2e5a57",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1145,11 +1821,24 @@
    "branch_type": "positive",
    "branch": "exe_split",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "733ff77ff6f15afda9c81d0188b9b8ce7fc393a347da84fae487628111b0e80e",
    "model_digest": "733ff77ff6f15afda9c81d0188b9b8ce7fc393a347da84fae487628111b0e80e",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1159,11 +1848,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1173,11 +1875,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_urandom",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1187,11 +1902,24 @@
    "branch_type": "positive",
    "branch": "dd_zero",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "f1abec449e5056f5561a42ac3bbc8dbe2d08080223077fea155d5acedfa9834b",
    "model_digest": "f1abec449e5056f5561a42ac3bbc8dbe2d08080223077fea155d5acedfa9834b",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1201,11 +1929,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1215,11 +1956,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_decode",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1229,11 +1983,24 @@
    "branch_type": "positive",
    "branch": "base64_decode",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "c39d9edb4baa54f1e105a355da446309f7184a18a93f753636b0aba7468079cb",
    "model_digest": "c39d9edb4baa54f1e105a355da446309f7184a18a93f753636b0aba7468079cb",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1243,11 +2010,24 @@
    "branch_type": "missing_input",
    "branch": "missing_unit",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1257,11 +2037,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1271,11 +2064,24 @@
    "branch_type": "positive",
    "branch": "osquery_stop",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "2b38e2a680091ead93ee5483ae276bf845b54e03449c21f0f5fa811a24c53eea",
    "model_digest": "2b38e2a680091ead93ee5483ae276bf845b54e03449c21f0f5fa811a24c53eea",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1285,11 +2091,24 @@
    "branch_type": "boundary",
    "branch": "boundary_one_crash",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1299,11 +2118,24 @@
    "branch_type": "missing_input",
    "branch": "missing_sig",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1313,11 +2145,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_signal_not_in_set",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1327,11 +2172,24 @@
    "branch_type": "positive",
    "branch": "two_crashes_two_restarts",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "1fd2215c341810c7a586efafe71c3c40a2135f2efc0d410a74486120e1a121bf",
    "model_digest": "1fd2215c341810c7a586efafe71c3c40a2135f2efc0d410a74486120e1a121bf",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 2
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 2
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1341,11 +2199,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1355,11 +2226,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_a",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1369,11 +2253,24 @@
    "branch_type": "positive",
    "branch": "swapoff_a",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "7b58542931d3fa998779969f6b95016a8d4add51a2a3e84137dfb2ef5a4939d6",
    "model_digest": "7b58542931d3fa998779969f6b95016a8d4add51a2a3e84137dfb2ef5a4939d6",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1383,11 +2280,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1397,11 +2307,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_other_owner",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1411,11 +2334,24 @@
    "branch_type": "positive",
    "branch": "chown_root",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "a529c583a8f7981914e30cb7c8e03f7bb11b8fb4a93f3510a1eae4520f0d7a07",
    "model_digest": "a529c583a8f7981914e30cb7c8e03f7bb11b8fb4a93f3510a1eae4520f0d7a07",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1425,11 +2361,24 @@
    "branch_type": "missing_input",
    "branch": "missing_syscall",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1439,11 +2388,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_other_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1453,11 +2415,24 @@
    "branch_type": "positive",
    "branch": "audit_conf_write",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "cf221f2eda721ac527c3480b25cfc7e7aafd5d2661ede565c9bc6817a812ce30",
    "model_digest": "cf221f2eda721ac527c3480b25cfc7e7aafd5d2661ede565c9bc6817a812ce30",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1467,11 +2442,24 @@
    "branch_type": "positive",
    "branch": "libaudit_conf_write",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "4fdfa7fc4f1a9dab113dbd6f76e41046367098b349b766ac82348a071e79fa1b",
    "model_digest": "4fdfa7fc4f1a9dab113dbd6f76e41046367098b349b766ac82348a071e79fa1b",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1481,11 +2469,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1495,11 +2496,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1509,11 +2523,24 @@
    "branch_type": "positive",
    "branch": "doas_syscall",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "d70709aa4affd3e0d0b06f597c428eea046cd7b6a4604ba2d9fbbbd63cde6cf6",
    "model_digest": "d70709aa4affd3e0d0b06f597c428eea046cd7b6a4604ba2d9fbbbd63cde6cf6",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1523,11 +2550,24 @@
    "branch_type": "missing_input",
    "branch": "missing_name",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1537,11 +2577,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1551,11 +2604,24 @@
    "branch_type": "positive",
    "branch": "sysrq_trigger",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "634e224f8648319db2c7c4841f40c38962ddf6e46602ba7a12150e008e08d6bd",
    "model_digest": "634e224f8648319db2c7c4841f40c38962ddf6e46602ba7a12150e008e08d6bd",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1565,11 +2631,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1579,11 +2658,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_flag",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1593,11 +2685,24 @@
    "branch_type": "positive",
    "branch": "shred_u",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "396fd306fc4aabecf0766c7bdc92221785ad50365ddb81fd6c76450ca2980c48",
    "model_digest": "396fd306fc4aabecf0766c7bdc92221785ad50365ddb81fd6c76450ca2980c48",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1607,11 +2712,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1621,11 +2739,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_ext",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1635,11 +2766,24 @@
    "branch_type": "positive",
    "branch": "find_vmdk",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "48b2ff1f92b71cc146ece4ce701a5fb0242e909c202254f4ab2b05553e34c54a",
    "model_digest": "48b2ff1f92b71cc146ece4ce701a5fb0242e909c202254f4ab2b05553e34c54a",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1649,11 +2793,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1663,11 +2820,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_echo",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1677,11 +2847,24 @@
    "branch_type": "positive",
    "branch": "su",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "4f9dfce07eeec6b37a36e80f9fabb61341f215c6eb80507e16ab91ba25f79dfe",
    "model_digest": "4f9dfce07eeec6b37a36e80f9fabb61341f215c6eb80507e16ab91ba25f79dfe",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1691,11 +2874,24 @@
    "branch_type": "positive",
    "branch": "sudo",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "54392ac0ff43206d1a7673fa05b3f5f7e1c853d52d89b28339e14f9e231fa275",
    "model_digest": "54392ac0ff43206d1a7673fa05b3f5f7e1c853d52d89b28339e14f9e231fa275",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1705,11 +2901,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1719,11 +2928,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1733,11 +2955,24 @@
    "branch_type": "positive",
    "branch": "chmod_4777",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "9de5bae6fb9711afe4dc9d30048cd5930931a404a452cbae69e0d3e3bcee0739",
    "model_digest": "9de5bae6fb9711afe4dc9d30048cd5930931a404a452cbae69e0d3e3bcee0739",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1747,11 +2982,24 @@
    "branch_type": "positive",
    "branch": "chmod_u_plus_s",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "c8ce774af8d1ee5a8522eeb28837bd1bc77bfdead9c2cdcead91e60097b547a7",
    "model_digest": "c8ce774af8d1ee5a8522eeb28837bd1bc77bfdead9c2cdcead91e60097b547a7",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1761,11 +3009,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm_exe",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1775,11 +3036,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_exe_daemon",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1789,11 +3063,24 @@
    "branch_type": "positive",
    "branch": "comm_at",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "faad542612a7157b616ffd1b2074702c8d8d2fd64ef0e0775a73a7073b69c328",
    "model_digest": "faad542612a7157b616ffd1b2074702c8d8d2fd64ef0e0775a73a7073b69c328",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1803,11 +3090,24 @@
    "branch_type": "positive",
    "branch": "exe_at_uid_not_daemon",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "2caa88bff5084a7094a1e5b089589bad3b3e6c2f2c964d23283dc79a6410bbea",
    "model_digest": "2caa88bff5084a7094a1e5b089589bad3b3e6c2f2c964d23283dc79a6410bbea",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1817,11 +3117,24 @@
    "branch_type": "missing_input",
    "branch": "missing_euid",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1831,11 +3144,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_successful_auth",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1845,11 +3171,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_uid0",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1859,11 +3198,24 @@
    "branch_type": "positive",
    "branch": "suspicious_exec_no_auth",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "18a510f645d8ad5d9e0b9aa0764fd8ed00306730f6a372d38b434179b6f0a6bb",
    "model_digest": "18a510f645d8ad5d9e0b9aa0764fd8ed00306730f6a372d38b434179b6f0a6bb",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1873,11 +3225,24 @@
    "branch_type": "missing_input",
    "branch": "missing_SYSCALL",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1887,11 +3252,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_exe",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1901,11 +3279,24 @@
    "branch_type": "positive",
    "branch": "bpf_prog_load",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "175d8e3a973d51b7a9a39cc2b8ee03480ead41482d3058b1efb0db16513e5b00",
    "model_digest": "175d8e3a973d51b7a9a39cc2b8ee03480ead41482d3058b1efb0db16513e5b00",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1915,11 +3306,24 @@
    "branch_type": "missing_input",
    "branch": "missing_key_exe",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1929,11 +3333,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_two_signals",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1943,11 +3360,24 @@
    "branch_type": "positive",
    "branch": "three_signals",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "b1f36c10eee90422b93fc39562b3965a2fb98b50fe4c7bcb304259d7c5d32f6d",
    "model_digest": "b1f36c10eee90422b93fc39562b3965a2fb98b50fe4c7bcb304259d7c5d32f6d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1957,11 +3387,24 @@
    "branch_type": "missing_input",
    "branch": "missing_key",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1971,11 +3414,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_exe_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1985,11 +3441,24 @@
    "branch_type": "positive",
    "branch": "sock_raw_eafnosupport",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "1756c86be03590112a85c512cc647facc3586d38c989f33eff99adf3de564275",
    "model_digest": "1756c86be03590112a85c512cc647facc3586d38c989f33eff99adf3de564275",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -1999,11 +3468,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2013,11 +3495,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2027,11 +3522,24 @@
    "branch_type": "positive",
    "branch": "insmod",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "5b9d67150b3e505fed15c2287e76407206b7f16f49eb1e59ce006bb08c64e0a3",
    "model_digest": "5b9d67150b3e505fed15c2287e76407206b7f16f49eb1e59ce006bb08c64e0a3",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2041,11 +3549,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2055,11 +3576,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_plus_i",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2069,11 +3603,24 @@
    "branch_type": "positive",
    "branch": "chattr_minus_i",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "e0af4954343d98bf098c8ab1ffc6c823935c812ea56a2f5d682c7ada2e23c9ca",
    "model_digest": "e0af4954343d98bf098c8ab1ffc6c823935c812ea56a2f5d682c7ada2e23c9ca",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2083,11 +3630,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2097,11 +3657,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2111,11 +3684,24 @@
    "branch_type": "positive",
    "branch": "nopasswd_proctitle",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "af7e247540f4366ecb80dd4c678bb9d3c6c0f317836f36076e5911167832d8c0",
    "model_digest": "af7e247540f4366ecb80dd4c678bb9d3c6c0f317836f36076e5911167832d8c0",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2125,11 +3711,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2139,11 +3738,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_read_flag",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2153,11 +3765,24 @@
    "branch_type": "positive",
    "branch": "xclip_output",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "953f981307e9699bedd0b706c10d18e4919c4347e96cd63c98c56cafa657b49f",
    "model_digest": "953f981307e9699bedd0b706c10d18e4919c4347e96cd63c98c56cafa657b49f",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2167,11 +3792,24 @@
    "branch_type": "missing_input",
    "branch": "missing_syscall",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2181,11 +3819,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_excluded_opasswd",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2195,11 +3846,24 @@
    "branch_type": "positive",
    "branch": "pam_write",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "bc2dca2c34a5cb917f6f1a4ea669349e1254772d9f08b30d4bc4440a98f25398",
    "model_digest": "bc2dca2c34a5cb917f6f1a4ea669349e1254772d9f08b30d4bc4440a98f25398",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2209,11 +3873,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2223,11 +3900,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_b",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2237,11 +3927,24 @@
    "branch_type": "positive",
    "branch": "split_b",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "cc85c61a38866d18432de3ff05eebdd3e3939280038e00daff8c0ea4e3f494bd",
    "model_digest": "cc85c61a38866d18432de3ff05eebdd3e3939280038e00daff8c0ea4e3f494bd",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2251,11 +3954,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2265,11 +3981,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_flag",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2279,11 +4008,24 @@
    "branch_type": "positive",
    "branch": "rm_rf_no_preserve",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "faa94ded83d246674fb97fa627581901aeaac7f9ba441e31e5e53e406aecb934",
    "model_digest": "faa94ded83d246674fb97fa627581901aeaac7f9ba441e31e5e53e406aecb934",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2293,11 +4035,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2307,11 +4062,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2321,11 +4089,24 @@
    "branch_type": "positive",
    "branch": "rmmod",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "02ae117c8d232f94903089821d6eeb17621cd7858b70e80e4bd51cbae3883058",
    "model_digest": "02ae117c8d232f94903089821d6eeb17621cd7858b70e80e4bd51cbae3883058",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2335,11 +4116,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2349,11 +4143,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_visible",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2363,11 +4170,24 @@
    "branch_type": "positive",
    "branch": "touch_hidden",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "078dd4d4e55c1aa429632f2e9a2da5c31f9f31fdfdd9117531c9f07ce62530c6",
    "model_digest": "078dd4d4e55c1aa429632f2e9a2da5c31f9f31fdfdd9117531c9f07ce62530c6",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2377,11 +4197,24 @@
    "branch_type": "missing_input",
    "branch": "missing_shell_c_option",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2391,11 +4224,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_cwd_tmp",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2405,11 +4251,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_nessus_exception",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2419,11 +4278,24 @@
    "branch_type": "positive",
    "branch": "bash_c_from_webroot",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "5cb51e2b5a90427370ca652be92b349ddf9a7acff3e2d4b4c5603ca362824640",
    "model_digest": "5cb51e2b5a90427370ca652be92b349ddf9a7acff3e2d4b4c5603ca362824640",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2433,11 +4305,24 @@
    "branch_type": "missing_input",
    "branch": "missing_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2447,11 +4332,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2461,11 +4359,24 @@
    "branch_type": "positive",
    "branch": "add_user",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "1e562761b1bc6a8eb99d47ebc5053b221cfbec97bf9433efdd78ee12396f8e4b",
    "model_digest": "1e562761b1bc6a8eb99d47ebc5053b221cfbec97bf9433efdd78ee12396f8e4b",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2475,11 +4386,24 @@
    "branch_type": "missing_input",
    "branch": "missing_a0",
    "expected_rows": 0,
+   "scope": "shared_linux_auditd_branch",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2489,11 +4413,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_uid0",
    "expected_rows": 0,
+   "scope": "shared_linux_auditd_branch",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2503,11 +4440,24 @@
    "branch_type": "positive",
    "branch": "unshare_flags",
    "expected_rows": 1,
+   "scope": "shared_linux_auditd_branch",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "8f130025174408a24f0a159dcce0ffcb90049696130f8967e639b738b57532f4",
    "model_digest": "8f130025174408a24f0a159dcce0ffcb90049696130f8967e639b738b57532f4",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2517,11 +4467,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2531,11 +4494,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_preload",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2545,11 +4521,24 @@
    "branch_type": "positive",
    "branch": "ld_preload_cmd",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "880c5a340838667599e4212386ad969ed81efb80563260bc1b6d5fa9b63e7527",
    "model_digest": "880c5a340838667599e4212386ad969ed81efb80563260bc1b6d5fa9b63e7527",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2559,11 +4548,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm_exe",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2573,11 +4575,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2587,11 +4602,24 @@
    "branch_type": "positive",
    "branch": "comm_whoami",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "5daff118629bbc6f7ab1ee01934685fb3392872c09859fd03721d5b29e3a70e6",
    "model_digest": "5daff118629bbc6f7ab1ee01934685fb3392872c09859fd03721d5b29e3a70e6",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2601,11 +4629,24 @@
    "branch_type": "positive",
    "branch": "exe_whoami",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "ba7fc6bb39b1d191bdf5f49a8619623b94414b74a0013fce0f98e61affe2ab77",
    "model_digest": "ba7fc6bb39b1d191bdf5f49a8619623b94414b74a0013fce0f98e61affe2ab77",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2615,11 +4656,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2629,11 +4683,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_ext",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2643,11 +4710,24 @@
    "branch_type": "positive",
    "branch": "find_kdbx",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "40646106e1d269fb0a9aed9f6325a486bfdd4f7ac0a192f98d6129bd0d9cf415",
    "model_digest": "40646106e1d269fb0a9aed9f6325a486bfdd4f7ac0a192f98d6129bd0d9cf415",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2657,11 +4737,24 @@
    "branch_type": "missing_input",
    "branch": "missing_a0",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2671,11 +4764,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_script",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2685,11 +4791,24 @@
    "branch_type": "positive",
    "branch": "php_r",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "e277c9daa7ec27d8b4bcb6a28555e17b17efce908bf6331e298829dfbb006d91",
    "model_digest": "e277c9daa7ec27d8b4bcb6a28555e17b17efce908bf6331e298829dfbb006d91",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 5,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 5,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2699,11 +4818,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2713,11 +4845,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_status",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2727,11 +4872,24 @@
    "branch_type": "positive",
    "branch": "service_enable",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "9b7c5324af3ce5d309f6b75a3155dabffec4672880e8bb2caf4ff3d4b2d1a0ae",
    "model_digest": "9b7c5324af3ce5d309f6b75a3155dabffec4672880e8bb2caf4ff3d4b2d1a0ae",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2741,11 +4899,24 @@
    "branch_type": "positive",
    "branch": "systemctl_start",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "6027334e35a16ec6ef783bf14243d946f8e10c87a95c3501cb5ae4649007e50e",
    "model_digest": "6027334e35a16ec6ef783bf14243d946f8e10c87a95c3501cb5ae4649007e50e",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2755,11 +4926,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2769,11 +4953,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_flag",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2783,11 +4980,24 @@
    "branch_type": "positive",
    "branch": "claude_skip_permissions",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "6c196a491f60438a52e014f141e190661ee1a741b27227890c0f34ef65c799f9",
    "model_digest": "6c196a491f60438a52e014f141e190661ee1a741b27227890c0f34ef65c799f9",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2797,11 +5007,24 @@
    "branch_type": "positive",
    "branch": "gemini_y_short",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "26bf8b975bf33e147908e00f3db4bb6c0db63fd4d575bebdc4c3079a8932a101",
    "model_digest": "26bf8b975bf33e147908e00f3db4bb6c0db63fd4d575bebdc4c3079a8932a101",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2811,11 +5034,24 @@
    "branch_type": "positive",
    "branch": "gemini_yolo",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "dc41fd8e1db1af9162d634c14aebe70aedb467b3cd3a7e62d58edc0a38b8403d",
    "model_digest": "dc41fd8e1db1af9162d634c14aebe70aedb467b3cd3a7e62d58edc0a38b8403d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2825,11 +5061,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2839,11 +5088,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_unlisted_cap",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2853,11 +5115,24 @@
    "branch_type": "positive",
    "branch": "setcap_cap_setuid",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "8d1551bc83e969e5f3702d7ef119e9f4d6a2c320cec75df4ab816bb9769533d2",
    "model_digest": "8d1551bc83e969e5f3702d7ef119e9f4d6a2c320cec75df4ab816bb9769533d2",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2867,11 +5142,24 @@
    "branch_type": "missing_input",
    "branch": "missing_name",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2881,11 +5169,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2895,11 +5196,24 @@
    "branch_type": "positive",
    "branch": "sshd_config",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "9b35431371608e801fda33a6a27500b2a67c99aac99973a8c191c2f024710b06",
    "model_digest": "9b35431371608e801fda33a6a27500b2a67c99aac99973a8c191c2f024710b06",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2909,11 +5223,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2923,11 +5250,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_644",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2937,11 +5277,24 @@
    "branch_type": "positive",
    "branch": "chmod_777",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "c887ee8fe504cc9d7e0ab2fff4e5e999d66f1d64809073c6a8ed1c9aec894615",
    "model_digest": "c887ee8fe504cc9d7e0ab2fff4e5e999d66f1d64809073c6a8ed1c9aec894615",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2951,11 +5304,24 @@
    "branch_type": "positive",
    "branch": "chmod_plus_x",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "bd3ba58db98397f3049ac8529d140b6197b61d91a7dbdc04b68e21b9094c064e",
    "model_digest": "bd3ba58db98397f3049ac8529d140b6197b61d91a7dbdc04b68e21b9094c064e",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2965,11 +5331,24 @@
    "branch_type": "boundary",
    "branch": "boundary_three_commands",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2979,11 +5358,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -2993,11 +5385,24 @@
    "branch_type": "positive",
    "branch": "four_commands",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "aed2a26b516631ac64aeb9883adc61f51907df97dc97184a51182b2f610cb6de",
    "model_digest": "aed2a26b516631ac64aeb9883adc61f51907df97dc97184a51182b2f610cb6de",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 2
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 2
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3007,11 +5412,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3021,11 +5439,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_hosts",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3035,11 +5466,24 @@
    "branch_type": "positive",
    "branch": "cat_shadow",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "e3ccf719a6668548ce2f876654ad56db9619ff0eaeef96720029ccc77b022a94",
    "model_digest": "e3ccf719a6668548ce2f876654ad56db9619ff0eaeef96720029ccc77b022a94",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3049,11 +5493,24 @@
    "branch_type": "missing_input",
    "branch": "missing_uppercase_syscall",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3063,11 +5520,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_request",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3077,11 +5547,24 @@
    "branch_type": "positive",
    "branch": "ptrace_attach",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "e6870fe5116b88b2e024e67385ec7a762c7cdc86cc0f3b2d243db99e46756249",
    "model_digest": "e6870fe5116b88b2e024e67385ec7a762c7cdc86cc0f3b2d243db99e46756249",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 10,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 10,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3091,11 +5574,24 @@
    "branch_type": "missing_input",
    "branch": "missing_shell_event",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3105,11 +5601,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_unrelated_pid",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3119,11 +5628,24 @@
    "branch_type": "positive",
    "branch": "nginx_spawns_bash",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "918bb85ceb5aa069e5f0e9d2afb147f5323aa2a845b192ad15d319a43b3c3a58",
    "model_digest": "918bb85ceb5aa069e5f0e9d2afb147f5323aa2a845b192ad15d319a43b3c3a58",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 5,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 5,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3133,11 +5655,24 @@
    "branch_type": "missing_input",
    "branch": "missing_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3147,11 +5682,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_start",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3161,11 +5709,24 @@
    "branch_type": "positive",
    "branch": "stop_service",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "a78ea72d6f9a1884a8914146beb09c92d77d9b95036af253468c374d8e0cbdf4",
    "model_digest": "a78ea72d6f9a1884a8914146beb09c92d77d9b95036af253468c374d8e0cbdf4",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 5,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 5,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3175,11 +5736,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3189,11 +5763,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_notes",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3203,11 +5790,24 @@
    "branch_type": "positive",
    "branch": "find_id_rsa",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "240dfbbda5d234102f06e0cf0478e6b2eaf429aaac88f038836044b94a04a6f9",
    "model_digest": "240dfbbda5d234102f06e0cf0478e6b2eaf429aaac88f038836044b94a04a6f9",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3217,11 +5817,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3231,11 +5844,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_no_r",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3245,11 +5871,24 @@
    "branch_type": "positive",
    "branch": "modprobe_r",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "d6dd3f43f50ff0527b64d9f03d69d5412e81919d6c81a2100f0188f5f0cee6a0",
    "model_digest": "d6dd3f43f50ff0527b64d9f03d69d5412e81919d6c81a2100f0188f5f0cee6a0",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3259,11 +5898,24 @@
    "branch_type": "missing_input",
    "branch": "missing_unit",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3273,11 +5925,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3287,11 +5952,24 @@
    "branch_type": "positive",
    "branch": "sysmon_stop",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "2b781f3f450e2262a900708b198568be9e975c576fa79efb97103d38c042c846",
    "model_digest": "2b781f3f450e2262a900708b198568be9e975c576fa79efb97103d38c042c846",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3301,11 +5979,24 @@
    "branch_type": "missing_input",
    "branch": "missing_comm",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3315,11 +6006,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3329,11 +6033,24 @@
    "branch_type": "positive",
    "branch": "lsmod",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "2daf754d986780cdf13642630ee7e4485d1526c23830f9c55064f300a2b53246",
    "model_digest": "2daf754d986780cdf13642630ee7e4485d1526c23830f9c55064f300a2b53246",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3343,11 +6060,24 @@
    "branch_type": "missing_input",
    "branch": "missing_argc",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3357,11 +6087,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_txt",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3371,11 +6114,24 @@
    "branch_type": "positive",
    "branch": "find_jpg",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "913488e274c90892e6d0c5387a38365d2e26f514a57466c879a094f0d10d3944",
    "model_digest": "913488e274c90892e6d0c5387a38365d2e26f514a57466c879a094f0d10d3944",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3385,11 +6141,24 @@
    "branch_type": "missing_input",
    "branch": "missing_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3399,11 +6168,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_other_daemon_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3413,11 +6195,24 @@
    "branch_type": "positive",
    "branch": "type_DAEMON_START",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "e627967a538642ce2b31fe12e5634903888477cb151e266a2a60afa654f9bbef",
    "model_digest": "e627967a538642ce2b31fe12e5634903888477cb151e266a2a60afa654f9bbef",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3427,11 +6222,24 @@
    "branch_type": "boundary",
    "branch": "boundary_nine_commands",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3441,11 +6249,24 @@
    "branch_type": "missing_input",
    "branch": "missing_a0",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3455,11 +6276,24 @@
    "branch_type": "positive",
    "branch": "ten_recon_commands",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "4d71e6600ee496586e87f56e087e6d8a9eb52a464a4f90d1bdfb6909619af447",
    "model_digest": "4d71e6600ee496586e87f56e087e6d8a9eb52a464a4f90d1bdfb6909619af447",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 3,
+     "checked_aggregates": 2
+    },
+    "model": {
+     "checked_values": 3,
+     "checked_aggregates": 2
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3469,11 +6303,24 @@
    "branch_type": "missing_input",
    "branch": "missing_success",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3483,11 +6330,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_daemon_exception",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3497,11 +6357,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_success_no",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3511,11 +6384,24 @@
    "branch_type": "positive",
    "branch": "crontab_rename",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "0a94cc1ed716a7a4c41052d733e25e94785b030a6e3f346562f11404c29ddd34",
    "model_digest": "0a94cc1ed716a7a4c41052d733e25e94785b030a6e3f346562f11404c29ddd34",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 7,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3525,11 +6411,24 @@
    "branch_type": "boundary",
    "branch": "boundary_too_slow",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3539,11 +6438,24 @@
    "branch_type": "boundary",
    "branch": "boundary_zero_seconds",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3553,11 +6465,24 @@
    "branch_type": "missing_input",
    "branch": "missing_second_event",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3567,11 +6492,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_different_ppid",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3581,11 +6519,24 @@
    "branch_type": "positive",
    "branch": "exec_image_change",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "1415caa4cad79da22f04bdae9433722db242cafd2739d125557be07d77bf9c53",
    "model_digest": "1415caa4cad79da22f04bdae9433722db242cafd2739d125557be07d77bf9c53",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 8,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3595,11 +6546,24 @@
    "branch_type": "missing_input",
    "branch": "missing_name",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3609,11 +6573,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_path",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3623,11 +6600,24 @@
    "branch_type": "positive",
    "branch": "ld_so_preload",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "dd49bbee88b5354f00f9af5f6df62251ee37c1b611fda9c769d76f551870f275",
    "model_digest": "dd49bbee88b5354f00f9af5f6df62251ee37c1b611fda9c769d76f551870f275",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 4,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3637,11 +6627,24 @@
    "branch_type": "missing_input",
    "branch": "missing_unit",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3651,11 +6654,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_unit",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3665,11 +6681,24 @@
    "branch_type": "positive",
    "branch": "stop_auditd",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "1e1471cbc794898390ebb836b7de9fce25ec9d85de60d5742b0e378b6ef82be7",
    "model_digest": "1e1471cbc794898390ebb836b7de9fce25ec9d85de60d5742b0e378b6ef82be7",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3679,11 +6708,24 @@
    "branch_type": "missing_input",
    "branch": "missing_res",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3693,11 +6735,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_add_rule",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3707,11 +6762,24 @@
    "branch_type": "positive",
    "branch": "remove_rule",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "43d3d0df17183d7499fc99d430285fe15f8b8f889428c6b6c0bbfbb60f10b338",
    "model_digest": "43d3d0df17183d7499fc99d430285fe15f8b8f889428c6b6c0bbfbb60f10b338",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 5,
+     "checked_aggregates": 2
+    },
+    "model": {
+     "checked_values": 5,
+     "checked_aggregates": 2
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3721,11 +6789,24 @@
    "branch_type": "missing_input",
    "branch": "missing_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3735,11 +6816,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_other_daemon_type",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3749,11 +6843,24 @@
    "branch_type": "positive",
    "branch": "type_DAEMON_ABORT",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "f24517cc15a33ebe7c8c56501da8dfc3eeca24f0ca271bc7faa4929f19a49319",
    "model_digest": "f24517cc15a33ebe7c8c56501da8dfc3eeca24f0ca271bc7faa4929f19a49319",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 6,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3763,11 +6870,24 @@
    "branch_type": "missing_input",
    "branch": "missing_proctitle",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3777,11 +6897,24 @@
    "branch_type": "near_miss",
    "branch": "near_miss_status",
    "expected_rows": 0,
+   "scope": "direct_linux_auditd",
    "original_rows": 0,
    "model_rows": 0,
    "original_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "model_digest": "2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    },
+    "model": {
+     "checked_values": 0,
+     "checked_aggregates": 0
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3791,11 +6924,24 @@
    "branch_type": "positive",
    "branch": "service_reload",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "bbe6a79c7a1aefc0a8be75eaa2ae92f6d33f80e3271ace0b57e28c6d250f1f3a",
    "model_digest": "bbe6a79c7a1aefc0a8be75eaa2ae92f6d33f80e3271ace0b57e28c6d250f1f3a",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   },
@@ -3805,13 +6951,59 @@
    "branch_type": "positive",
    "branch": "systemctl_restart",
    "expected_rows": 1,
+   "scope": "direct_linux_auditd",
    "original_rows": 1,
    "model_rows": 1,
    "original_digest": "2b6d93e6b9f4d087911ee179f3d65038e3a57f773c6b11fa9ada6c15438e866b",
    "model_digest": "2b6d93e6b9f4d087911ee179f3d65038e3a57f773c6b11fa9ada6c15438e866b",
    "original_model_equal": true,
+   "original_oracle_ok": true,
+   "model_oracle_ok": true,
+   "oracle_checks": {
+    "original": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    },
+    "model": {
+     "checked_values": 2,
+     "checked_aggregates": 1
+    }
+   },
    "expected_pass": true,
    "ok": true
   }
- ]
+ ],
+ "cleanup": {
+  "rest": {
+   "ok": true,
+   "errors": [],
+   "actions": [
+    {
+     "kind": "index_created",
+     "name": "ixeqa_audit",
+     "present": true,
+     "delete": true
+    },
+    {
+     "kind": "hec_token_created",
+     "name": "ixeqa_hec_res_2.0.1_r4",
+     "present": true,
+     "delete": true
+    }
+   ]
+  },
+  "journal": {
+   "ok": true,
+   "errors": [],
+   "watchers": {},
+   "resources": 2,
+   "state": "rolled_back"
+  },
+  "checks": {
+   "qa_model_file_absent": true,
+   "qa_index_absent": true,
+   "temp_file_absent": true
+  },
+  "ok": true
+ }
 }

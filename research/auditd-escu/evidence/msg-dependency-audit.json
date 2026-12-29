@@ -12,6 +12,9 @@
       "id": "122ea2de522d",
       "stanza": "ESCU - Linux Auditd Unix Shell Configuration Modification - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^)]*:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -21,6 +24,9 @@
       "id": "16848f37ec2e",
       "stanza": "ESCU - Linux Auditd Possible Append Cronjob Entry On Existing Cronjob File - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^)]*:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -30,6 +36,9 @@
       "id": "1a5212ea4fd7",
       "stanza": "ESCU - Linux Auditd Possible Access To Sudoers File - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^)]*:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -39,6 +48,9 @@
       "id": "201aab11582a",
       "stanza": "ESCU - Linux Auditd Doas Conf File Creation - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^)]*:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -48,6 +60,9 @@
       "id": "5214474377b7",
       "stanza": "ESCU - Linux Auditd Configuration Write Access or Change - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\((?<audit_id>[^)]+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -57,6 +72,9 @@
       "id": "5e98d51dbdb8",
       "stanza": "ESCU - Linux Magic SysRq Key Abuse - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^)]*:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -66,6 +84,9 @@
       "id": "8835bc77b118",
       "stanza": "ESCU - Linux Auditd PAM Configuration Write Access or Change - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\((?<audit_id>[^)]+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -75,6 +96,9 @@
       "id": "963787394eeb",
       "stanza": "ESCU - Linux Auditd Shell from Web or Application Directory - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex field=msg \"audit\\\\((?<audit_event_id>[^)]+)\\\\)\""
+      ],
       "raw_envelope_rex_on__raw": false,
       "extracted_field_msg_dependency": true,
       "model_field_msg_required": true,
@@ -84,6 +108,9 @@
       "id": "b4b06892822f",
       "stanza": "ESCU - Linux Auditd Inline PHP Code Execution - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^:]+:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -93,6 +120,9 @@
       "id": "bb00d6e97b6b",
       "stanza": "ESCU - Linux Auditd Possible Access Or Modification Of Sshd Config File - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^)]*:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,
@@ -102,6 +132,9 @@
       "id": "f4ae957c1297",
       "stanza": "ESCU - Linux Auditd Preload Hijack Via Preload File - Rule",
       "scope": "direct_linux_auditd",
+      "references": [
+        "| rex \"msg=audit\\([^)]*:(?<audit_id>\\d+)\\)\""
+      ],
       "raw_envelope_rex_on__raw": true,
       "extracted_field_msg_dependency": false,
       "model_field_msg_required": false,

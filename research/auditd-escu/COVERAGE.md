@@ -1,4 +1,4 @@
-# Detection coverage and field contract
+# Detection coverage and field contract (2.0.1)
 
 ## Scope (refreshed from effective lab ESCU 6.13.0 configuration)
 
@@ -13,26 +13,29 @@
 | Other non-Linux-auditd ESCU rules excluded | 807 | See `exclusions.csv` |
 | Direct rules with `action.risk=1` | 53 | Risk actions (not Risk data dependencies) |
 
-## Field contract
+Reconciliation remains 72 direct + 1 shared = 73 applicable rules; 0 drift vs `matrix.csv`; exclusions
+inventoried with IDs/reasons. All searches remain disabled; no actions triggered.
+
+## Field contract (2.0.1 / live window `[1798529265,1798529278)`)
 
 - Model declares **130** fields; `field-contract.csv` lists lineage, rule references, live presence,
-  null/blank counts and parity status.
-- v2 resolved missing required columns: `msg`, `SYSCALL`, `UID`, `AUID`, `a4`, `a5`, `a6`, `a7`, `a8`.
-- The 11 historical `msg` references: 10 use `rex "msg=audit(...)"` against raw `_raw` (no `msg` field
-  dependency), 1 (`963787394eeb`) uses `rex field=msg`; model field `msg` was added. See
-  `evidence/msg-dependency-audit.json`.
-- Fresh closed-window live audit (`[1798394630,1798394640)`, 3851 records):
-  - 47 model fields checked for presence counts: raw = model = tstats false = tstats true (0 diffs).
-  - 12 key fields checked for non-null value distributions: identical across all four paths.
-  - null/blank audit: 0 unknown columns, 0 incorrect values; `a3` blank value (1) matches raw and model.
+  null/blank counts and parity status from fresh 2.0.1 candidate-installed live evidence (3445 records),
+  not reused from 2.0.0.
+- Resolved required fields: `msg`, `SYSCALL`, `UID`, `AUID`, `a4`-`a8`.
+- The 11 historical `msg` references: 10 use `rex "msg=audit(...)"` against raw `_raw` (no extracted
+  field dependency); 1 (`963787394eeb`) uses `rex field=msg` and is resolved by model field `msg`.
+- Fresh live window (`live-2.0.1-r3`, 3445 records):
+  - 47 model fields checked for presence counts: raw = model = `tstats false` = `tstats true` (0 diffs).
+  - 12 key fields checked for non-null value distributions: identical across all four paths (0 diffs).
+  - Independent field audit raw vs model: present/null/blank counts match for all 47 fields, including
+    raw blank `a3` = 3 matching model blank `a3` = 3, and `msg` present 3445/3445; 0 mismatches.
   - 76 observed raw fields remain unmodeled (vendor enrichment aliases or non-required raw fields);
     none is a required in-scope rule dependency (`evidence/raw-unmodeled-fields.csv`).
 
-## Rule-branch fixtures (`fixtures-20261228T190000Z`)
+## Rule-branch fixtures (`fixtures-2.0.1-r4`)
 
-All fixtures are sanitized synthetic audit records in an isolated test index (`ixeqa_audit`), host
-`ixeqa-fixture`, QA model constrained to that index; they are **not** live capture and are clearly
-labelled `synthetic_isolated`.
+All fixtures are sanitized synthetic records in isolated index `ixeqa_audit`, host `ixeqa-fixture`,
+QA model constrained to that index; they are **not** live capture and are labelled `synthetic_isolated`.
 
 | Type | Cases | Passed |
 | --- | ---: | ---: |
@@ -42,15 +45,21 @@ labelled `synthetic_isolated`.
 | Boundary/time/threshold cases | 6 | 6 |
 | **Total** | **240** | **240** |
 
-- 73/73 applicable rules (72 direct + 1 shared) have positive + near-miss/boundary + missing-input cases.
-- Every case compares original read-only SPL and the model-equivalent SPL on identical inputs; all
-  output tables (columns, row multiplicity, values) matched; positive cases produced >0 rows and
-  negative/missing/boundary cases produced 0 rows.
-- Coverage includes threshold boundaries (`c2f40` 3 vs 4, `e1c10a` 9 vs 10, `0a9b` 49 vs 50,
-  `78a244` 2 vs 3), time windows (`f153dc` 0s/2s/61s, `43699` crash counts), exceptions
-  (`75a7` successful-auth suppression, `f14452` daemon UID, `8835` opasswd, `963787` nessus),
-  multi-record correlations (PATH/CWD/SYSCALL by key, join, streamstats, bucket/span) and
-  cross-source shared branch (isolated Sysmon event via temporary HEC token removed after test).
-- Fixture-level audit: sanitized `cases.csv` (frozen expected outcomes and rationale), aggregate
-  `evidence/fixtures-latest.json`, and summarized fixture results.
-  An earlier unsuccessful fixture run (`fixtures-20261227T172500Z`) is preserved with its failure record.
+- Independent frozen oracle: `fixtures/rule_expected_oracle.json` (sha256
+  `db9359d06b2fc51aab7bd64120014ad17fcbc85984e300a0a1b922fb59d0251f`) and per-case
+  `cases.csv.expected_result` contain rule-specific machine-checkable expected row counts, returned
+  identity/group values and exact aggregate values derived from fixture inputs before either search ran;
+  descriptive `expected_identity` marker strings were removed.
+- `run_rule_fixtures.py` compares original read-only SPL and model-equivalent SPL independently against
+  the frozen oracle AND against each other (order-independent canonical multiset, multiplicity, values,
+  null semantics, boundary/time thresholds). Positive: 240/240 oracle pass for original and model;
+  original/model equal 240/240; negative/missing/boundary return 0 as expected.
+- Equal-count/wrong-host, substituted identity, duplicate-replacing-different-row, wrong aggregate and
+  both-searches-same-wrong-result are rejected by oracle checks (regression test design).
+- Coverage includes OR branches, threshold boundaries (`c2f40` 3 vs 4, `e1c10a` 9 vs 10, `0a9b` 49 vs
+  50, `78a244` 2 vs 3), time windows/exceptions, multi-record PATH/CWD/SYSCALL correlation,
+  join/streamstats/bucket rules and cross-source shared branch (temporary HEC token removed).
+- Isolated resources (QA model file, test index, HEC token, temp fixture file) are journaled and
+  rolled back with absence checks; earlier failed fixture attempts r2/r3 are preserved and excluded.
+- Artifacts: `cases.csv`, `fixtures/rule_fixture_events.json`, `fixtures/rule_expected_oracle.json`,
+  `evidence/fixtures-latest.json`, `reports/fixtures-2.0.1-r4/fixtures-results.json`.

@@ -41,9 +41,14 @@
     "a7",
     "a8"
   ],
-  "live_capture_run": "live-20261227T174500Z",
-  "live_parity": "PASS 3851 records across host rotated logs, raw, model, tstats false/true; 0 identity diffs; 12 field distributions matched; 47 field presence counts matched",
-  "load_final_run": "load-20261228T185000Z",
-  "load_budgets": "v3; all 5 stages passed; summary lag 150.9s <=900s; restart recovery 3.268s <=60s; no loss/duplicates; prior failed/aborted runs preserved",
-  "package_version": "2.0.0"
+  "live_capture_run": "live-2.0.1-r3",
+  "live_parity": "PASS 3445 records across host rotated logs, raw, model, tstats false/true; 0 identity diffs; 12 field distributions matched; 47 presence counts matched; summary finalized 135.7s",
+  "load_final_run": "load-2.0.1-r4",
+  "load_budgets": "v3; all 5 stages passed; 4271 records; summary lag 133.1s <=900s; restart recovery 6.007s <=60s; no loss/duplicates; temp cleanup verified; prior failed/aborted runs preserved",
+  "package_version": "2.0.1",
+  "fixture_run": "fixtures-2.0.1-r4",
+  "fixture_oracle": "fixtures/rule_expected_oracle.json; 240/240 original and 240/240 model independent oracle pass; original/model equal 240/240",
+  "package_lab_run": "pkgtest-2.0.1-candidate3",
+  "host_status": "restored baseline enabled 0 -> NOT OPERATIONAL for collection; package qualification separate",
+  "oracle_sha256": "db9359d06b2fc51aab7bd64120014ad17fcbc85984e300a0a1b922fb59d0251f"
 }

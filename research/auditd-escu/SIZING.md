@@ -21,24 +21,22 @@ Missing/partial measurements are recorded as such, never as zero.
   at rest >10,000, restart recovery >60s after forwarder start. Online ingestion SLO applies to normal
   stages; restart recovery measured separately from intentional forwarder outage.
 
-## Final load result (`load-20261228T185000Z`)
+## Final 2.0.1 load result (`load-2.0.1-r4`)
 
-- 5/5 stages passed; total 2,841 records; 0 lost/extra/count-diff identities, 0 duplicate groups;
-  audit lost 0, backlog 0 at rest; disk 49%; summary coverage 2841/2841 and msg count 2841/2841, lag 150.9s;
-  forwarder restart recovery 3.268s.
-- Stage breakdown: smoke 129 records p95/p99 2.053/2.053s; paced 355 records 2.898/2.910s; bursts 379
-  records 2.719/2.733s; sustained 1821 records 2.149/2.232s; restart_recovery 157 records (outage-inclusive
-  lag 9.834s, recovery from forwarder start 3.268s).
-- CPU busy per stage pulses: 8-48% (no sustained saturation); available memory ~1.7-2.2 GB; UF tcpout
-  queue peak observed 574 and drained to 0 at rest.
+- 5/5 stages passed; total 4,271 records: smoke 239 (p95/p99 2.519/2.607s), paced 631 (2.187/2.228s),
+  bursts 739 (2.556/2.682s), sustained 2027 (1.978/2.154s), restart_recovery 635 (outage-inclusive
+  informational lag 12.655/12.791s; restart recovery from forwarder start 6.007s <=60s).
+- 0 lost/extra/count-diff identities, 0 duplicate groups; audit lost 0, backlog 0 at rest; disk ~49%;
+  summary coverage 4271/4271 and msg count 4271/4271, lag 133.1s <=900s; initial/final audit state
+  unchanged; exact temp cleanup journal verified 9 resources.
 
 ## Acceleration sizing observations
 
 - 130 declared fields including high-cardinality identifiers/commands; acceleration default in optional
   package config is disabled.
-- Fresh capture window 3851 records: summary job scan 3851 events, run ~6.8s, disk usage ~466,944 bytes,
-  observed lag ~352s bounded by 5-minute cron; `tstats summariesonly=true` matched raw after completion.
-- Final load window 2841 records: summary lag 150.9s.
+- 2.0.1 fresh capture window 3445 records (`live-2.0.1-r3`): summary lag 135.7s bounded by 5-minute cron;
+  `tstats summariesonly=true` matched raw/model after completion.
+- 2.0.1 final load window 4271 records (`load-2.0.1-r4`): summary lag 133.1s.
 - Production enablement requires separate review of retention (`earliest_time`), scheduler concurrency,
   summary disk/IO and CPU; note high-cardinality fields increase summary size.
 
@@ -56,3 +54,8 @@ Missing/partial measurements are recorded as such, never as zero.
 | `load-20261228T185000Z` | **PASS** final with corrected bounded activity and v3 budgets |
 
 All attempts showed 0 identity loss/duplicates when indexed; no unexplained loss was observed.
+
+| `load-20261228T185000Z` (2.0.0) | Prior release PASS evidence preserved as history; not reused for 2.0.1 |
+| `load-2.0.1-r2` | Temp journal resources not persisted/verification incomplete (fixed stage_temp_path save); excluded |
+| `load-2.0.1-r3` | Passed before candidate config hash binding added; excluded from final bundle |
+| `load-2.0.1-r4` | **PASS** final 2.0.1 with candidate config binding and verified temp cleanup |

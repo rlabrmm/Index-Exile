@@ -14,7 +14,7 @@ No prior operational installation of `Linux_Auditd` existed in the lab; the lab 
 - Type tags/eventtypes `ix_auditd*` came from the published `Splunk_TA_nix` extension.
 - No dashboards or saved searches referencing `Linux_Auditd` were present in the published app.
 
-## Target layout (2.0.0)
+## Target layout (2.0.1)
 
 - `Linux_Auditd_Compat` root `Auditd`: single object, 130 declared fields,
   constraint `index=linux (sourcetype=linux_audit OR sourcetype=auditd)`.
@@ -34,10 +34,10 @@ No prior operational installation of `Linux_Auditd` existed in the lab; the lab 
 | `ix_auditd_indexes` macro | No macro dependency (constraint contains `index=linux`) | Keep legacy macro during dual-run |
 | Old type tags | Not required by new model | Old tags/extension remain untouched until consumers migrate |
 
-## Lab side-by-side result (`pkgtest-final-20261228T191000Z`)
+## Lab side-by-side result (`pkgtest-2.0.1-candidate3`)
 
 Legacy `Linux_Auditd` (45 objects) returned **0** on the linux_audit-only lab data because it requires
-`sourcetype=auditd` and type tags. Target model matched raw counts for all representative types in the
+`sourcetype=auditd` and type tags. Target 2.0.1 model matched raw counts for all representative types in the
 closed window `[1798394630, 1798394640)`:
 
 | Type | Raw | Target model | Legacy `sourcetype=auditd` control |
@@ -55,7 +55,7 @@ breaking changes, expected results and rollback guidance.
 ## Cutover and reversal
 
 1. Back up `DA-ESS-ContentUpdate/local/macros.conf`, existing models and TA directory.
-2. Install package 2.0.0 (see DEPLOYMENT.md), set model ACL, reload models/apps.
+2. Install package 2.0.1 (see DEPLOYMENT.md), set model ACL, reload models/apps.
 3. Run legacy and target queries side by side on fixed windows; compare identities and counts.
 4. Redirect consumers; do not delete legacy `Linux_Auditd`/tags until consumers are migrated.
 5. Reversal: restore backups, remove package TA/model changes, reload, verify baseline and counts.
